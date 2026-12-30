@@ -1,0 +1,63 @@
+.login .dropTrigger.loginLanguage {
+  position: absolute;
+  inset: auto 20px 17px auto;
+  max-width: min(30vw, 200px);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--quiet);
+  font-size: 13px;
+  app-region: no-drag;
+}
+.login .loginLanguage:hover,
+.login .loginLanguage[aria-expanded='true'] {
+  color: var(--text);
+  background: light-dark(#00000009, #ffffff0f);
+}
+:root[lang='en'] .centerModal nav button,
+:root[lang='zh-TW'] .centerModal nav button {
+  line-height: 1.2;
+  height: auto;
+  min-height: 36px;
+  text-align: left;
+  padding: 7px 10px;
+}
+:root[lang='en'] .centerModal nav button svg {
+  flex: none;
+}
+:root[lang='en'] .centerModal .prefsCard .option {
+  gap: 12px;
+  white-space: normal;
+}
+:root[lang='en'] .centerModal .option > span:first-child {
+  overflow-wrap: anywhere;
+}
+:root[lang='en'] .detail .tabs button {
+  padding-inline: 10px;
+  font-size: 13px;
+}
+:root[lang='en'] .personalMenu.moreMenu {
+  width: 210px;
+}
+:root[lang='en'] .context.addmenu {
+  min-width: 208px;
+}
+:root[lang='en'] .agentSections nav button {
+  min-height: 32px;
+  height: auto;
+  padding-block: 7px;
+  line-height: 1.22;
+  text-align: left;
+}
+:root[lang='en'] .agentSections nav button svg {
+  flex: none;
+}
+:root[lang='zh-TW'] body {
+  font-family: 'Inter Variable', 'Noto Sans TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', sans-serif;
+}
+@media (max-height: 660px) {
+  .login .dropTrigger.loginLanguage {
+    bottom: 9px;
+    right: 12px;
+  }
+}

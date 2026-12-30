@@ -1,0 +1,645 @@
+.mentionChip {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 4px;
+  font-weight: 620;
+  line-height: 20px;
+  max-width: min(310px, 68%);
+  white-space: nowrap;
+}
+.mentionChip > span:last-child,
+.atMenu :is(b, span) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.atMenu {
+  position: fixed;
+  width: min(362px, calc(100vw - 20px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--text) 13%, transparent);
+  padding: 5px;
+  border-radius: 16px;
+  z-index: 116;
+  color: var(--text);
+  box-shadow:
+    0 5px 24px #0003,
+    0 1px 3px #0001;
+  animation: popAt 0.14s ease-out;
+  transform-origin: bottom left;
+  scroll-padding: 5px;
+}
+@keyframes popAt {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.98);
+  }
+}
+.atMenu button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  text-align: left;
+  height: 30px;
+  white-space: nowrap;
+  padding: 0 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: background 0.09s;
+}
+.atMenu button[aria-selected='true'] {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.atMenu button > svg {
+  flex-shrink: 0;
+  color: var(--quiet);
+}
+.atMenu b {
+  font-weight: 510;
+  flex-shrink: 1;
+}
+.atMenu span,
+.atMenu small {
+  color: var(--quiet);
+  font-size: 13px;
+}
+.atMenu span {
+  max-width: 39%;
+  flex-shrink: 2;
+}
+.atMenu small {
+  margin-left: auto;
+}
+
+.link {
+  color: inherit;
+  cursor: pointer;
+  text-underline-offset: 2px;
+}
+.link:hover {
+  text-decoration-thickness: 1.5px;
+  opacity: 0.88;
+}
+.dictate {
+  position: relative;
+}
+.dictating {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1px;
+  background: var(--control);
+  border-radius: 18px;
+  height: 28px;
+  color: var(--text);
+  animation: popAt 0.16s ease-out;
+  grid-column: 3;
+  grid-row: 2;
+}
+.dictating button {
+  padding: 0 7px;
+  height: 100%;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.dictating button:last-child {
+  padding-inline: 4px 6px;
+  color: var(--quiet);
+}
+.dictating button:hover,
+.callPanel button:hover {
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.voiceSpin {
+  animation: voiceSpin 1s linear infinite;
+}
+@keyframes voiceSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.callPanel {
+  position: relative;
+  border-radius: 20px 20px 0 0;
+  margin: 0 7px;
+  container-type: inline-size;
+}
+.callPanel::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+  border-bottom: 1px solid var(--field-border);
+}
+.callStrip,
+.voiceSettings label,
+.voiceSettings footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.callStrip {
+  height: 44px;
+  padding: 0 2px 0 5px;
+}
+.callStrip time {
+  color: var(--text);
+  font-weight: 550;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  border-radius: 18px;
+  padding: 4px 8px;
+  background: color-mix(in srgb, var(--talk) 14%, transparent);
+}
+.callStrip > small {
+  font-size: 12px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.callStrip > .voiceGear {
+  margin-left: auto;
+}
+.callStrip > button,
+.voiceGear > button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--control);
+  color: var(--quiet);
+}
+.callStrip > button svg,
+.voiceGear > button svg {
+  width: 16px;
+  height: 16px;
+}
+.callStrip button:is([aria-pressed='true'], [aria-expanded='true']) {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 13%, transparent);
+}
+.callStrip .hangup,
+.callStrip .hangup:hover {
+  background: #d82b3d;
+  color: white;
+}
+.callStrip .hangup:hover {
+  filter: brightness(1.15);
+}
+.composer .mini.callSubmit {
+  color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 19%, transparent);
+}
+.soundWave,
+.voiceConnecting {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  width: 145px;
+  color: var(--talk);
+  min-width: 0;
+  height: 28px;
+}
+.soundWave i {
+  display: block;
+  flex: 1;
+  background: currentColor;
+  border-radius: 3px;
+  transform: scaleY(0.12);
+  height: 95%;
+  transition: transform 0.09s;
+}
+.callStrip .soundWave {
+  mask-image: linear-gradient(90deg, #0003, #0007 70%, #000);
+}
+.dictating .soundWave {
+  width: 20px;
+  gap: 2px;
+  color: var(--quiet);
+  height: 17px;
+}
+.voiceConnecting {
+  height: 4px;
+  background: var(--control);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.voiceConnecting::after {
+  content: '';
+  width: 35%;
+  height: 100%;
+  background: currentColor;
+  animation: voiceConnect 0.86s ease-in-out alternate infinite;
+  border-radius: 4px;
+}
+@keyframes voiceConnect {
+  from {
+    transform: translateX(-10%);
+  }
+  to {
+    transform: translateX(200%);
+  }
+}
+.callStrip:is([data-phase='正在说话'], [data-phase='正在朗读']) i {
+  animation: talk 0.68s ease-in-out infinite alternate;
+}
+.callStrip:is([data-phase='等待回复'], [data-phase='转写中']) i {
+  animation: talk 0.88s ease-in-out infinite alternate;
+  height: 30%;
+}
+@keyframes talk {
+  0%,
+  25% {
+    transform: scaleY(0.17);
+  }
+  75% {
+    transform: scaleY(0.94);
+  }
+  100% {
+    transform: scaleY(0.52);
+  }
+}
+.voiceLog {
+  overflow: hidden;
+}
+.voiceLog > div {
+  border-top: 1px solid var(--hairline);
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+}
+.voiceLog small {
+  margin: auto;
+  color: var(--quiet);
+}
+.voiceLog p {
+  color: var(--text);
+  max-width: 84%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  border-radius: 14px;
+  font-size: 14px;
+  padding: 7px 12px;
+  line-height: 1.48;
+}
+.voiceLog p[data-side='user'] {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--text) 15%, transparent);
+}
+.voiceSettings {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  right: min(24%, 103px);
+  width: min(304px, 98%);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--field-border);
+  border-radius: 17px;
+  box-shadow: var(--float-shadow);
+  animation: popAt 0.16s ease-out;
+  z-index: 20;
+  padding: 12px;
+  max-height: min(calc(100vh - 325px), var(--settings-space, 455px));
+  font-size: 13px;
+}
+.voiceSettings label,
+.voiceSettings footer {
+  justify-content: space-between;
+  flex-shrink: 0;
+  font-weight: 550;
+  padding: 2px 5px 10px;
+}
+.voiceSettings label {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+.rateBar {
+  position: relative;
+  display: block;
+  flex: 1;
+  height: 20px;
+  min-width: 80px;
+  background: var(--control);
+  border-radius: 99px;
+  --fill: color-mix(in srgb, var(--talk) 80%, #321823);
+}
+.rateFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(20px + (100% - 20px) * var(--fraction));
+  background: var(--fill);
+  border-radius: 99px;
+  transition: width 0.13s var(--curve);
+}
+.rateFill:after {
+  content: '';
+  position: absolute;
+  inset: 1.5px 1.5px 1.5px auto;
+  width: 17px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #0002;
+  z-index: 2;
+}
+.rateDots {
+  position: absolute;
+  inset: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rateDots i {
+  width: 4px;
+  height: 4px;
+  background: color-mix(in srgb, var(--text) 52%, transparent);
+  border-radius: 50%;
+}
+.rateDots i[data-lit='true'] {
+  background: #0004;
+}
+:root .voiceSettings .rateBar input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+  appearance: none;
+}
+.rateBar input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+}
+.rateBar:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--quiet);
+  outline-offset: 2px;
+}
+.rateBar:active .rateFill {
+  transition-duration: 0.055s;
+}
+.voiceSettings .rateValue {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  line-height: 24px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.rateValue span {
+  transform-origin: 70% center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .rateValue span[data-slide]:not([data-slide='']) {
+    animation: rateTick 290ms cubic-bezier(0.18, 0.8, 0.24, 1);
+  }
+}
+.rateValue [data-slide='up'] {
+  --enter-y: 7px;
+}
+.rateValue [data-slide='down'] {
+  --enter-y: -7px;
+}
+@keyframes rateTick {
+  from {
+    opacity: 0.54;
+    transform: translateY(var(--enter-y)) scale(0.88);
+  }
+  48% {
+    color: var(--talk);
+    transform: translateY(calc(var(--enter-y) * -0.14)) scale(1.14);
+    font-weight: 720;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.voiceChoices .voiceSelect:hover {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.voiceChoices .voiceSelect:focus-visible {
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+.voiceSettings footer {
+  border-top: 1px solid var(--hairline);
+  padding: 12px 5px 2px;
+}
+.voiceChoices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: 320px;
+  padding: 2px 5px 8px;
+}
+.voiceChoices > div {
+  position: relative;
+  border-radius: 13px;
+  border: 1px solid var(--field-border);
+  overflow: hidden;
+  min-height: 82px;
+}
+.voiceChoices [data-active='true'] {
+  border-color: var(--talk);
+  background: color-mix(in srgb, var(--talk) 6%, transparent);
+}
+.voiceSelect {
+  color: var(--text);
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  padding: 11px;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+.voiceSelect > svg {
+  color: var(--talk);
+  margin-bottom: 6px;
+}
+.voiceSelect strong {
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.voiceSelect small {
+  color: var(--quiet);
+  font-size: 12px;
+}
+
+.thread .callReceipt {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 7px;
+  margin: 12px auto;
+  line-height: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+.thread .callReceipt + .date {
+  margin-top: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thread .callReceipt {
+    animation: routineIn 0.2s ease-out;
+  }
+}
+.liveInfo strong,
+.engineRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.voiceLog p[data-side='user'] {
+  align-self: flex-end;
+  color: white;
+  background: var(--tint);
+}
+.liveInfo {
+  gap: 7px;
+  padding: 16px;
+}
+.liveInfo strong {
+  color: var(--text);
+  justify-content: flex-start;
+}
+.liveInfo svg {
+  color: var(--talk);
+}
+.liveInfo p,
+.engineModal p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--quiet);
+}
+.engineModal {
+  width: min(425px, 94vw);
+  max-height: calc(100vh - 74px);
+  overflow: auto;
+}
+.engineModal p {
+  margin-bottom: 12px;
+}
+.engineRow {
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 13px;
+  color: var(--text);
+}
+.engineRow span {
+  flex: 1;
+}
+.engineRow small {
+  color: var(--quiet);
+  margin-top: 3px;
+}
+.engineRow:not(:disabled):hover {
+  background: var(--hover);
+}
+.engineRow[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.engineRow[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+.engineModal > small {
+  margin-top: 12px;
+}
+
+@container (max-width:485px) {
+  .voiceSettings {
+    right: 1%;
+  }
+  .callStrip > small {
+    display: none;
+  }
+  .callStrip {
+    gap: 5px;
+  }
+  .soundWave {
+    gap: 1px;
+  }
+}
+@container (max-width:310px) {
+  .callStrip .soundWave {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atMenu,
+  .voiceSettings,
+  .dictating,
+  .voiceConnecting::after,
+  .callStrip .soundWave i {
+    animation: none !important;
+  }
+}
+
+.composer .mini.stopCurrent {
+  color: var(--quiet);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.composer .mini.stopCurrent:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 11%, transparent);
+}
+.thread .line .sendIssue {
+  color: var(--danger);
+  flex: none;
+  padding: 5px;
+  border-radius: 50%;
+  align-self: center;
+}
+.thread .sendIssue:hover {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .stopCurrent + .send {
+    animation: followUpIn 0.14s var(--curve);
+  }
+}
+@keyframes followUpIn {
+  from {
+    opacity: 0.45;
+    scale: 0.82;
+  }
+}

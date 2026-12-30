@@ -1,0 +1,276 @@
+.botProfile[data-directory='true'] .profileScroll {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+}
+.botProfile[data-directory='true'] .profileBanner {
+  height: 78px;
+  flex: none;
+}
+.botProfile[data-directory='true'] .profileContent {
+  margin: 0 auto;
+  width: 100%;
+  min-height: 0;
+  padding-bottom: 14px;
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+}
+.botProfile[data-directory='true'] .profileHero {
+  margin-top: -32px;
+  grid-row: 1 / 3;
+  align-self: start;
+  margin-right: 14px;
+}
+.botProfile[data-directory='true'] .profileContent h2 {
+  font-size: 19px;
+  margin: 8px 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.botProfile[data-directory='true'] .profileSheet,
+.botProfile[data-directory='true'] .profileTabs {
+  grid-column: 1 / -1;
+}
+.botProfile[data-directory='true'] .profileSheet {
+  min-height: 0;
+  overflow: clip;
+}
+.botProfile[data-directory='true'] .profileTabs {
+  clear: both;
+  margin-top: 16px;
+  padding-top: 2px;
+}
+.botProfile[data-directory='true'] .syncName {
+  display: none;
+}
+.profileBanner {
+  transition: height 0.2s var(--curve);
+}
+.agentSections {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(158px, 25%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: clamp(14px, 2vw, 28px);
+  padding-top: 10px;
+  container-type: inline-size;
+}
+.agentSections .profileSave {
+  position: static;
+  transform: none;
+  grid-column: 1/-1;
+  justify-self: center;
+  margin-top: 10px;
+}
+.agentSections nav {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0 6px 8px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agentSections :is(nav, .agentPage, .capList) {
+    transition: scrollbar-color 140ms ease;
+  }
+}
+.agentSections h5 {
+  color: var(--quiet);
+  margin: 15px 10px 5px;
+  font-weight: 500;
+  font-size: 12px;
+}
+.agentSections nav button,
+.sectionSearch,
+.sectionIntro,
+.overviewTiles button,
+.reloadConfig {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.agentSections nav button {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  text-align: left;
+  color: var(--text);
+  border-radius: 10px;
+  font-size: 13px;
+}
+.agentSections nav button i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone);
+  margin-left: auto;
+}
+.agentSections nav button svg,
+.overviewTiles svg {
+  color: var(--quiet);
+}
+.agentSections nav button:hover,
+.overviewTiles button:hover {
+  background: var(--hover);
+}
+.agentSections nav button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--tone) 14%, var(--panel));
+  font-weight: 560;
+}
+.agentSections nav button[aria-pressed='true'] svg,
+.sectionIntro > svg {
+  color: var(--tone);
+}
+.sectionSearch {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding-inline: 10px;
+  border: 1px solid var(--field-border);
+  border-radius: 20px;
+  color: var(--quiet);
+  box-shadow: 0 -4px 0 4px var(--canvas);
+}
+:root .botProfile .sectionSearch input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  height: 34px;
+  font-size: 13px;
+  box-shadow: none;
+  color: var(--text);
+}
+.agentPage {
+  min-width: 0;
+  padding: 4px 8px 14px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.agentPage .quietStatus {
+  width: 100%;
+  margin: 20px auto;
+  text-align: center;
+}
+.agentPage .routineOpen small {
+  display: block;
+  color: var(--quiet);
+}
+.agentPage .settingRow:focus-within,
+.agentPage .settingRow:hover {
+  background: light-dark(#15233808, var(--hover));
+}
+.sectionIntro {
+  gap: 13px;
+  margin-bottom: 20px;
+}
+.sectionIntro svg {
+  flex: none;
+}
+.sectionIntro strong {
+  font-size: 17px;
+  font-weight: 600;
+}
+.sectionIntro p,
+.sectionNote,
+.agentPage > small {
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.agentPage > small {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+}
+.overviewTiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-block: 22px;
+}
+.overviewTiles button {
+  padding: 16px 13px;
+  border-radius: 14px;
+  border: 1px solid var(--field-border);
+  background: var(--panel);
+  font-size: 13px;
+}
+.overviewTiles button span {
+  text-align: left;
+  flex: 1;
+}
+.agentPage .settingRow {
+  font-size: 13.5px;
+  min-height: 58px;
+  margin: 0;
+}
+.agentPage .settingRow small {
+  display: block;
+  color: var(--quiet);
+  font-size: 11px;
+  line-height: 1.4;
+}
+.agentPage .settingRow input {
+  text-align: right;
+  max-width: 50%;
+  field-sizing: content;
+}
+.agentPage .settingRow .dropTrigger {
+  max-width: 52%;
+}
+.agentPage .settingRow.longField {
+  flex-direction: column;
+  align-items: stretch;
+}
+.agentPage .settingRow.longField > span {
+  flex: none;
+}
+.agentPage .longField textarea {
+  background: var(--canvas);
+  min-height: 90px;
+  resize: vertical;
+}
+.agentPage > p {
+  text-align: center;
+}
+.agentPage .reloadConfig {
+  margin: 12px auto;
+  color: var(--quiet);
+  font-size: 13px;
+}
+.confirmField {
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+@container (max-width:660px) {
+  .agentSections .overviewTiles {
+    grid-template-columns: 1fr;
+  }
+  .agentPage .settingRow:not(button) {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .agentPage .settingRow input,
+  .agentPage .settingRow .dropTrigger {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+  .agentPage .settingRow {
+    padding: 10px;
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profileBanner {
+    transition: none;
+  }
+}

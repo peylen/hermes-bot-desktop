@@ -1,0 +1,816 @@
+:root {
+  --canvas: #121212;
+  --rail: #0e0e0e;
+  --card: #202020;
+  --text: #f3f3f3;
+  --quiet: #aaa;
+  --hover: #303030;
+  --hairline: #ffffff12;
+  --blue: #6bb5ff;
+  --danger: #fd536a;
+  --float-shadow: 0 18px 58px #0005, 0 3px 10px #0003;
+  --curve: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+body,
+.shell,
+main,
+.right,
+.modal,
+.login {
+  background: var(--canvas);
+  color: var(--text);
+}
+.left {
+  background: var(--rail);
+  --rim: var(--rail);
+}
+.foot {
+  background: linear-gradient(transparent, var(--rail) 40%);
+}
+button svg {
+  pointer-events: none;
+}
+.circle,
+.mini,
+.nameplate,
+.share {
+  transition:
+    background 0.14s,
+    transform 0.16s var(--curve),
+    box-shadow 0.18s;
+}
+.circle:active,
+.mini:active {
+  transform: scale(0.91) !important;
+}
+.roster {
+  padding-inline: 12px;
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  margin-right: -10px;
+  overscroll-behavior: contain;
+}
+.rosterRow {
+  padding: 0 7px;
+  height: 56px;
+  margin: 1px 0;
+}
+.rowWrap {
+  min-width: 0;
+  transition: opacity 110ms var(--curve);
+}
+.pinned .rosterRow {
+  margin: 0;
+}
+.rowWrap.lifting {
+  opacity: 0.32;
+}
+:root:not([data-motion='reduce']) .rowWrap[data-landing] .rosterRow {
+  animation: rosterLand 155ms var(--curve);
+  transform-origin: 24px center;
+}
+@keyframes rosterLand {
+  from {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+}
+.roster[data-dragging] {
+  cursor: grabbing;
+  overflow-anchor: none;
+}
+.roster[data-dragging] * {
+  cursor: inherit;
+}
+.rowWrap[data-insert]::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  height: 2px;
+  inset-inline: 7px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 60%, transparent);
+}
+.rowWrap[data-insert='before']::after {
+  top: 0;
+}
+.rowWrap[data-insert='after']::after {
+  bottom: 0;
+}
+.left:not(.compactRail) .pinned[data-insert]::after {
+  inset: 9px auto 9px -3px;
+  width: 2px;
+  height: auto;
+}
+.left:not(.compactRail) .pinned[data-insert='after']::after {
+  left: auto;
+  right: -3px;
+}
+.rosterRow:hover {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.rosterRow.chosen:hover {
+  background: transparent;
+}
+.rosterRow .highlight {
+  background: var(--card);
+}
+.rowText {
+  padding-right: 3px;
+}
+.rowText:has(+ .unread) {
+  padding-right: 13px;
+}
+.unread {
+  top: calc(50% - 4px);
+  right: 8px;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px var(--card);
+}
+.pinned .unread {
+  top: 10px;
+}
+.rowWrap:hover .more {
+  display: none;
+}
+.rowWrap:focus-within .more {
+  display: block;
+}
+.ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: translate;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  box-shadow: var(--float-shadow);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 6px;
+  width: 86px;
+  height: 94px;
+  animation: lift 115ms var(--curve);
+}
+.ghost .avatar,
+.ghost .avatar * {
+  pointer-events: none;
+}
+:root[data-motion='reduce'] .ghost {
+  animation: none;
+}
+.ghost strong {
+  font-size: 12px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@keyframes lift {
+  from {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+.folder {
+  border-radius: 12px;
+  transition: background 0.16s;
+  position: relative;
+}
+.folder.target {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.folderRows {
+  overflow: hidden;
+}
+.foldTitle,
+.inlineName:not([type='checkbox']) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  font-size: 13px;
+  background: none;
+  color: var(--quiet);
+  width: 100%;
+  height: 28px;
+  text-align: left;
+  margin: 0;
+}
+input.inlineName:not([type='checkbox']) {
+  height: 28px;
+  margin: 0;
+  font-size: 13px;
+  padding: 0 8px;
+  background: none;
+  border: 0;
+  color: var(--text);
+}
+.foldTitle span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.foldTitle:hover {
+  background: var(--card);
+}
+.foldTitle svg {
+  opacity: 0;
+  transition:
+    opacity 0.14s,
+    transform 0.18s;
+}
+.foldTitle:hover svg,
+.foldTitle.collapsed svg,
+.foldTitle:focus-visible svg {
+  opacity: 0.85;
+}
+.foldTitle.collapsed svg {
+  transform: rotate(-90deg);
+}
+.dropHere,
+.hiddenList {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 8px;
+  color: var(--quiet);
+  font-size: 13px;
+  min-height: 28px;
+}
+.hiddenList {
+  width: 100%;
+  margin: 13px 0;
+  min-height: 38px;
+  border-radius: 10px;
+}
+.hiddenList span {
+  margin-left: auto;
+}
+.hiddenList:hover {
+  background: var(--card);
+}
+.rim,
+.pinTip,
+.context,
+.modal.palette,
+.modal.confirmRemove,
+.emojiBar,
+.rowAction,
+.ghost {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--float-shadow);
+}
+.pinTip {
+  z-index: 45;
+  position: fixed;
+  width: 260px;
+  padding: 9px 11px;
+  border-radius: 13px;
+  pointer-events: none;
+  transform-origin: left center;
+  font-size: 13px;
+}
+.pinTip strong {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 3px;
+  line-height: 20px;
+}
+.pinTip > span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+  line-height: 19px;
+}
+.context.rosterMenu {
+  width: 202px;
+  border-radius: 14px;
+  z-index: 48;
+  padding: 6px;
+}
+.rosterMenu button {
+  padding: 0 8px;
+  gap: 9px;
+  height: 32px;
+  line-height: 1.4;
+  margin: 2px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rosterMenu button svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+}
+.rosterMenu button.danger,
+.rosterMenu button.danger svg {
+  color: var(--danger);
+}
+.rosterMenu button[aria-expanded='true'],
+.rosterMenu button:not(:disabled):hover {
+  background: var(--hover);
+}
+.rosterMenu button:disabled {
+  opacity: 0.33;
+}
+.rosterMenu hr {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 6px 8px;
+}
+.sendTo {
+  position: relative;
+}
+.sendTo > button svg:last-child {
+  margin-left: auto;
+}
+.context.flyout {
+  position: absolute;
+  min-width: 182px;
+  max-width: 202px;
+  max-height: min(332px, 65vh);
+  overflow: auto;
+}
+.confirmRemove.modal {
+  width: 322px;
+  padding: 20px 16px 16px;
+  border-radius: 20px;
+}
+.confirmRemove.modal h2 {
+  text-align: left;
+  font-size: 16px;
+  margin: 0 8px 6px;
+}
+.confirmRemove.modal p {
+  font-size: 14px;
+  color: var(--quiet);
+  padding: 0 8px;
+}
+.confirmRemove.modal .dismiss,
+.palette .dismiss {
+  display: none;
+}
+.actions .destructive {
+  background: #e42449;
+  color: white;
+}
+.actions .destructive:hover {
+  background: #fa3153;
+}
+.palette.modal {
+  width: min(562px, 94vw);
+  height: min(644px, calc(100vh - 72px));
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.palette h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.palette .search {
+  padding: 0 20px;
+  display: flex;
+  flex: none;
+  color: var(--quiet);
+  height: 52px;
+  align-items: center;
+  margin: 0;
+  gap: 13px;
+}
+.palette .search input:not([type='checkbox']) {
+  background: none;
+  border: 0;
+  font-size: 14px;
+  color: var(--text);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  outline: 0;
+}
+.palette .results {
+  max-height: none;
+  flex: 1;
+  padding: 0 8px 14px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scroll-padding: 12px;
+  mask-image: linear-gradient(transparent, black 13px, black calc(100% - 12px), transparent);
+}
+.palette h4 {
+  font-weight: 500;
+  font-size: 12px;
+  margin: 14px 8px 4px;
+  color: var(--quiet);
+}
+.palette .results button {
+  height: 48px;
+  margin-bottom: 2px;
+  gap: 7px;
+  display: flex;
+  align-items: center;
+  padding: 4px 10px 4px 8px;
+  border-radius: 13px;
+}
+.palette .results button:hover {
+  background: transparent;
+}
+.palette .results button[aria-selected='true'] {
+  background: var(--hover);
+}
+.resultIcon {
+  width: 33px;
+  display: grid;
+  place-items: center;
+  color: var(--quiet);
+  flex-shrink: 0;
+}
+.resultIcon > svg {
+  width: 17px;
+  height: 17px;
+}
+.appTile {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  color: #95dccc;
+  background: #143d38;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.match {
+  min-width: 0;
+  flex: 1;
+}
+.palette .match strong {
+  display: flex;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+.palette .match strong span {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.palette .match strong span:not(:last-child) {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 4px;
+  color: var(--quiet);
+}
+.palette .match small {
+  line-height: 18px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.palette .results p {
+  margin: 36px;
+  text-align: center;
+}
+.spin {
+  animation: spin 0.85s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.prefs {
+  width: min(680px, 94vw);
+}
+.prefsGrid {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 18px;
+  min-height: 360px;
+}
+.prefsGrid nav {
+  border-right: 1px solid var(--hairline);
+  padding-right: 12px;
+}
+.prefsGrid nav button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 11px 14px;
+  text-align: left;
+  border-radius: 11px;
+}
+.prefsGrid nav button:hover,
+.prefsGrid nav button.selected {
+  background: var(--hover);
+}
+.prefsGrid svg {
+  width: 17px;
+  height: 17px;
+}
+.prefsGrid article {
+  min-width: 0;
+  max-height: 62vh;
+  overflow: auto;
+  padding-right: 4px;
+}
+.prefsGrid article p {
+  overflow-wrap: anywhere;
+  margin: 16px 0;
+}
+.prefsGrid h3,
+.prefsGrid h4 {
+  margin: 7px 0 14px;
+}
+.prefsGrid h4 {
+  font-weight: 400;
+  color: var(--quiet);
+}
+.option:disabled {
+  opacity: 1;
+}
+kbd {
+  font: 12px inherit;
+  background: var(--hover);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.avatar svg {
+  transform: rotate(calc(-13deg + var(--lean, 0deg)));
+}
+.rosterRow:hover .avatar svg,
+.shapes button:hover .avatar svg {
+  transform: rotate(-1deg) scale(1.035);
+}
+.rosterRow:hover .avatar .body,
+.shapes button:hover .avatar .body {
+  animation: welcome 0.56s cubic-bezier(0.2, 0.83, 0.3, 1);
+}
+.rosterRow:hover .avatar .prop,
+.shapes button:hover .avatar .prop {
+  animation: var(--act, flash) var(--speed, 1.2s) ease-in-out infinite;
+}
+@keyframes welcome {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.07, 0.94) translateY(1px);
+  }
+  55% {
+    transform: scale(0.96, 1.06) translateY(-3px);
+  }
+  78% {
+    transform: scale(1.02, 0.99) translateY(0.5px);
+  }
+}
+.big .avatar {
+  animation: peekIn 0.55s var(--curve);
+}
+@keyframes peekIn {
+  from {
+    transform: translateY(8px) rotate(-12deg) scale(0.94, 0.84);
+  }
+  55% {
+    transform: translateY(-2px) rotate(3deg) scale(1.04, 1.05);
+  }
+}
+.line {
+  position: relative;
+}
+.line.tooling {
+  z-index: 8;
+}
+.bubbleTools {
+  position: relative;
+}
+.tooling .bubbleTools {
+  opacity: 1;
+}
+.bubbleTools .emojiBar,
+.rowAction {
+  position: absolute;
+  right: 2px;
+  bottom: calc(100% + 5px);
+  display: flex;
+  gap: 2px;
+  border-radius: 18px;
+  padding: 5px;
+  white-space: nowrap;
+  animation: fade 0.15s;
+}
+.user .bubbleTools .emojiBar,
+.user .rowAction {
+  right: auto;
+  left: 0;
+}
+.emojiBar button {
+  font-size: 20px;
+  padding: 5px;
+}
+.emojiBar button:hover {
+  transform: translateY(-3px) scale(1.22);
+}
+.rowAction button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+}
+.reactions {
+  position: absolute;
+  bottom: -12px;
+  left: 15px;
+  border-radius: 14px;
+  background: var(--hover);
+  padding: 2px 6px;
+  box-shadow: 0 1px 5px #0002;
+}
+.user .reactions {
+  right: 14px;
+  left: auto;
+}
+.line:has(.reactions) {
+  margin-bottom: 13px;
+}
+.found .bubble {
+  animation: located 1.8s ease-out;
+}
+@keyframes located {
+  0%,
+  38% {
+    box-shadow: 0 0 0 2px var(--accent);
+    background: color-mix(in srgb, var(--accent) 24%, var(--card));
+  }
+}
+.groupChat .line.user .bubble {
+  background: #3b3b3b;
+  border-radius: 20px;
+}
+.groupChat .line.bot .bubble {
+  max-width: min(77%, 680px);
+  position: relative;
+  border-radius: 20px 20px 20px 6px;
+}
+.groupChat .line.bot {
+  margin-top: 28px;
+}
+.groupChat .speakerFace {
+  margin-bottom: 5px;
+  flex: none;
+}
+.groupChat .sender {
+  position: absolute;
+  left: 12px;
+  bottom: calc(100% + 3px);
+  width: max-content;
+  max-width: 90%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--member);
+  font-size: 12px;
+}
+.groupChat .sender + p {
+  margin-top: 0;
+}
+.groupChat .mini.groupMic {
+  background: white;
+  color: #191919;
+}
+.groupChat .mention {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: bottom;
+  font-weight: 600;
+  gap: 4px;
+  color: var(--member);
+  font-size: inherit;
+  line-height: 1.55;
+}
+.groupChat .mention:hover {
+  text-decoration: underline;
+}
+@container (max-width:465px) {
+  .bubbleTools {
+    position: absolute;
+    bottom: 0;
+    right: 3px;
+    background: var(--canvas);
+    border-radius: 13px;
+    pointer-events: none;
+  }
+  .line.user .bubbleTools {
+    right: auto;
+    left: 0;
+  }
+  .line:hover .bubbleTools,
+  .line.tooling .bubbleTools {
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar svg {
+    transform: rotate(-8deg) !important;
+  }
+  .look {
+    transform: none !important;
+  }
+}
+
+.sendTo:has(.flyout):before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 100%;
+  width: 12px;
+}
+.ghost {
+  padding: 4px 6px;
+  gap: 1px;
+}
+.ghost strong {
+  flex-shrink: 0;
+  line-height: 18px;
+}
+.results .groupface {
+  display: inline-grid;
+  overflow: visible;
+}
+.results .avatar {
+  display: inline-flex;
+  overflow: visible;
+}
+.palette .match strong span {
+  flex: 0 1 auto !important;
+}
+.palette .match strong span:not(:last-child) {
+  flex: 0 0 auto !important;
+}
+.palette .match strong span:last-child {
+  min-width: 0;
+}
+.groupChat .line.bot.attributed {
+  margin-top: 31px;
+}
+.groupChat .line.bot.attributed .bubble {
+  border-radius: 20px;
+  min-width: 110px;
+}
+.groupChat .line.bot.attributed .sender {
+  font-size: 12px;
+  font-weight: 500;
+}
+.groupChat .line.bot.attributed .sender + p {
+  margin-top: 0;
+}
+.groupChat .line.user + .line.bot.attributed {
+  margin-top: 36px;
+}
+.groupChat .line.user .bubble {
+  border-radius: 20px;
+  padding-block: 9px;
+}
+.rowWrap:has(.rosterRow:focus:not(:focus-visible)) .more {
+  display: none;
+}
+.prefs nav button:not(.selected):hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+body:has(.rosterMenu) .rowWrap .more,
+.rowWrap.lifting .more {
+  display: none;
+}
+.modal.palette {
+  animation: paletteIn 0.18s var(--curve);
+}
+@keyframes paletteIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% - 6px)) scale(0.976);
+  }
+}

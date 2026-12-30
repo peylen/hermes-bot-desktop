@@ -1,0 +1,584 @@
+.modal.hubModal {
+  --inset: clamp(22px, 3.3vw, 36px);
+  width: min(955px, 94vw);
+  height: min(745px, calc(100vh - 86px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 22px;
+  background: var(--canvas);
+  color: var(--text);
+  border: 1px solid var(--hairline);
+  container-type: inline-size;
+  box-shadow: 0 26px 100px #0004;
+}
+.hubModal > h2 {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.hubModal > .dismiss {
+  top: 8px;
+  right: 9px;
+  z-index: 3;
+}
+.hubHeader {
+  padding: 44px var(--inset) 9px;
+  flex: none;
+}
+.hubLine,
+.hubLine button,
+.hubOwner,
+.hubFind,
+.hubFind > button,
+.hubTabs,
+.hubKinds,
+.hubChips,
+.hubHeading,
+.hubHeading button,
+.hubRow,
+.hubState,
+.hubAccount,
+.hubButtons,
+.hubButtons button,
+.hubSummary,
+.hubNote,
+.hubLookup,
+.hubNext,
+.stackMarks {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hubLine {
+  min-width: 0;
+  gap: 9px;
+}
+.hubTabs {
+  gap: 19px;
+}
+.hubModal button {
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
+}
+.hubTabs button {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.28px;
+  padding-block: 8px;
+  color: var(--quiet);
+  position: relative;
+}
+.hubTabs button:is(:hover, [aria-pressed='true']) {
+  color: var(--text);
+}
+.hubTabs button i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--text);
+  border-radius: 3px;
+}
+.hubManage,
+.hubBack,
+.hubReload,
+.hubAdd,
+.hubHeading button,
+.hubUpdate,
+.hubNext,
+.hubLookup > button:not(.dropTrigger) {
+  border-radius: 18px;
+  color: var(--quiet);
+  font-weight: 510;
+  font-size: 13px;
+  padding: 7px 9px;
+}
+.hubManage,
+.hubBack + .hubReload {
+  margin-left: auto;
+}
+.hubModal
+  :is(
+    .hubManage,
+    .hubBack,
+    .hubReload,
+    .hubAdd,
+    .hubHeading button,
+    .hubAccount,
+    .hubNext,
+    .hubUpdate,
+    .hubLookup > button
+  ):hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.hubReload,
+.hubAdd {
+  padding: 7px;
+}
+.hubBack {
+  margin-left: -8px;
+}
+.hubFind {
+  margin: 17px 0 12px;
+  border-radius: 30px;
+  min-height: 36px;
+  color: var(--quiet);
+  background: var(--panel);
+  border: 1px solid var(--field-border);
+  padding: 2px 4px 2px 13px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.16s;
+}
+.hubFind:hover,
+.hubFind:focus-within {
+  border-color: color-mix(in srgb, var(--text) 25%, transparent);
+}
+.hubFind:focus-within {
+  box-shadow: 0 0 0 3px var(--hairline);
+}
+:root .hubModal .hubFind input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  height: 28px;
+  font-size: 14px;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  color: var(--text);
+}
+.hubOwner {
+  gap: 3px;
+  padding-left: 10px;
+  border-left: 1px solid var(--hairline);
+  max-width: 38%;
+}
+.hubOwner .avatar {
+  flex: none;
+}
+.hubModal .hubOwner .dropTrigger {
+  background: none;
+  border: 0;
+  max-width: 158px;
+  padding: 5px 7px 5px 4px;
+  min-width: 0;
+}
+.hubFilters {
+  gap: 7px;
+  white-space: nowrap;
+}
+.hubFilters button {
+  height: 29px;
+  font-size: 12.5px;
+  flex: none;
+}
+.hubKinds {
+  gap: 1px;
+  border-right: 1px solid var(--hairline);
+  padding-right: 8px;
+}
+.hubKinds button,
+.hubChips button,
+.hubFilters .dropTrigger {
+  padding: 0 11px;
+  font-weight: 510;
+  border-radius: 19px;
+  background: var(--panel);
+  border: 0;
+  color: var(--text);
+  box-shadow: none;
+  gap: 5px;
+}
+.hubFilters .dropTrigger {
+  max-width: 136px;
+  min-width: 0;
+}
+.hubKinds button {
+  background: none;
+  color: var(--quiet);
+}
+.hubKinds button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--field-border);
+  background: var(--panel);
+  color: var(--text);
+}
+.hubFilters button:not([aria-pressed='true']):hover,
+.hubOwner .dropTrigger:hover,
+.hubButtons button:hover {
+  background: var(--hover);
+}
+.hubChips {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.hubChips button[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--canvas);
+}
+.hubFilters .dropTrigger.hubOrder {
+  margin-left: auto;
+  padding-inline: 8px;
+}
+.hubFilters .hubMore {
+  max-width: 132px;
+}
+.hubScroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  mask-image: linear-gradient(transparent, #000 8px, #000 calc(100% - 9px), transparent);
+}
+.hubBody {
+  padding: 5px calc(var(--inset) - 9px) 37px var(--inset);
+}
+.hubSection {
+  margin: 9px 0 28px;
+}
+.hubHeading {
+  justify-content: space-between;
+  margin: 0 0 12px;
+  min-height: 29px;
+}
+.hubHeading strong {
+  font-size: 14px;
+  font-weight: 590;
+  letter-spacing: -0.12px;
+}
+.hubHeading button {
+  font-size: 12px;
+  padding: 5px 0 5px 8px;
+  gap: 2px;
+}
+.hubSection .hubRows {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 32px;
+  margin-top: 0;
+}
+.hubRow {
+  padding: 9px 7px;
+  min-height: 58px;
+  min-width: 0;
+  margin-inline: -7px;
+  text-align: left;
+  border-radius: 15px;
+  gap: 11px;
+  color: var(--text);
+}
+.hubRow:hover,
+.hubRow:focus-visible {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.hubRow:active {
+  transform: scale(0.987);
+}
+.hubCopy {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.hubCopy b,
+.hubCopy small,
+.hubSummary small,
+.hubSummary strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hubRows .hubCopy b {
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 585;
+}
+.hubRows .hubCopy small {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--quiet);
+  font-weight: 430;
+  margin: 0;
+}
+.hubState {
+  padding: 5px 10px;
+  border-radius: 22px;
+  font-size: 12px;
+  background: var(--panel);
+  font-weight: 520;
+  gap: 3px;
+  flex: none;
+  line-height: 15px;
+}
+.hubState[data-on='true'] {
+  color: var(--quiet);
+  background: none;
+  padding-right: 3px;
+}
+.hubState svg {
+  color: #39b688;
+}
+.hubRow:hover .hubState[data-on='false'] {
+  background: var(--text);
+  color: var(--canvas);
+}
+.hubMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  font-weight: 650;
+  border-radius: 11px;
+  color: color-mix(in srgb, var(--mark), var(--text) 25%);
+  background: color-mix(in srgb, var(--mark) 17%, var(--panel));
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: transform 0.2s var(--curve);
+}
+.hubMark[data-logo='true'] {
+  background: #fff;
+}
+.hubMark[data-logo='true'] :is(svg, img) {
+  width: 65%;
+  height: 65%;
+  object-fit: contain;
+}
+.hubRow:hover .hubMark {
+  transform: translateY(-1px) scale(1.035);
+}
+.stackMarks {
+  gap: 0;
+  padding-left: 6px;
+}
+.stackMarks .hubMark {
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  font-size: 10px;
+  box-shadow: 0 0 0 1px var(--canvas);
+  margin-left: -6px;
+}
+.stackMarks svg {
+  width: 12px;
+  height: 12px;
+}
+.hubSummary {
+  gap: 16px;
+  padding: 20px 0;
+}
+.hubSummary .hubMark {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+}
+.hubSummary > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.hubSummary strong {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.hubSummary small {
+  color: var(--quiet);
+  font-size: 13px;
+  margin-top: 5px;
+}
+.hubPrimary,
+.hubButtons button,
+.hubEmpty button,
+.hubNote button {
+  font-size: 13px;
+  line-height: 18px;
+  padding: 8px 16px;
+  border-radius: 24px;
+  background: var(--panel);
+}
+.hubPrimary {
+  background: var(--text);
+  color: var(--canvas);
+  font-weight: 580;
+  flex: none;
+}
+.hubPrimary:hover {
+  opacity: 0.86;
+}
+.hubDetail p,
+.hubDetail dd,
+.hubDetail dt,
+.hubButtons,
+.hubNote,
+.hubLookup {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.hubDetail p {
+  white-space: pre-wrap;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.hubButtons,
+.hubLookup {
+  flex-wrap: wrap;
+  margin: 12px 0 18px;
+}
+.hubDetail dl,
+.hubDetail section {
+  margin-top: 24px;
+}
+.hubDetail dl > div {
+  display: grid;
+  grid-template-columns: 128px 1fr;
+  padding-block: 12px;
+  border-top: 1px solid var(--hairline);
+}
+.hubDetail dd {
+  color: var(--text);
+  margin: 0;
+}
+.hubAccount {
+  gap: 10px;
+  width: 100%;
+  padding: 14px;
+  margin-top: 6px;
+  border-radius: 13px;
+  background: var(--panel);
+}
+.hubAccount small {
+  color: var(--quiet);
+  margin-left: auto;
+}
+.hubNote {
+  margin-block: 8px;
+  gap: 7px;
+  font-size: 12px;
+}
+.hubNote button {
+  padding: 3px 9px;
+}
+.hubNote svg {
+  flex: none;
+}
+.hubNext {
+  margin: auto;
+}
+.hubUpdate {
+  float: right;
+  margin-top: 6px;
+  background: var(--panel);
+}
+.hubEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 70px 0;
+  color: var(--quiet);
+}
+.hubEmpty strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.hubSkeleton {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  padding-top: 24px;
+}
+.hubSkeleton i {
+  height: 40px;
+  background: linear-gradient(100deg, var(--panel), var(--hover), var(--panel));
+  border-radius: 12px;
+}
+.hubModal > .sectionNote,
+.hubModal > .resourceNote,
+.hubModal > .error {
+  margin: 6px auto 12px;
+  text-align: center;
+}
+@container (max-width:780px) {
+  .hubChips button:nth-child(n + 4) {
+    display: none;
+  }
+  .hubFilters .dropTrigger {
+    max-width: 113px;
+  }
+  .hubSection .hubRows {
+    column-gap: 21px;
+  }
+  .hubOwner .dropTrigger {
+    max-width: 107px;
+  }
+}
+@container (max-width:640px) {
+  .hubSection .hubRows {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hubChips {
+    display: none;
+  }
+  .stackMarks {
+    display: none;
+  }
+  .hubTabs {
+    gap: 10px;
+  }
+  .hubTabs button {
+    font-size: 14px;
+  }
+  .hubFilters {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hubModal button,
+  .hubMark {
+    transition: none;
+  }
+}
+
+:root[data-theme='light'] .modal.hubModal {
+  --panel: #f0f0f1;
+  box-shadow: 0 18px 64px #0002;
+}
+.hubModal .hubSetup {
+  padding: 16px 20px;
+  background: var(--panel);
+  border-radius: 16px;
+  margin: 16px 0;
+}
+.hubSetup svg[role='img'] {
+  border-radius: 12px;
+}
+.hubSetup p {
+  user-select: text;
+  font-size: 13px;
+  margin-block: 10px;
+}
+.hubSetup .hubButtons button {
+  background: var(--canvas);
+}
+.hubSetup code {
+  font-size: 14px;
+  user-select: all;
+}
+.hubModal .hubUpdate {
+  float: none;
+  margin-right: 8px;
+}

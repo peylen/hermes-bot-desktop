@@ -1,0 +1,83 @@
+.appTip,
+body .pinTip {
+  background: light-dark(#fff, #2b2b2b);
+  color: var(--text);
+  box-shadow:
+    0 9px 24px light-dark(#14172119, #0005),
+    0 2px 6px light-dark(#11131b0a, #0002);
+  border: 1px solid light-dark(#11131b07, #ffffff0e);
+  border-radius: 10px;
+  pointer-events: none;
+  user-select: none;
+  font:
+    450 12px/18px 'Inter Variable',
+    'Microsoft YaHei UI',
+    sans-serif;
+  app-region: no-drag;
+}
+.appTip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px 10px;
+  width: max-content;
+  max-width: min(330px, calc(100vw - 16px));
+  overflow: hidden;
+}
+.appTip:popover-open {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.appTip span {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.appTip kbd {
+  color: inherit;
+  opacity: 0.86;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.appTip kbd:empty {
+  display: none;
+}
+.appTip[data-side='right'] {
+  --tip-x: -3px;
+  --tip-y: 0px;
+}
+.appTip[data-side='bottom'] {
+  --tip-y: -3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .appTip:popover-open {
+    animation: tipReveal 0.14s var(--curve);
+  }
+}
+@keyframes tipReveal {
+  from {
+    opacity: 0;
+    translate: var(--tip-x, 0px) var(--tip-y, 3px);
+    scale: 0.98;
+  }
+}
+
+.pinTip strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+  max-height: 3em;
+  overflow: hidden;
+}
+.pinTip > span {
+  font-size: 12px;
+  line-height: 18px;
+}

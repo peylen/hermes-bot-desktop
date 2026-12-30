@@ -1,0 +1,483 @@
+.updateEntry {
+  display: inline-flex;
+  position: relative;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--quiet);
+  width: 35px;
+  height: 35px;
+  border-radius: 18px;
+  app-region: no-drag;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.updateEntry:hover {
+  color: var(--text);
+  background: var(--hairline);
+}
+.updateEntry[data-alert]::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff9817;
+}
+.foot .updateEntry {
+  margin: 0 5px 0 auto;
+}
+.left:not(.compactRail) .foot .user {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.left:not(.compactRail) .foot .user span {
+  flex: none;
+}
+.login .loginUpdates {
+  position: fixed;
+  bottom: 16px;
+  left: 18px;
+  width: auto;
+  padding: 0 12px;
+  font-size: 13px;
+}
+/* The sign-in screen sits above an interrupted session. Only its own
+   update dialog should be allowed above that screen. */
+:root:has(.login .loginUpdates[aria-expanded='true']) .veil.modalShade {
+  z-index: 83;
+}
+:root:has(.login .loginUpdates[aria-expanded='true']) .updatesPanel {
+  z-index: 84;
+}
+.modal.updatesPanel {
+  width: min(464px, calc(100vw - 40px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.updateBody,
+.modal.companionModal {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.updateBody {
+  margin: 0 -12px;
+  padding: 0 12px;
+}
+.updateIntro,
+.updateRow,
+.updateIntro strong,
+.updateIntro [role='status'],
+.updatePlugin .updateRow > span,
+.updateRow > button,
+.updateLog summary,
+.companionPrompt,
+.companionPrompt button,
+.updateFooter .primary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.updateIntro {
+  gap: 14px;
+  margin: 0 0 14px;
+}
+.updateIntro strong {
+  flex-wrap: wrap;
+  font-size: 21px;
+  font-weight: 625;
+  letter-spacing: -0.55px;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.updateIntro strong span {
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 515;
+  padding: 3px 7px;
+  border-radius: 7px;
+  background: var(--well);
+  color: var(--quiet);
+}
+.updateIntro [role='status'] {
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.updateIntro :is([data-phase='ready'], [data-phase='current']) svg {
+  color: light-dark(#168155, #53d498);
+  stroke-width: 2.5;
+}
+.updatesPanel p,
+.updatesPanel small,
+.updatesPanel .updateSub,
+.companionOffline {
+  color: var(--quiet);
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.updatesPanel p {
+  margin: 5px 0 9px;
+}
+.updatesPanel .updateTip {
+  margin: -4px 0 12px;
+}
+.updatesPanel progress {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin-bottom: 16px;
+  appearance: none;
+}
+.updatesPanel progress::-webkit-progress-bar {
+  border-radius: 6px;
+  background: var(--well);
+  overflow: hidden;
+}
+.updatesPanel progress::-webkit-progress-value {
+  background: #ffa413;
+  border-radius: 6px;
+}
+.updateLog {
+  border-radius: 14px;
+  background: var(--well);
+  font-size: 13px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.updateLog summary {
+  cursor: pointer;
+  padding: 12px;
+  font-weight: 530;
+}
+.updateLog summary span {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--quiet);
+  font-weight: 430;
+}
+.updateLog summary svg {
+  color: var(--quiet);
+}
+.updateLog[open] summary svg {
+  transform: rotate(90deg);
+}
+.updateNotes {
+  max-height: 130px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  padding: 0 14px 12px 34px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.updateNotes li + li {
+  margin-top: 4px;
+}
+.updateNotes li::marker {
+  color: var(--quiet);
+}
+.updateOptions {
+  padding: 1px 2px 7px;
+}
+.updatesPanel .updateRow {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 510;
+  min-height: 42px;
+  text-align: left;
+}
+.updatesPanel .updateRow[role='switch'] {
+  padding: 8px 0;
+}
+.updateRow[role='switch'] span small {
+  display: block;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.updatesPanel .updateRow > button {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--well);
+  border-radius: 11px;
+  padding: 7px 11px;
+  min-height: 30px;
+  width: auto;
+  max-width: 65%;
+  justify-content: center;
+}
+.updatesPanel .updateRow button:hover:enabled,
+.updateLog summary:hover {
+  background: var(--hover);
+}
+.updatesPanel .updatePlugin {
+  padding: 10px 2px 2px;
+  border-top: 1px solid var(--stroke);
+}
+.modal.companionModal {
+  width: min(408px, calc(100vw - 36px));
+  --pad: 24px;
+}
+.companionModal > .avatar {
+  order: -1;
+  flex: none;
+  align-self: center;
+  margin: 4px 0 12px;
+}
+.companionModal .dialogHeading {
+  padding: 0;
+  justify-content: center;
+  margin: 0 0 7px;
+}
+:root .modal.companionModal .dialogHeading h2 {
+  text-align: center;
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 620;
+  letter-spacing: -0.45px;
+}
+.companionContent {
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0 4px;
+  margin: 0 -4px;
+}
+.companionContent p {
+  margin: 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+.companionContent .pluginLead {
+  white-space: pre-line;
+}
+.companionContent .pluginLead,
+.companionContent .pluginNotice {
+  font-size: 13.5px;
+  line-height: 1.65;
+  text-wrap: balance;
+  max-width: 315px;
+  margin: 0 auto;
+}
+.pluginOrigin {
+  background: var(--well);
+  border-radius: 14px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+}
+.companionModal .pluginOrigin {
+  margin: 20px 0 10px;
+}
+.pluginOrigin summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 14px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 530;
+}
+.pluginOrigin summary:hover {
+  background: var(--hover);
+}
+.pluginOrigin summary span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.pluginOrigin summary svg:last-child {
+  color: var(--quiet);
+  transition: transform 160ms ease;
+}
+.pluginOrigin[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.pluginOrigin code {
+  color: var(--quiet);
+  font:
+    12px/1.65 ui-monospace,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.pluginOrigin > div {
+  display: grid;
+  gap: 3px;
+  padding: 11px 14px;
+  border-top: 1px solid var(--stroke);
+}
+.companionContent .updateNotes {
+  background: var(--well);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+.companionContent .companionOffline {
+  margin-top: 14px;
+}
+.companionContent .companionOffline summary {
+  margin: 0 auto;
+}
+.companionContent .companionOffline p {
+  text-align: left;
+  margin-top: 8px;
+}
+:root .modal.companionModal .actions {
+  margin-top: 21px;
+  gap: 10px;
+}
+:root[data-theme] .modal.companionModal .actions button {
+  flex: 1 0 110px;
+  height: 40px;
+  font-size: 14px;
+}
+:root[data-theme] .modal.companionModal .actions button.primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1.6;
+  flex-basis: 145px;
+}
+.updatePlugin .updateRow > span svg {
+  color: var(--quiet);
+}
+.updatePlugin .updateNotes {
+  margin-top: 7px;
+  background: var(--well);
+  padding: 11px;
+  border-radius: 10px;
+}
+.updatePlugin small {
+  display: block;
+}
+.companionSource {
+  font:
+    11.5px/1.65 ui-monospace,
+    Consolas,
+    monospace;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.companionOffline {
+  margin: 6px 0 0;
+}
+.companionOffline summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.updatesPanel .updateSub {
+  color: var(--key-blue);
+  margin-top: 5px;
+}
+.companionOffline summary:hover,
+.updatesPanel .updateSub:hover {
+  color: var(--text);
+}
+:root .updatesPanel .updateFooter {
+  margin-top: 14px;
+  padding-top: 15px;
+  border-top: 1px solid var(--stroke);
+}
+.updateFooter small {
+  margin-right: auto;
+}
+.updateFooter time {
+  display: block;
+  font-size: 11px;
+}
+:root[data-theme] .updatesPanel .updateRow .switch {
+  flex: none;
+  width: 36px;
+  height: 22px;
+  padding: 2px;
+  background: light-dark(#c7c7ca, #535356);
+  transition: background-color 160ms;
+}
+:root[data-theme] .updatesPanel .updateRow .switch.on {
+  background: var(--key-blue);
+}
+.updatesPanel .updateRow .switch::before {
+  width: 18px;
+  height: 18px;
+}
+.updatesPanel .updateRow .switch.on::before {
+  transform: translateX(14px);
+}
+.companionPrompt {
+  align-self: center;
+  flex: none;
+  max-width: calc(100% - 32px);
+  margin: 3px auto 8px;
+  gap: 0;
+  border: 1px solid var(--hairline);
+  background: light-dark(#fafafa, #1b1b1b);
+  border-radius: 22px;
+  padding: 3px;
+}
+.companionPrompt button {
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 12.5px;
+  font-weight: 510;
+  min-width: 0;
+  min-height: 32px;
+}
+.companionPrompt button:last-child {
+  flex: none;
+}
+.companionPrompt button span:not(.avatar) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.companionPrompt svg:not(.avatar svg) {
+  flex: none;
+}
+.companionPrompt button > svg {
+  color: var(--quiet);
+}
+.companionPrompt button:hover {
+  background: var(--hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .updateSpin {
+    animation: updateSpin 1s linear infinite;
+  }
+  :root:not([data-motion='reduce'])
+    :is(.companionPrompt, .updateIntro [role='status'], .updateLog[open] .updateNotes) {
+    animation: updateReveal 180ms var(--curve) both;
+  }
+  .updateLog summary svg,
+  .companionPrompt button,
+  .updateRow button {
+    transition:
+      transform 0.18s,
+      background 0.16s;
+  }
+  .updatesPanel progress::-webkit-progress-value {
+    transition: width 0.2s ease-out;
+  }
+}
+@keyframes updateSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes updateReveal {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict'
+import { start } from './helpers.mjs'
+const { app, page: p, shot, errors } = await start()
+const button = (name) => p.getByRole('button', { name, exact: true })
+try {
+  await shot('login')
+  await button('离线预览').click()
+  await p.locator('.nameplate').waitFor()
+  await shot('chat')
+  await button('新建 Bot (Ctrl N)').click()
+  await p.locator('.picker').waitFor()
+  await shot('create')
+  assert.equal(await p.locator('.shapes button').count(), 14)
+  assert.equal(await p.locator('.colors button').count(), 11)
+  await button('财务助手').click()
+  await button('颜色 8').click()
+  await p.locator('.create input').fill('蓝色账本')
+  await button('创建').click()
+  await p.locator('.nameplate').getByText('蓝色账本').waitFor()
+  await p.locator('.ProseMirror').fill('你好，今天情况怎么样？')
+  await button('发送').click()
+  await p
+    .getByText(/这里是离线预览/)
+    .first()
+    .waitFor()
+  await p.locator('.pins button').first().click()
+  await p.locator('.nameplate').click()
+  await shot('details')
+  await button('收起详情').click()
+  await button('搜索 (Ctrl K)').click()
+  await p.locator('.search input').fill('蓝色')
+  await p.locator('.results button').first().click()
+  await p.locator('.nameplate').getByText('蓝色账本').waitFor()
+  await p.keyboard.press('Control+Shift+n')
+  await p.locator('.search input').fill('测试群')
+  await p.locator('.results button').nth(0).click()
+  await p.locator('.results button').nth(1).click()
+  await p.locator('.actions .primary').click()
+  await p.locator('.nameplate').getByText('测试群').waitFor()
+  assert.deepEqual(errors, [])
+  console.log('Electron UI OK')
+} catch (e) {
+  await shot('failure')
+  throw e
+} finally {
+  await app.close()
+}

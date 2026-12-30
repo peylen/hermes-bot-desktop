@@ -1,0 +1,1042 @@
+/* Desktop-level preferences must apply before the settings chunk is opened. */
+.shell main {
+  --base: var(--chat-font, 15px);
+}
+.shell .thread .line .bubble {
+  line-height: calc(var(--base) + 7px);
+}
+:root[data-spacing='tight'] .thread {
+  gap: 1px;
+}
+:root[data-spacing='wide'] .thread {
+  gap: 10px;
+}
+:root[data-previews='off'] .rowText > span {
+  display: none;
+}
+:root[data-avatars='off'] .avatar *,
+:root[data-motion='reduce'] .avatar * {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-motion='reduce']
+  :is(
+    .modal,
+    .veil,
+    .personalMenu,
+    .dropPopup,
+    .routineNotice,
+    .callReceipt,
+    .line,
+    .bubble,
+    .agentPage,
+    .syncScene,
+    .syncScene *
+  ) {
+  animation: none !important;
+  transition: none !important;
+}
+:root .modal.centerModal {
+  width: min(900px, 94vw);
+  height: min(662px, calc(100dvh - 72px));
+  --row-inset: 14px;
+  --page-gutter: 30px;
+  background: var(--canvas);
+  border-radius: 21px;
+}
+:root .centerModal .prefsGrid {
+  grid-template-columns: 24% minmax(0, 1fr);
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}
+:root .centerModal nav {
+  padding: 12px;
+  scroll-padding-block: 8px;
+  overscroll-behavior: contain;
+}
+:root .centerModal nav button {
+  font-size: 14px;
+  border-radius: 9px;
+  height: 36px;
+  font-weight: 480;
+  gap: 11px;
+}
+.centerModal nav button svg {
+  stroke-width: 1.8;
+}
+.centerModal nav button:nth-child(7),
+.centerModal nav button:nth-child(13) {
+  position: relative;
+  margin-top: 19px;
+}
+.centerModal nav button:is(:nth-child(7), :nth-child(13)):before {
+  content: '';
+  position: absolute;
+  inset: -10px 8px auto;
+  height: 1px;
+  background: var(--hairline);
+}
+:root .centerModal nav button.selected {
+  background: light-dark(#0000000d, #ffffff13);
+  color: var(--text);
+}
+.centerModal .centerPane {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  container-type: inline-size;
+}
+.centerModal .centerPane > h3 {
+  margin: 0;
+  padding: 22px 54px 8px calc(var(--page-gutter) + var(--row-inset));
+  font-size: 21px;
+  font-weight: 560;
+  line-height: 29px;
+  letter-spacing: -0.4px;
+}
+:root .centerModal > .dismiss {
+  top: 22px;
+  right: 20px;
+  z-index: 4;
+}
+:root .centerModal article {
+  padding: 12px calc(var(--page-gutter) - 8px) 28px var(--page-gutter);
+  mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  scroll-padding-block: 12px 74px;
+  overflow-x: hidden;
+  min-height: 0;
+  overscroll-behavior: contain;
+  animation: sectionIn 0.15s var(--curve);
+}
+@keyframes sectionIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+.centerModal .aboutPage {
+  display: grid;
+  gap: clamp(22px, 5vh, 38px);
+  padding-top: clamp(12px, 4vh, 32px);
+}
+.centerModal .aboutBrand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+}
+.centerModal .aboutBrand strong {
+  margin: 13px 0 5px;
+  color: var(--text);
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+  font-weight: 650;
+}
+.centerModal .aboutMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 9px;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 20px;
+}
+.centerModal .aboutVersion {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.centerModal .aboutVersion::before {
+  content: '·';
+  margin-right: 9px;
+}
+.centerModal .aboutActions {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 19px;
+  max-width: 100%;
+}
+.centerModal .aboutActions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 8px 18px;
+  color: var(--canvas);
+  background: var(--text);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 20px;
+  transition: opacity 150ms, transform 150ms;
+}
+.centerModal .aboutActions .aboutRepository {
+  color: var(--text);
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  padding-inline: 14px;
+  gap: 6px;
+}
+.centerModal .aboutRepository:hover {
+  background: var(--hover);
+}
+.centerModal .aboutUpdate:hover {
+  opacity: 0.88;
+}
+.centerModal .aboutActions button:active {
+  transform: scale(0.97);
+}
+.centerModal .aboutActions button:focus-visible {
+  outline: 2px solid var(--key-blue);
+  outline-offset: 3px;
+}
+.centerModal .aboutLinks .option > svg:first-child {
+  stroke-width: 1.8;
+  color: var(--quiet);
+}
+.centerModal .aboutLinks .option > span {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-height: 640px) {
+  .centerModal .aboutPage {
+    gap: 18px;
+    padding-top: 3px;
+  }
+  .centerModal .aboutBrand .avatar {
+    max-width: 64px;
+    max-height: 64px;
+  }
+  .centerModal .aboutBrand strong {
+    font-size: 22px;
+    margin-top: 8px;
+  }
+  .centerModal .aboutActions {
+    margin-top: 12px;
+  }
+}
+@container (max-width: 330px) {
+  .centerModal .aboutActions button,
+  .centerModal .aboutActions .aboutRepository {
+    padding-inline: 10px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .centerModal .aboutRepository svg:last-child { display: none; }
+  .centerModal .aboutMeta {
+    flex-direction: column;
+    gap: 0;
+  }
+  .centerModal .aboutVersion::before {
+    display: none;
+  }
+}
+@media (max-height: 510px) {
+  .centerModal .aboutPage {
+    gap: 14px;
+    padding-top: 0;
+  }
+  .centerModal .aboutBrand {
+    display: grid;
+    grid-template-columns: 56px minmax(0, max-content);
+    justify-content: center;
+    column-gap: 13px;
+    text-align: left;
+  }
+  .centerModal .aboutBrand .avatar {
+    grid-row: span 2;
+    max-width: 56px;
+    max-height: 56px;
+  }
+  .centerModal .aboutBrand strong {
+    margin: 0;
+    font-size: 20px;
+  }
+  .centerModal .aboutMeta {
+    align-items: flex-start;
+    justify-content: flex-start;
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .centerModal .aboutActions {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 10px;
+  }
+  .centerModal .aboutActions button {
+    min-height: 32px;
+    padding-block: 6px;
+  }
+  .centerModal .aboutLinks .option {
+    min-height: 39px;
+  }
+}
+.centerModal article > h4:first-child {
+  margin-top: 0;
+}
+.centerModal article h4 {
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 19px;
+}
+.centerModal article h4 > .dropTrigger {
+  margin-left: auto;
+}
+:root .centerModal .prefsCard {
+  border-radius: 16px;
+  padding-inline: var(--row-inset);
+  margin-bottom: 0;
+}
+.centerModal .prefsCard .option {
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: 13.5px;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.centerModal .prefsCard .option > span:first-child:not(.avatar) {
+  min-width: 0;
+  flex: 1;
+}
+.centerModal .prefsCard .option small,
+.centerModal .centerNote,
+.centerModal .sectionNote {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--quiet);
+  font-weight: 400;
+}
+.centerModal .prefsCard .option > small {
+  max-width: 57%;
+  text-align: right;
+}
+.centerModal .prefsCard .option span small {
+  display: block;
+  margin-top: 2px;
+}
+.centerModal .prefsCard .option > svg,
+.centerModal .prefsCard .option .avatar,
+.centerModal .scopeRow .avatar {
+  flex: none;
+}
+.centerModal .prefsCard .option .avatar {
+  display: inline-flex;
+  overflow: visible;
+}
+.centerModal .prefsCard .option.identityRow {
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 56px;
+  padding-block: 10px;
+}
+.centerModal .identityRow .rowCopy {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+}
+.centerModal .identityRow .rowName {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  line-height: 20px;
+}
+.centerModal .prefsCard .identityRow .rowCopy small {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin-top: 2px;
+}
+.centerModal .prefsCard .option .startupHint {
+  flex: none;
+  white-space: nowrap;
+}
+.centerModal .prefsCard .option small:empty {
+  display: none;
+}
+.centerModal .identityRow > svg {
+  color: var(--quiet);
+}
+.centerModal .rowValue {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 60%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.centerModal .prefsCard .usageRetry {
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+.centerModal .prefsCard .option > span:not(.avatar, .rowCopy) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.centerModal .prefsCard .option .voicePick {
+  min-width: 0;
+  max-width: 55%;
+}
+.centerModal .prefsCard .option .voicePick span {
+  min-width: 0;
+}
+.centerModal .prefsCard:empty {
+  display: none;
+}
+.centerModal .prefsCard .option .avatar svg,
+.centerModal .avatar svg {
+  width: 100%;
+  height: 100%;
+}
+.centerModal .prefsCard .option kbd {
+  margin-left: 4px;
+}
+:root .centerModal article .centerNote {
+  margin: 8px 12px 13px;
+}
+.centerModal .option.danger {
+  color: var(--danger) !important;
+}
+.centerModal .prefsCard .dropTrigger,
+.centerModal .scopeRow .dropTrigger,
+.centerModal .centerFields .dropTrigger {
+  box-shadow: none;
+  max-width: 55%;
+  background: transparent;
+  border: 1px solid var(--field-border);
+  height: 32px;
+  font-size: 13px;
+}
+.centerModal :is(.scopeRow, .prefsCard, .centerFields) .dropTrigger:is(:hover, [aria-expanded='true']) {
+  background: var(--hover);
+}
+.centerModal .scopeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 var(--row-inset);
+  margin-bottom: 13px;
+}
+.scopeRow > span {
+  flex: 1;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.centerModal .prefsIcon {
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--quiet);
+  flex: none;
+}
+.centerModal .prefsIcon:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.centerFind {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--field-border);
+  border-radius: 22px;
+  padding: 0 12px;
+  background: var(--panel);
+  color: var(--quiet);
+}
+:root[data-theme] .centerModal .centerFind input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  color: var(--text);
+  padding: 0;
+  height: 35px;
+  font-size: 13px;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.centerFind:focus-within {
+  border-color: color-mix(in srgb, var(--text) 25%, transparent);
+}
+.centerTabs {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 14px 12px;
+  font-size: 12.5px;
+  color: var(--quiet);
+}
+.centerTabs button,
+.centerAction,
+.centerSave button,
+.keyBottom button {
+  background: var(--panel);
+  font-size: 12.5px;
+  color: var(--text);
+  border-radius: 18px;
+  padding: 7px 12px;
+}
+.centerModal .centerTabs button:not([aria-pressed='true']) {
+  background: light-dark(#0000000b, var(--panel));
+}
+.centerModal .centerTabs button:not([aria-pressed='true']):hover {
+  background: light-dark(#00000014, #ffffff17);
+}
+.centerTabs button:hover,
+.centerAction:hover,
+.keyBottom button:hover {
+  background: var(--hover);
+}
+.centerTabs button[aria-pressed='true'] {
+  color: var(--canvas);
+  background: var(--text);
+}
+.centerModal fieldset {
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+.centerModal .resourceHost {
+  border: 0;
+}
+.centerModal fieldset.centerFields {
+  padding-inline: var(--row-inset);
+  border-radius: 16px;
+  background: var(--card);
+}
+.centerModal .centerFields .centerField > .settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 0;
+  min-height: 55px;
+  line-height: 1.45;
+  margin: 0;
+  color: var(--text);
+}
+.centerModal .centerFields .settingRow > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.centerModal .centerFields .settingRow small {
+  display: block;
+  white-space: normal;
+  margin-top: 3px;
+}
+.centerModal .centerFields .centerField > .longField {
+  align-items: stretch;
+  gap: 8px;
+  padding-block: 13px;
+}
+.centerModal .centerFields .longField > span {
+  flex: none;
+}
+.centerModal .centerFields .settingRow .dropTrigger {
+  max-width: 48%;
+  min-width: min(98px, 48%);
+}
+.centerModal .centerAction {
+  flex: none;
+  white-space: nowrap;
+}
+.centerModal .prefsCard .option:has(> .centerAction + .centerAction) {
+  flex-wrap: wrap;
+}
+.centerModal .prefsCard .option:has(> .centerAction + .centerAction) > span:first-child {
+  flex: 1 0 min(150px, 100%);
+}
+.centerModal .centerFields .centerField .settingRow .dropTrigger:focus-visible {
+  border-color: var(--key-blue);
+}
+.centerModal .settingRow .switch {
+  margin: 0;
+}
+.centerModal .centerFields button.settingRow:hover {
+  background: transparent;
+}
+.centerModal .centerFields button.settingRow:hover > span {
+  color: var(--key-blue);
+}
+.centerModal .centerFields button.settingRow:active {
+  transform: none;
+}
+.centerModal .centerFields button.settingRow:active .switch {
+  transform: scale(0.94);
+}
+.centerModal .centerFields button.settingRow:focus-visible {
+  outline-offset: -2px;
+  border-radius: 7px;
+}
+.centerModal .centerFields .settingRow:focus-within > span {
+  color: var(--key-blue);
+}
+.centerField + .centerField {
+  border-top: 1px solid var(--hairline);
+}
+.centerField[data-changed='true'] > .settingRow > span {
+  color: var(--key-blue);
+}
+.centerModal .settingRow {
+  font-size: 13.5px;
+  min-height: 54px;
+  text-indent: 0;
+  margin: 0;
+  gap: 11px;
+  background: none;
+  color: var(--text);
+}
+.centerModal .settingRow small {
+  font-weight: 400;
+  line-height: 1.5;
+}
+.centerModal .settingRow .switch {
+  background: var(--hover);
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 24px;
+  padding: 2px;
+}
+.centerModal .settingRow .switch:before {
+  width: 20px;
+  height: 20px;
+  box-shadow: 0 1px 3px #0001;
+}
+.centerModal .settingRow .switch.on {
+  background: var(--key-blue);
+}
+.centerModal .settingRow .switch.on:before {
+  transform: translateX(16px);
+}
+:root[data-theme] .centerModal :is(.settingRow, .prefsCard .option) input {
+  width: min(224px, 48%);
+  max-width: 48%;
+  margin: 0;
+  padding: 7px 9px;
+  background: var(--canvas);
+  border: 1px solid var(--field-border);
+  font-size: 13px;
+  text-align: right;
+  min-width: 0;
+  height: 34px;
+  border-radius: 9px;
+}
+:root[data-theme] .centerModal .centerFields .settingRow input[type='number'] {
+  width: min(124px, 48%);
+  font-variant-numeric: tabular-nums;
+}
+:root[data-theme] .centerModal .centerFields :is(input, textarea) {
+  transition:
+    border-color 140ms,
+    box-shadow 140ms;
+}
+:root[data-theme] .centerModal .centerFields :is(input, textarea):hover {
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
+}
+:root[data-theme] .centerModal .centerFields :is(input, textarea):focus {
+  border-color: var(--key-blue);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--key-blue) 14%, transparent);
+  outline: none;
+}
+.centerModal .longField {
+  align-items: stretch;
+  flex-direction: column;
+}
+:root[data-theme] .centerModal .longField textarea {
+  border: 1px solid var(--field-border);
+  background: var(--canvas);
+  margin: 0;
+  padding: 9px 11px;
+  border-radius: 10px;
+  width: 100%;
+  color: var(--text);
+  resize: vertical;
+  min-height: 94px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.centerModal .centerAction {
+  background: var(--hover);
+}
+.centerModal .capFilter input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+}
+.centerModal .accountVault {
+  margin-top: 18px;
+  overflow: visible;
+  padding: 0;
+}
+.centerModal .accountVault .agentCollection h4,
+.centerModal .globalSettings .agentCollection h4 {
+  margin: 22px 13px 7px;
+  font-size: 13px;
+}
+.centerModal .agentCollection h4 button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.centerModal .reloadConfig {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 15px auto;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.centerModal .reloadConfig:hover {
+  color: var(--text);
+}
+.centerSave {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 14px;
+  background: var(--canvas);
+  position: sticky;
+  bottom: -28px;
+  z-index: 2;
+  border-top: 1px solid var(--hairline);
+  margin-top: 14px;
+}
+.centerSave span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.55;
+  max-height: 88px;
+  overflow: auto;
+}
+.centerSave button {
+  flex: none;
+  padding-inline: 16px;
+}
+:root[data-theme] .centerSave button.primary {
+  background: var(--text);
+  color: var(--canvas);
+}
+.reviewList {
+  max-height: 45vh;
+  overflow: auto;
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.reviewList section {
+  background: var(--well);
+  padding: 12px 14px;
+  margin: 7px 0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+.reviewList p {
+  white-space: pre-wrap;
+}
+.centerBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4ch;
+  flex: 0 0 clamp(102px, 29cqi, 166px);
+  text-align: right;
+  white-space: nowrap;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.centerBar progress {
+  width: 100%;
+  min-width: 0;
+  height: 5px;
+  appearance: none;
+}
+.centerBar progress::-webkit-progress-bar {
+  background: var(--hover);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.centerBar progress::-webkit-progress-value {
+  background: var(--text);
+  border-radius: 99px;
+}
+:root[data-theme] .modal.shortcutSheet {
+  width: min(900px, 94vw);
+  background: var(--panel);
+  max-height: calc(100dvh - 64px);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.shortcutSheet .dialogHeading {
+  margin-bottom: 14px;
+}
+.keyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  min-height: 0;
+  overflow: auto;
+}
+.keyGrid section + section {
+  margin-top: 22px;
+}
+.keyGrid h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--quiet);
+  font-weight: 530;
+}
+.keyGrid section > :is(div, button) {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13.5px;
+}
+.keyGrid section button:hover {
+  color: var(--key-blue);
+}
+.keyGrid kbd {
+  display: inline-flex;
+  background: var(--hover);
+  border-radius: 5px;
+  font:
+    500 11px/19px 'Inter Variable',
+    sans-serif;
+  padding-inline: 6px;
+  margin-left: 3px;
+  color: var(--text);
+}
+.keyBottom {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: 12px;
+}
+.keyBottom button {
+  background: var(--hover);
+}
+@media (max-width: 820px) {
+  :root .modal.centerModal {
+    --page-gutter: 18px;
+    --row-inset: 12px;
+  }
+  .keyGrid {
+    gap: 20px;
+  }
+  :root .centerModal .prefsGrid {
+    grid-template-columns: 160px minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  :root .centerModal > .dismiss {
+    top: 15px;
+    right: 14px;
+  }
+  :root .centerModal .prefsGrid {
+    grid-template-columns: 128px minmax(0, 1fr);
+  }
+  :root .centerModal nav {
+    padding: 6px;
+  }
+  :root .centerModal nav button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .keyGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .centerModal article {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .centerModal article {
+  animation: none;
+}
+
+.centerModal .prefsCard .option > span:first-child:not(.rowCopy) > span {
+  display: inline;
+  vertical-align: middle;
+}
+.centerModal .prefsCard .option > span:first-child:not(.rowCopy) > kbd {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+.centerModal .prefsCard .option span small {
+  white-space: normal;
+}
+.centerModal .prefsCard .option .dropTrigger span {
+  display: block;
+}
+.centerModal .resourceHost > .option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 14px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--field-border);
+}
+.centerModal .centerField .fallbackRows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 13px 0;
+  border: none;
+  gap: 8px;
+}
+.centerModal .centerField .fallbackRows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  gap: 6px;
+  margin: 0;
+}
+.centerModal .centerField .fallbackRows button {
+  margin: 0;
+  white-space: nowrap;
+  min-height: 32px;
+}
+.centerModal .centerField .fallbackRows > button {
+  justify-self: start;
+  padding: 6px 12px;
+}
+:root[data-theme] .centerModal .fallbackRows input {
+  width: 100%;
+  border: 1px solid var(--field-border);
+  min-width: 0;
+  border-radius: 9px;
+  height: 36px;
+  margin: 0;
+  padding: 6px 9px;
+  background: var(--canvas);
+  font-size: 13px;
+}
+@container (max-width:430px) {
+  .centerModal .centerPane > h3 {
+    padding-block: 15px 3px;
+    font-size: 18px;
+  }
+  .centerModal .prefsCard .option.identityRow {
+    gap: 8px;
+  }
+  .centerModal .centerFields .centerField > label.settingRow:not(.longField):has(input[type='text']) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  :root[data-theme] .centerModal .centerFields .settingRow input[type='text'] {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+  }
+  .centerModal .centerTabs {
+    gap: 4px;
+  }
+  .centerModal .centerTabs button {
+    padding: 6px 9px;
+  }
+  .centerModal .centerField .fallbackRows > div {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .centerModal .fallbackRows input {
+    grid-column: 1;
+  }
+  .centerModal .fallbackRows > div > button {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .centerModal .centerBar {
+    flex-basis: 98px;
+    gap: 5px;
+  }
+}
+
+/* Keep the inner highlight clear of the card corners and dividers. */
+:root[data-theme] .centerModal .prefsCard button.option:not(:disabled):is(:hover, :focus-visible),
+:root[data-theme] .centerModal .centerFields button.settingRow:not(:disabled):is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--text);
+}
+.centerModal :is(.prefsCard button.option, .centerFields button.settingRow) {
+  position: relative;
+  isolation: isolate;
+}
+.centerModal :is(.prefsCard button.option, .centerFields button.settingRow)::before {
+  content: '';
+  position: absolute;
+  inset: 4px calc(6px - var(--row-inset));
+  border-radius: 10px;
+  z-index: -1;
+  pointer-events: none;
+  background: light-dark(#15233808, #ffffff0b);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.centerModal
+  :is(.prefsCard button.option, .centerFields button.settingRow):not(:disabled):is(
+    :hover,
+    :focus-visible
+  )::before {
+  opacity: 1;
+}
+.centerModal .prefsCard button.option:not(:disabled):active {
+  transform: none;
+}
+.centerModal .prefsCard button.option > svg:last-child {
+  transition:
+    color 0.16s,
+    transform 0.16s var(--curve);
+}
+.centerModal .prefsCard button.option:hover > svg.lucide-chevron-right {
+  transform: translateX(2px);
+  color: var(--text);
+}
+:root[data-theme] .centerModal .centerFields button.settingRow:hover > span {
+  color: inherit;
+}
+.centerModal :is(.prefsCard, .centerFields) button:hover .switch {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 5%, transparent);
+}
+.centerModal .switch {
+  transition:
+    background-color 0.18s,
+    box-shadow 0.16s;
+}

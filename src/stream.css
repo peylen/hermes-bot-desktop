@@ -1,0 +1,271 @@
+/* Light follows the writing edge. All decorations are outside the text flow. */
+.thread .line.bot.streaming .bubble:has(.streamHead:not([hidden])) {
+  --flux: color-mix(in srgb, var(--accent) 80%, #ffc887);
+  --flare: color-mix(in srgb, var(--flux) 45%, #fff);
+  --echo: color-mix(in srgb, var(--accent) 65%, #bb8cff);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--flux) 17%, transparent),
+    0 4px 20px color-mix(in srgb, var(--flux) 6%, transparent);
+}
+.streaming .richMessage {
+  position: relative;
+}
+.streaming .richBody::highlight(inkEdge) {
+  color: var(--flare);
+  text-shadow:
+    0 0 3px var(--flux),
+    0 0 10px var(--flux);
+}
+.streaming .richBody::highlight(inkLight) {
+  color: var(--flux);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--flux) 67%, transparent);
+}
+.streaming .richBody::highlight(inkWarm) {
+  color: color-mix(in srgb, var(--flare) 63%, var(--text));
+  text-shadow: 0 0 6px color-mix(in srgb, var(--echo) 42%, transparent);
+}
+.streaming .richBody::highlight(inkSoft) {
+  color: color-mix(in srgb, var(--flux) 18%, var(--text));
+}
+.streamHead {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.12, 0.75, 0.35, 1);
+}
+.streamHead::before,
+.streamHead::after,
+.streamHead i {
+  content: '';
+  position: absolute;
+  display: block;
+}
+.streamHead::before {
+  width: 42px;
+  height: 26px;
+  left: -24px;
+  top: -13px;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--flux) 40%, transparent), transparent 70%);
+  animation: inkBreathe 1.25s ease-in-out infinite alternate;
+}
+.streamHead::after {
+  left: -5px;
+  top: -7px;
+  width: 10px;
+  height: 14px;
+  background: linear-gradient(135deg, var(--flux), white 45%, var(--flare) 64%, var(--echo));
+  clip-path: polygon(
+    50% 0,
+    62% 33%,
+    73% 42%,
+    100% 50%,
+    73% 58%,
+    62% 67%,
+    50% 100%,
+    38% 67%,
+    27% 58%,
+    0 50%,
+    27% 42%,
+    38% 33%
+  );
+  animation: inkStar 1.3s ease-in-out infinite;
+}
+.streamHead i {
+  height: 3px;
+  width: 3px;
+  border-radius: 50%;
+  background: var(--flare);
+  box-shadow: 0 0 5px 1px var(--flux);
+  animation: inkDust 850ms ease-out infinite;
+  --dx: -12px;
+  --dy: -12px;
+}
+.streamHead i:nth-child(2) {
+  --dx: 7px;
+  --dy: -9px;
+  animation-delay: -0.34s;
+  width: 2px;
+  height: 2px;
+}
+.streamHead i:last-child {
+  --dx: -7px;
+  --dy: 11px;
+  animation-delay: -0.58s;
+  background: var(--echo);
+  width: 2px;
+  height: 2px;
+}
+@keyframes inkDust {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2);
+  }
+  28% {
+    opacity: 0.96;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.55);
+  }
+}
+@keyframes inkBreathe {
+  from {
+    transform: scale(0.82);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+@keyframes inkStar {
+  0%,
+  100% {
+    transform: scale(0.86) rotate(0);
+  }
+  48% {
+    transform: scale(1.13) rotate(90deg);
+  }
+}
+:root[data-theme='light'] .thread .line.bot.streaming .bubble:has(.streamHead:not([hidden])) {
+  --flux: color-mix(in srgb, var(--accent) 70%, #461d00);
+  --flare: color-mix(in srgb, var(--accent) 64%, #301400);
+}
+:root[data-theme='light'] .streamHead::after {
+  background: var(--flux);
+}
+@media (prefers-reduced-motion: reduce) {
+  .streamHead {
+    display: none;
+  }
+  .streaming .richBody::highlight(inkEdge),
+  .streaming .richBody::highlight(inkLight),
+  .streaming .richBody::highlight(inkWarm),
+  .streaming .richBody::highlight(inkSoft) {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+.scroll:has(.line.streaming) {
+  overflow-anchor: none;
+}
+.thread .line.bot.streaming .bubble:has(.streamHead:not([hidden])):after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  bottom: 0;
+  left: 15px;
+  right: 15px;
+  height: 1px;
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--flux) 36%,
+      var(--flare) 51%,
+      var(--echo) 68%,
+      transparent 100%
+    )
+    no-repeat;
+  background-size: 38% 100%;
+  opacity: 0.8;
+  filter: drop-shadow(0 0 3px var(--flux));
+  animation: streamSweep 2.25s ease-in-out infinite;
+}
+@keyframes streamSweep {
+  0% {
+    background-position: -65% 50%;
+    opacity: 0;
+  }
+  24%,
+  74% {
+    opacity: 0.82;
+  }
+  100% {
+    background-position: 165% 50%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thread .line.bot.streaming .bubble:has(.streamHead:not([hidden])):after {
+    display: none;
+  }
+}
+
+/* Direct attention to the entire request, without favoring an answer. */
+@property --prompt-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.thread .promptGlow {
+  position: relative;
+  --glint: color-mix(in srgb, var(--accent) 54%, #fff);
+  --rim: color-mix(in srgb, var(--accent) 25%, transparent);
+  box-shadow: 0 5px 24px color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.thread .promptGlow::before,
+.thread .promptGlow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.thread .promptGlow::before {
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--prompt-angle),
+    var(--rim) 0deg,
+    var(--accent) 38deg,
+    var(--glint) 47deg,
+    var(--rim) 65deg 180deg,
+    var(--accent) 220deg,
+    var(--rim) 248deg
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: promptOrbit 5.6s linear infinite;
+}
+.thread .promptGlow::after {
+  box-shadow:
+    inset 0 0 14px color-mix(in srgb, var(--accent) 9%, transparent),
+    0 0 17px color-mix(in srgb, var(--accent) 14%, transparent);
+  animation: promptBreathe 1.75s ease-in-out infinite alternate;
+}
+:root[data-theme='light'] .thread .promptGlow {
+  --glint: color-mix(in srgb, var(--accent) 77%, #28313d);
+  box-shadow:
+    var(--surface-shadow),
+    0 4px 18px color-mix(in srgb, var(--accent) 9%, transparent);
+}
+@keyframes promptOrbit {
+  to {
+    --prompt-angle: 360deg;
+  }
+}
+@keyframes promptBreathe {
+  from {
+    opacity: 0.26;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thread .promptGlow::before {
+    animation: none;
+    background: var(--rim);
+  }
+  .thread .promptGlow::after {
+    display: none;
+  }
+}

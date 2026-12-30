@@ -1,0 +1,910 @@
+/* Dialog surfaces share the same elevation, focus and motion as the chat controls. */
+:root .veil.modalShade {
+  background: light-dark(#00000040, #0009);
+  z-index: 61;
+  backdrop-filter: blur(2.5px);
+  animation: dialogShadeIn 0.18s ease both;
+}
+:root .modal {
+  --sheet: light-dark(#fff, #151515);
+  --well: light-dark(#f6f6f6, #202020);
+  --stroke: light-dark(#16192216, #ffffff13);
+  --glyph: var(--key-blue);
+  --pad: 22px;
+  border-radius: 22px;
+  overscroll-behavior: contain;
+  animation: dialogIn 0.23s var(--curve);
+}
+:root[data-theme] .modal:not(.desktopView, .hubModal, .prefs, .palette) {
+  background: var(--sheet);
+  border: 1px solid var(--stroke);
+  box-shadow:
+    0 26px 85px light-dark(#11182824, #0008),
+    0 5px 18px light-dark(#13181c0c, #0003),
+    inset 0 1px 0 #ffffff05;
+  padding: var(--pad);
+  max-height: calc(100dvh - 58px);
+}
+
+@keyframes dialogShadeIn {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    translate: 0 9px;
+    scale: 0.965;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+:root .modal .dismiss {
+  color: var(--quiet);
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    transform 0.14s;
+}
+:root .modal:not(.desktopView, .hubModal, .prefs, .palette) .dismiss {
+  right: 16px;
+  top: 18px;
+}
+:root .modal .dismiss:is(:hover, :focus-visible) {
+  color: var(--text);
+  background: var(--hover);
+}
+:root .modal .dismiss:active {
+  transform: scale(0.9);
+}
+:root .modal.palette .dismiss {
+  display: none;
+}
+.dialogHeading,
+.dialogCaption,
+.editorOptions button,
+.editorMessage,
+.secretControl button {
+  display: flex;
+  align-items: center;
+}
+.dialogHeading {
+  gap: 13px;
+  margin-bottom: 20px;
+  flex: none;
+  padding-right: 36px;
+}
+.dialogHeading > div {
+  min-width: 0;
+}
+:root .modal .dialogHeading h2 {
+  font-size: 17px;
+  letter-spacing: -0.2px;
+  font-weight: 580;
+  text-align: left;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  padding: 0;
+  margin: 0;
+  max-height: 4.35em;
+  overflow: auto;
+}
+
+.dialogCaption {
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--quiet);
+  gap: 6px;
+  margin-left: auto;
+  max-width: 42%;
+  flex-shrink: 0;
+}
+.dialogCaption .avatar {
+  flex: none;
+}
+.dialogCaption > span:last-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:root .modal .actions {
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  flex: none;
+  margin-top: 20px;
+}
+:root[data-theme] .modal .actions button {
+  font-size: 13px;
+  line-height: 18px;
+  min-width: 78px;
+  height: 35px;
+  flex: 0 0 auto;
+  border-radius: 30px;
+  padding: 0 17px;
+  font-weight: 535;
+  gap: 6px;
+}
+:root[data-theme] .modal .actions button:not(.primary, .destructive) {
+  background: var(--well);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--stroke);
+}
+:root[data-theme] .modal .actions button:not(.primary, .destructive):hover:enabled {
+  background: var(--hover);
+}
+:root[data-theme] .modal .actions button.primary:enabled {
+  background: var(--text);
+  color: var(--canvas);
+}
+:root[data-theme] .modal .actions button.primary:disabled {
+  background: var(--hover);
+  color: var(--quiet);
+}
+:root .modal .actions button.destructive {
+  background: light-dark(#cf2945, #df3451);
+  color: #fff;
+}
+:root .modal .actions button:is(.primary, .destructive):enabled:hover {
+  opacity: 0.88;
+}
+:root .modal .actions button:active:enabled {
+  transform: scale(0.97);
+}
+:root .modal :is(button, input, textarea):focus-visible {
+  outline-color: var(--glyph);
+}
+:root .modal :is(input, textarea) {
+  caret-color: var(--text);
+}
+/* The scrollport owns only the variable-length content. */
+:root[data-theme] .modal.agentEditor {
+  display: flex;
+  flex-direction: column;
+  width: min(482px, 94vw);
+  overflow: hidden;
+  padding: var(--pad) 0 0;
+}
+:root .modal.agentEditor:is(.optionEditor, .infoEditor) {
+  width: min(420px, 94vw);
+}
+:root .modal.agentEditor.vaultEditor {
+  width: min(388px, 94vw);
+}
+:root .modal.agentEditor:has(textarea) {
+  width: min(586px, 94vw);
+}
+.modal.agentEditor > .dialogHeading {
+  margin-inline: var(--pad);
+  margin-bottom: 14px;
+}
+.agentEditor form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.editorScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 6px var(--pad) 18px;
+  scrollbar-width: thin;
+  transition: scrollbar-color 0.14s;
+}
+.editorScroll:last-child {
+  padding-bottom: var(--pad);
+}
+.editorIntro,
+.authEditor > p,
+.modal.confirmSettings > p,
+.modal.confirmRemove > p,
+.modal.shareModal > p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.editorIntro:not(:last-child) {
+  margin: 0 0 14px;
+}
+.infoEditor .editorIntro:only-child {
+  color: var(--text);
+}
+
+.editorOptions {
+  margin-inline: -8px;
+}
+.editorOptions button {
+  gap: 12px;
+  width: 100%;
+  padding: 0 10px;
+  min-height: 46px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 430;
+  text-align: left;
+}
+.editorOptions button > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.editorOptions button > svg {
+  color: var(--quiet);
+  transition:
+    transform 0.17s var(--curve),
+    color 0.17s;
+}
+.editorOptions button > svg:first-child {
+  stroke-width: 1.65;
+}
+.editorOptions button > svg:last-child {
+  color: var(--muted);
+  stroke-width: 1.6;
+}
+.editorOptions button:is(:hover, :focus-visible) {
+  background: var(--well);
+}
+.editorOptions button:is(:hover, :focus-visible) > svg {
+  color: var(--text);
+}
+.editorOptions button:is(:hover, :focus-visible) > svg:last-child {
+  transform: translateX(2px);
+}
+.editorOptions button[data-action='danger'] {
+  color: var(--danger);
+}
+.editorOptions button:active:enabled {
+  transform: scale(0.989);
+}
+.optionEditor .editorScroll:last-child {
+  padding-bottom: 13px;
+}
+.modal.optionEditor > .dialogHeading {
+  margin-bottom: 7px;
+}
+.editorGrid {
+  display: grid;
+  gap: 14px;
+}
+.editorField {
+  min-width: 0;
+}
+.editorField > span {
+  display: block;
+  margin: 0 1px 6px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 510;
+  overflow-wrap: anywhere;
+}
+.editorField em {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-left: 3px;
+  font-style: normal;
+}
+.editorField small {
+  color: var(--quiet);
+  margin: 6px 1px 0;
+  font-size: 12px;
+  line-height: 17px;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+:root[data-theme] .modal.agentEditor .editorGrid .editorField :is(input, textarea, .dropTrigger) {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  min-width: 0;
+  min-height: 39px;
+  height: 39px;
+  padding: 0 12px;
+  border-radius: 11px;
+  color: var(--text);
+  background: var(--well);
+  margin: 0;
+  border: 1px solid var(--stroke);
+  outline: 0;
+  box-shadow: none;
+  font-size: 13.5px;
+  line-height: 20px;
+  text-indent: 0;
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+:root[data-theme] .modal.agentEditor .editorField textarea {
+  height: 116px;
+  resize: vertical;
+  min-height: 90px;
+  padding-block: 10px;
+  line-height: 1.6;
+}
+:root[data-theme] .modal.agentEditor .editorField textarea[aria-label='SKILL.md'] {
+  height: 41vh;
+}
+:root[data-theme] .modal.agentEditor .editorGrid .editorField :is(input, textarea, .dropTrigger):hover {
+  border-color: color-mix(in srgb, var(--text) 21%, transparent);
+}
+:root[data-theme]
+  .modal.agentEditor
+  .editorGrid
+  .editorField
+  :is(input, textarea, .dropTrigger):is(:focus, [aria-expanded='true']) {
+  border-color: color-mix(in srgb, var(--glyph) 80%, transparent);
+  background: var(--sheet);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glyph) 13%, transparent);
+}
+:root[data-theme]
+  .modal.agentEditor
+  .editorGrid
+  .editorField[data-invalid='true']
+  :is(input, textarea, .dropTrigger) {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 12%, transparent);
+}
+:root .agentEditor input::placeholder {
+  color: light-dark(#898989, #888);
+  font-size: 13px;
+}
+.secretControl {
+  position: relative;
+}
+:root[data-theme] .modal.agentEditor .editorField .secretControl:has(button) input {
+  padding-right: 42px;
+}
+.secretControl button {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 29px;
+  height: 29px;
+  border-radius: 8px;
+  justify-content: center;
+  color: var(--quiet);
+}
+.secretControl button:is(:hover, [aria-pressed='true']) {
+  background: var(--hover);
+  color: var(--text);
+}
+.agentEditor .editorField .settingRow {
+  min-height: 38px;
+  padding: 5px 2px;
+  width: 100%;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.agentEditor .settingRow:hover {
+  background: var(--well);
+}
+.agentEditor .settingRow .switch {
+  width: 34px;
+  height: 20px;
+  background: light-dark(#ceced2, #49494f);
+  flex: none;
+  padding: 3px;
+  border-radius: 20px;
+  display: block;
+}
+.agentEditor .settingRow .switch:before {
+  width: 14px;
+  height: 14px;
+  display: block;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0002;
+}
+.agentEditor .settingRow .switch.on {
+  background: var(--key-blue);
+}
+.agentEditor .settingRow .switch.on:before {
+  transform: translateX(14px);
+}
+:root .modal.agentEditor .actions {
+  margin: 0;
+  padding: 2px var(--pad) 19px;
+}
+:root[data-theme] .modal.agentEditor .actions button.probe {
+  margin-right: auto;
+  padding: 0 12px;
+  box-shadow: none;
+  background: transparent;
+  color: var(--text);
+}
+.editorMessage {
+  margin: 0 var(--pad) 12px;
+  gap: 7px;
+  align-items: flex-start;
+  overflow: auto;
+  max-height: 72px;
+  line-height: 18px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  color: var(--quiet);
+  padding: 0 2px;
+}
+.editorMessage svg {
+  margin-top: 1px;
+}
+.editorMessage[role='alert'] {
+  color: var(--danger);
+}
+
+.editorSection + .editorSection {
+  margin-top: 17px;
+}
+.editorRows {
+  border: 1px solid var(--stroke);
+  border-radius: 15px;
+  background: var(--well);
+  overflow: hidden;
+}
+.editorRows .editorField {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-inline: 14px;
+  min-height: 48px;
+  transition: background-color 0.14s;
+}
+.editorRows .editorField + .editorField:before {
+  content: '';
+  position: absolute;
+  inset: 0 14px auto;
+  height: 1px;
+  background: var(--stroke);
+}
+.editorRows .editorField > span {
+  margin: 0;
+  flex: 0 0 auto;
+  font-size: 13.5px;
+  font-weight: 460;
+}
+.editorRows .editorField:is(:hover, :focus-within) {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.editorRows .editorField:focus-within > span {
+  color: var(--glyph);
+}
+.editorRows .editorField[data-invalid='true'] > span {
+  color: var(--danger);
+}
+:root[data-theme] .modal.agentEditor .editorRows .editorField :is(input, .dropTrigger) {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  text-align: right;
+  padding: 0;
+  border-radius: 0;
+  outline: none;
+  height: 42px;
+  color: var(--text);
+  font-size: 13.5px;
+}
+.editorRows .secretControl {
+  flex: 1;
+  min-width: 0;
+}
+:root[data-theme] .modal.agentEditor .editorRows .editorField .secretControl:has(button) input {
+  padding-right: 31px;
+}
+.editorRows .secretControl button {
+  top: 8px;
+  right: -5px;
+}
+.editorRows input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+}
+.editorRows .dropTrigger {
+  flex: 1;
+}
+.editorRows .dropTrigger .dropLabel {
+  text-align: right;
+  font-weight: 440;
+}
+.editorRows .editorField .settingRow {
+  padding: 0;
+  font-size: 13.5px;
+  font-weight: 460;
+  background: none;
+}
+.editorRows .editorField .settingRow:focus-visible {
+  outline-offset: -1px;
+}
+.editorRows .editorField .settingRow .switch.on {
+  background: var(--key-blue);
+}
+.editorSection .keyNote {
+  margin: 7px 4px 0;
+  font-size: 12px;
+  color: var(--quiet);
+}
+:root[data-theme] .modal.agentEditor .actions button.probe {
+  margin-left: -10px;
+}
+:root[data-theme] .modal.agentEditor .actions button.probe:hover:enabled {
+  background: var(--well);
+}
+:root[data-theme] .modal.agentEditor .actions button:not(.primary, .destructive, .probe) {
+  box-shadow: none;
+}
+@media (max-height: 670px) {
+  .editorRows .editorField {
+    min-height: 43px;
+  }
+  .editorSection + .editorSection {
+    margin-top: 12px;
+  }
+  .modal .dialogHeading {
+    min-height: 29px;
+  }
+}
+.authEditor code {
+  display: block;
+  font-size: 21px;
+  letter-spacing: 2px;
+  text-align: center;
+  user-select: all;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--well);
+  border-radius: 12px;
+}
+@media (max-height: 670px) {
+  :root .modal.agentEditor {
+    --pad: 17px;
+  }
+  .modal.agentEditor > .dialogHeading {
+    margin-bottom: 10px;
+  }
+  .editorGrid {
+    row-gap: 10px;
+  }
+  .editorScroll {
+    padding-bottom: 10px;
+  }
+  :root .modal.agentEditor .actions {
+    padding-block: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .modal,
+  :root .veil.modalShade {
+    animation: none;
+  }
+  .modal * {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Single-purpose dialogs retain their specific controls. */
+:root .modal:is(.confirmSettings, .confirmRemove, .shareModal, .versionModal) {
+  width: min(398px, 94vw);
+}
+:root .modal:is(.confirmSettings, .confirmRemove, .shareModal, .versionModal) > .dialogHeading {
+  margin-bottom: 15px;
+}
+:root .modal.confirmRemove p {
+  padding: 0;
+  margin: 0;
+}
+:root .modal.confirmSettings .confirmField {
+  color: var(--text);
+  font-size: 13px;
+  border-bottom: 1px solid var(--stroke);
+  padding: 10px 0;
+}
+:root .modal .error:empty {
+  display: none;
+}
+:root .modal:is(.keyModal, .membersModal, .versionModal, .shareModal) :is(.option, .results button) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  text-align: left;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: var(--text);
+  font-size: 13.5px;
+}
+:root .modal.keyModal {
+  width: min(392px, 94vw);
+}
+:root .modal.keyModal .option {
+  border: 0;
+  opacity: 1;
+  background: none;
+  margin: 0;
+  min-height: 38px;
+  padding: 6px 2px;
+}
+:root .modal.keyModal .option + .option {
+  border-top: 1px solid var(--stroke);
+  border-radius: 0;
+}
+.keyModal kbd {
+  font:
+    500 12px/18px 'Inter Variable',
+    sans-serif;
+  letter-spacing: 0.12px;
+  color: var(--text);
+  background: var(--well);
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+  padding: 3px 7px;
+  box-shadow: 0 1px 1px #0001;
+}
+:root .modal.versionModal .identity {
+  align-items: flex-start;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--well);
+}
+.modal.versionModal .identity b {
+  font-size: 14px;
+  margin: 0;
+}
+.modal.versionModal p,
+.membersModal .results p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+:root .modal.shareModal .option {
+  background: var(--well);
+  border: 1px solid var(--stroke);
+  margin-top: 17px;
+}
+:root .modal.shareModal .option span:not(.avatar) {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 560;
+}
+:root .modal.shareModal .option .avatar {
+  flex: none;
+}
+:root .modal.shareModal .option:hover,
+:root .modal.membersModal .results button:hover {
+  background: var(--hover);
+}
+:root .modal.membersModal .results button {
+  border: 0;
+  background: transparent;
+}
+.modal.membersModal .results button:has(.check.yes) {
+  background: var(--well);
+}
+.membersModal .results {
+  max-height: min(42vh, 382px);
+}
+.membersModal .results p {
+  text-align: center;
+  padding: 18px 0;
+}
+:root .modal.membersModal .results .check {
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  border-color: color-mix(in srgb, var(--text) 22%, transparent);
+}
+:root .modal.membersModal .results .check.yes {
+  background: var(--key-blue);
+  color: #fff;
+  border-color: transparent;
+}
+:root .modal :is(.routineForm, .create) label,
+:root .modal.create label {
+  font-size: 13px;
+  text-indent: 0;
+  color: var(--text);
+  font-weight: 510;
+}
+:root[data-theme]
+  .modal:is(.create, .membersModal, .routineModal)
+  :is(input:not([type='checkbox']), textarea, .dropTrigger) {
+  border: 1px solid var(--stroke);
+  box-shadow: none;
+  border-radius: 11px;
+  color: var(--text);
+  background: var(--well);
+  font-size: 13.5px;
+  font-weight: 400;
+  transition:
+    box-shadow 0.14s,
+    border-color 0.14s;
+}
+:root[data-theme]
+  .modal:is(.create, .membersModal, .routineModal)
+  :is(input:not([type='checkbox']), textarea, .dropTrigger):hover {
+  border-color: color-mix(in srgb, var(--text) 23%, transparent);
+}
+:root[data-theme]
+  .modal:is(.create, .membersModal, .routineModal)
+  :is(input:not([type='checkbox']), textarea, .dropTrigger):is(:focus-visible, [aria-expanded='true']) {
+  border-color: var(--glyph);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glyph) 13%, transparent);
+}
+:root .modal:is(.create, .routineModal) label :is(input:not([type='checkbox']), textarea) {
+  margin-top: 6px;
+}
+:root .modal.create .picker {
+  background: var(--well);
+  --rim: var(--well);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  margin-top: 7px;
+}
+:root .modal.create .shapes button[aria-pressed='true'] {
+  background: var(--sheet);
+  border-color: color-mix(in srgb, var(--text) 21%, transparent);
+  box-shadow: 0 2px 5px #0001;
+}
+:root .modal.create h2 {
+  font-size: 17px;
+  letter-spacing: -0.3px;
+}
+:root .modal.create .big {
+  height: 102px;
+  padding-top: 6px;
+}
+:root .modal.create .colors {
+  border-color: var(--stroke);
+}
+:root .modal.routineModal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+:root .modal.routineModal:not(.createRoutine) > div:not(.dialogHeading),
+:root .modal.routineModal > .routineForm {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  margin-inline: -5px;
+  padding-inline: 5px;
+}
+:root .modal.routineModal .settingBox {
+  background: var(--well);
+  border: 1px solid var(--stroke);
+  flex: none;
+}
+:root .modal.routineModal .routineActions,
+:root .modal.routineModal .actions {
+  background: var(--sheet);
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-top: 14px;
+  margin-top: 12px;
+  border-top: 1px solid var(--stroke);
+}
+:root .modal.routineModal .routineForm > label:first-child {
+  margin-top: 0;
+}
+:root .modal.routineModal .routineForm .continuity {
+  min-height: 48px;
+  padding-block: 8px;
+}
+:root .modal.routineModal .runTimeRow .dropTrigger {
+  max-width: 54%;
+}
+:root .modal.routineModal .runTimeRow input {
+  height: 40px;
+}
+:root .modal.routineModal .routineActions button {
+  min-height: 34px;
+}
+:root .modal.routineModal .runPrompt {
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+:root .modal.engineModal .engineRow {
+  margin-block: 3px;
+  min-height: 51px;
+  gap: 13px;
+  border: 1px solid transparent;
+}
+:root .modal.engineModal .engineRow[aria-pressed='true'] {
+  border-color: var(--stroke);
+  background: var(--well);
+}
+:root .modal.engineModal .engineRow[aria-pressed='true'] svg {
+  color: var(--text);
+}
+:root .modal.engineModal .engineRow span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:root .modal.engineModal > small {
+  line-height: 1.55;
+}
+:root .dropPopup.voicePopup,
+.voiceSettings.liveInfo {
+  border: 1px solid var(--hairline);
+  box-shadow:
+    0 14px 42px light-dark(#0002, #0006),
+    0 2px 6px #0001;
+}
+:root .modal.prefs .prefsGrid nav {
+  overflow: auto;
+  border-right: 1px solid var(--hairline);
+}
+:root .modal.prefs .prefsGrid nav button {
+  border-radius: 11px;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+:root .modal.palette .results button {
+  transition: background 0.14s;
+}
+:root[data-theme] .modal.desktopView {
+  color: var(--text);
+  background: var(--canvas);
+}
+:root .modal.desktopView .dismiss {
+  top: 9px;
+  right: 12px;
+}
+:root .modal.desktopView h2 {
+  color: var(--text);
+  line-height: 22px;
+  padding-inline: 34px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-height: 660px) {
+  :root .modal:is(.create, .routineModal, .keyModal) {
+    --pad: 16px;
+  }
+  :root .modal.create .big {
+    height: 78px;
+  }
+  :root .modal.create .big > div {
+    scale: 0.78;
+  }
+  :root .modal.create .picker {
+    padding-block: 9px;
+  }
+  :root .modal.create .shapes {
+    row-gap: 6px;
+  }
+  :root .modal.create .colors {
+    margin-top: 10px;
+    padding-top: 11px;
+  }
+  :root .modal.create .actions {
+    margin-top: 12px;
+  }
+  :root .modal.keyModal .option {
+    min-height: 34px;
+    padding-block: 3px;
+  }
+}

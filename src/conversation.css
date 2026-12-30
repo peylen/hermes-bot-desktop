@@ -1,0 +1,853 @@
+.historySpace,
+.historyRow {
+  flex: none;
+  min-width: 0;
+}
+.historyRow {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+.thread .historyRow:has(> .line:last-child) + .historyRow > .date:first-child {
+  margin: 19px 0 13px;
+}
+.thread .historyRow[data-change] > .line:first-child {
+  margin-top: 12px;
+}
+.thread
+  .historyRow:has(> .line.bot:last-child)
+  + .historyRow
+  > .line.bot:not(.attributed):first-child
+  .bubble {
+  border-top-left-radius: 5px;
+}
+.thread
+  .historyRow:has(+ .historyRow > .line.bot:not(.attributed):first-child)
+  > .line.bot:last-child
+  .bubble {
+  border-bottom-left-radius: 5px;
+}
+.thread .historyRow:has(> .line.user:last-child) + .historyRow > .line.user:first-child .bubble {
+  border-top-right-radius: 5px;
+}
+.thread .historyRow:has(+ .historyRow > .line.user:first-child) > .line.user:last-child .bubble {
+  border-bottom-right-radius: 5px;
+}
+.historyMore {
+  display: block;
+  flex: none;
+  align-self: center;
+  margin: 4px auto 10px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  transition: background 0.16s;
+}
+.historyMore:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.historyMore:disabled {
+  opacity: 0.65;
+}
+/* At 125% DPI the chat rail is 960 physical pixels, and the longest bubble spans 700. */
+main {
+  --rail-limit: 768px;
+  --text-limit: 560px;
+  --base: 15px;
+  --side-gap: 16px;
+}
+.scroll {
+  scrollbar-width: thin;
+  mask-image: linear-gradient(transparent 0, #0005 26px, #000 59px, #000 calc(100% - 9px), transparent);
+}
+.thread {
+  width: calc(100% - 2 * var(--side-gap));
+  max-width: var(--rail-limit);
+  padding: 83px 8px 65px;
+  gap: 4px;
+}
+.thread .date {
+  margin: 0 0 10px;
+  height: 18px;
+  min-height: 18px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: #a2a2a7;
+  font-variant-numeric: tabular-nums;
+}
+.thread .line + .date {
+  margin: 19px 0 13px;
+}
+.thread .line {
+  gap: 6px;
+  font-size: var(--base);
+  line-height: 22px;
+  align-items: flex-end;
+  flex: none;
+}
+.thread .line .bubble {
+  position: relative;
+  min-width: 0;
+  max-width: min(var(--text-limit), calc(100% - 88px));
+  padding: 7.5px 14px;
+  font-size: var(--base);
+  line-height: 22px;
+  border-radius: 19px;
+  letter-spacing: -0.065px;
+  box-shadow: inset 0 0 0 0.8px #ffffff07;
+  word-break: normal;
+  line-break: normal;
+}
+.thread .line.bot .bubble {
+  background: linear-gradient(180deg, #232323, #1c1c1c);
+  color: #f4f4f4;
+  box-shadow:
+    inset 0 1px 0 #ffffff08,
+    inset 0 0 0 1px #ffffff04;
+}
+.thread .line.user .bubble {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--tint), white 4%), var(--tint));
+  border-radius: 19px;
+}
+.thread .line.bot:has(+ .line.bot:not(.attributed)) .bubble {
+  border-bottom-left-radius: 5px;
+}
+.thread .bot + .line.bot:not(.attributed) .bubble {
+  border-top-left-radius: 5px;
+}
+.thread .line.user + .line.user .bubble {
+  border-top-right-radius: 5px;
+}
+.thread .line.user:has(+ .line.user) .bubble {
+  border-bottom-right-radius: 5px;
+}
+.thread .line.bot + .line.user,
+.thread .line.user + .line.bot {
+  margin-top: 12px;
+}
+.groupChat .thread .line.user .bubble:not(.withFiles) {
+  background: #3c3c3c;
+  color: #fafafa;
+}
+.groupChat .thread .line.bot.attributed {
+  margin-top: 32px;
+  gap: 6px;
+}
+.groupChat .thread .attributed .bubble {
+  max-width: min(var(--text-limit), calc(100% - 110px));
+  min-width: 0;
+  border-radius: 19px;
+}
+.groupChat .thread .attributed .sender {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 12px;
+  line-height: 15px;
+  font-size: 12px;
+  max-width: min(320px, 66cqw);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--member);
+  cursor: pointer;
+}
+.groupChat .thread .sender:hover {
+  text-decoration: underline;
+}
+.groupChat .thread .sender + p {
+  margin: 0;
+}
+.speakerFace,
+.formerBot {
+  width: 23px;
+  height: 23px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  align-self: flex-end;
+  margin: 0 1px 7px 0;
+}
+.formerBot {
+  border-radius: 50%;
+  background: var(--hover);
+  color: var(--quiet);
+  font-size: 11px;
+}
+.speakerFace:focus-visible,
+.mention:focus-visible,
+.sender:focus-visible {
+  outline-offset: 1px;
+}
+.groupChat .mention {
+  display: inline-flex;
+  vertical-align: bottom;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  line-height: 22px;
+}
+.groupface {
+  position: relative;
+  transform: none;
+  align-items: center;
+  justify-items: center;
+}
+.groupface .avatar {
+  transform: scale(1.03);
+}
+.groupface .avatar:nth-child(3) {
+  margin-right: 8%;
+}
+.selfMark {
+  background: #222;
+  color: #eee;
+  border: 1px solid #494949;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-weight: 500;
+}
+.thread .bubble p {
+  white-space: pre-wrap;
+  line-height: inherit;
+}
+.bubble > p:first-child,
+.bubble .sender + * {
+  margin-top: 0;
+}
+.thread .bubbleTools {
+  display: flex;
+  gap: 2px;
+  padding-bottom: 6px;
+  align-self: flex-end;
+  pointer-events: none;
+  transition:
+    opacity 0.14s,
+    transform 0.18s var(--curve);
+  transform: translateY(2px);
+  flex-shrink: 0;
+}
+.thread .line:hover .bubbleTools,
+.thread .tooling .bubbleTools,
+.thread .bubbleTools:focus-within {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.thread .bubbleTools button {
+  border-radius: 7px;
+  position: relative;
+  padding: 5px;
+  color: var(--quiet);
+}
+.thread .bubbleTools button:hover {
+  background: var(--card);
+  color: var(--text);
+}
+.thread .bubbleTools svg {
+  width: 15px;
+  height: 15px;
+}
+.thread .line .reactions {
+  box-shadow: 0 1px 5px #0004;
+  bottom: -15px;
+  z-index: 1;
+}
+.floatBox {
+  position: fixed;
+  z-index: 52;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  color: var(--text);
+  box-shadow: var(--float-shadow);
+  max-height: calc(100vh - 70px);
+  overflow: auto;
+  transform-origin: 15% 70%;
+  app-region: no-drag;
+}
+.floatBox button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.floatBox button:hover {
+  background: var(--hover);
+}
+.floatBox button:disabled:hover {
+  background: transparent;
+}
+.memberFloat {
+  width: 242px;
+  padding: 10px;
+  border-color: #ffffff20;
+}
+.memberFloat strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  padding: 0 1px 9px;
+  overflow-wrap: anywhere;
+}
+.memberFloat strong + div {
+  display: flex;
+  gap: 7px;
+}
+.memberFloat button {
+  flex: 1;
+  justify-content: center;
+  height: 26px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.memberFloat button:hover {
+  background: color-mix(in srgb, var(--text) 15%, transparent);
+}
+.messageMenu {
+  padding: 6px;
+  min-width: 202px;
+}
+.floatBox.imageCommands {
+  width: max-content;
+  min-width: 150px;
+  max-width: calc(100vw - 18px);
+}
+.messageMenu .emojiBar {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  width: 203px;
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+}
+.messageMenu .emojiBar:has(+ .msgCommands) {
+  margin-bottom: 5px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+}
+.messageMenu .emojiBar button {
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 32px;
+  padding: 0;
+  border-radius: 9px;
+}
+.messageMenu .emojiBar button[aria-pressed='true'] {
+  background: var(--hover);
+}
+.messageMenu .emojiBar button:hover {
+  transform: scale(1.13) translateY(-1px);
+}
+.msgCommands button {
+  height: 34px;
+  width: 100%;
+  padding: 0 9px;
+  border-radius: 9px;
+  font-size: 14px;
+  gap: 9px;
+  text-align: left;
+}
+.msgCommands button svg,
+.messageMenu .emojiBar svg {
+  width: 16px;
+  height: 16px;
+  color: var(--quiet);
+}
+.speechStop {
+  position: absolute;
+  z-index: 7;
+  top: 63px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--float-shadow);
+  border: 1px solid var(--hairline);
+  display: flex;
+  gap: 7px;
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+main .composeWrap {
+  width: calc(100% - 2 * var(--side-gap));
+  max-width: var(--rail-limit);
+  margin-bottom: 12px;
+  box-shadow: 0 2px 7px #0005;
+  border: 1px solid #393939;
+  background: #1f1f1f;
+}
+main .composeWrap:focus-within {
+  border-color: #525252;
+}
+.composeWrap .composer {
+  padding: 6px 7px;
+  min-height: 42px;
+  gap: 8px;
+}
+.composeWrap .ProseMirror,
+.composeWrap .placeholder {
+  font-size: 14.5px;
+  line-height: 22px;
+}
+.composeWrap.replying {
+  border-radius: 19px;
+  animation: replyIn 0.2s var(--curve);
+}
+@keyframes replyIn {
+  from {
+    transform: translateY(7px);
+    opacity: 0.8;
+  }
+}
+.replying .quote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 18px;
+  padding: 12px 13px 3px;
+  flex-wrap: nowrap;
+}
+.replying .quote span {
+  flex: 0 1 auto;
+  max-width: min(245px, 70%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.replying .quote button {
+  padding: 3px;
+  border-radius: 50%;
+  color: var(--quiet);
+}
+.replying .quote button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+:is(.replying, .hasDrafts) .composer {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-rows: auto 30px;
+  row-gap: 6px;
+  padding-top: 1px;
+}
+:is(.replying, .hasDrafts) .write {
+  grid-row: 1;
+  grid-column: 1/-1;
+  margin-inline: 5px;
+}
+:is(.replying, .hasDrafts) .composer > .mini:first-of-type {
+  grid-column: 1;
+  grid-row: 2;
+}
+:is(.replying, .hasDrafts) .composer > .mini:last-child {
+  grid-column: 4;
+  grid-row: 2;
+}
+:is(.replying, .hasDrafts) .mini:not(:first-of-type):not(:last-child) {
+  grid-column: 3;
+  grid-row: 2;
+}
+.quotedText {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+  border-left: 2px solid currentColor;
+  padding: 2px 8px;
+  opacity: 0.84;
+  font-size: 13px;
+  max-height: 44px;
+}
+.quotedText:hover {
+  opacity: 1;
+}
+.thread .quotedText + p {
+  margin-top: 5px;
+}
+.right {
+  position: relative;
+}
+.detail {
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.detailTools {
+  justify-content: flex-end;
+  height: 60px;
+  gap: 8px;
+}
+.detailTools .circle:first-child:not(:only-child) {
+  margin-right: auto;
+}
+.detail .identity {
+  padding: 8px 0 0;
+  gap: 14px;
+}
+.detail .identity > b {
+  max-width: 100%;
+  text-align: center;
+}
+.detail .tabs {
+  align-items: center;
+  gap: 3px;
+}
+.detail .tabs button {
+  font-size: 13px;
+  height: 28px;
+  padding: 4px 9px;
+}
+.detail .tabs button:hover {
+  color: var(--text);
+}
+.detail .tabs .sel {
+  background: var(--hover);
+}
+.detail .option {
+  font-size: 14px;
+}
+.detail .aboutEdit {
+  min-height: 40px;
+  color: var(--quiet);
+  white-space: pre-wrap;
+}
+.detail .readVoice {
+  display: flex;
+  text-indent: 0;
+  justify-content: space-between;
+}
+.quietStatus {
+  max-width: 270px;
+  font-size: 14px;
+  line-height: 21px;
+  text-align: center;
+  margin: 58px auto 66px;
+  color: var(--quiet);
+}
+.memberList,
+.libraryPane {
+  margin-top: 17px;
+  position: relative;
+}
+.memberRow,
+.memberRow > button,
+.memberAdd,
+.botPicker button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  text-align: left;
+  gap: 9px;
+}
+.memberRow,
+.memberAdd {
+  min-height: 40px;
+  width: 100%;
+  padding: 0 8px;
+  border-radius: 11px;
+}
+.memberRow {
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+.memberRow > button:first-child {
+  flex: 1;
+  height: 40px;
+}
+.memberRow button span:not(.avatar),
+.botPicker button span:not(.avatar) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memberRow:hover,
+.memberRow:focus-within,
+.memberAdd:hover {
+  background: var(--card);
+}
+.memberRow .removeMember {
+  color: var(--danger);
+  padding: 4px 9px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  border-radius: 20px;
+}
+.memberRow:is(:hover, :focus-within) .removeMember {
+  opacity: 1;
+  pointer-events: auto;
+}
+.memberRow:is(:hover, :focus-within) .removeMember:disabled {
+  opacity: 0.4;
+}
+.memberAdd {
+  padding-left: 14px;
+  gap: 17px;
+  color: var(--quiet);
+}
+.botPicker {
+  width: 202px;
+  padding: 0;
+  border-radius: 13px;
+}
+.botPicker > input:not([type='checkbox']) {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text);
+  margin: 0;
+  border-radius: 0;
+  padding: 0 11px;
+  height: 34px;
+  font-size: 13px;
+}
+.botPicker > div {
+  padding: 6px;
+  max-height: 232px;
+  overflow: auto;
+}
+.botPicker button {
+  border-radius: 9px;
+  height: 40px;
+  padding: 3px 7px;
+  gap: 8px;
+  width: 100%;
+  font-size: 13px;
+}
+.botPicker p {
+  margin: 12px auto;
+}
+.fileSearch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: color-mix(in srgb, var(--text) 2.5%, transparent);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+  height: 36px;
+  padding-inline: 14px;
+  color: var(--quiet);
+}
+.fileSearch input:not([type='checkbox']) {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  height: 33px;
+  color: var(--text);
+}
+
+@container (max-width:680px) {
+  .thread {
+    padding-inline: 4px;
+  }
+  .thread .line .bubble {
+    max-width: calc(100% - 82px);
+  }
+  .groupChat .thread .attributed .bubble {
+    max-width: calc(100% - 92px);
+  }
+}
+@container (max-width:465px) {
+  .thread .line .bubble {
+    max-width: 90%;
+  }
+  .groupChat .thread .attributed .bubble {
+    max-width: calc(100% - 38px);
+  }
+  .thread .line .bubbleTools {
+    position: absolute;
+    bottom: -5px;
+    z-index: 3;
+    padding: 1px;
+  }
+}
+
+.routineNotice {
+  align-self: center;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  max-width: 94%;
+  margin: 13px 0;
+  padding: 1px 0;
+  line-height: 19px;
+  font-size: 12.5px;
+  color: light-dark(#717178, #a2a2a8);
+  font-weight: 500;
+  animation: routineIn 0.23s ease-out;
+}
+.routineNotice > span {
+  white-space: nowrap;
+}
+.routineNotice button {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+  line-height: inherit;
+  font: inherit;
+  padding: 0;
+  transition: color 0.15s;
+}
+.routineNotice svg {
+  flex: none;
+  stroke-width: 2.15;
+}
+.routineNotice button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.routineNotice button:is(:hover, :focus-visible) {
+  color: var(--text);
+}
+.taskList .option.routineFocus {
+  background: color-mix(in srgb, var(--accent) 13%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+@keyframes routineIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routineNotice {
+    animation: none;
+  }
+}
+
+/* The header stays centred while the disclosure icon takes up space. */
+.nameplate .nameplateArrow {
+  flex: none;
+  width: 0;
+  margin-left: -8px;
+  opacity: 0;
+  color: var(--quiet);
+  transform: translateX(-3px);
+}
+.nameplate:is(:hover, :focus-visible) .nameplateArrow {
+  width: 14px;
+  margin-left: -2px;
+  opacity: 1;
+  transform: translateX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .nameplate .nameplateArrow {
+    transition:
+      width 0.19s var(--curve),
+      margin-left 0.19s var(--curve),
+      opacity 0.14s,
+      transform 0.19s var(--curve);
+  }
+}
+
+/* An agent mention carries its own identity, independent of the current chat's tint. */
+:root[data-theme] .thread .line.user .bubble:not(.withFiles):has(.mention),
+:root[data-theme] .thread .line.user .bubble.withFiles .richMessage:has(.mention) {
+  background: light-dark(#e9e9eb, #3c3c3c);
+  color: var(--text);
+}
+.thread .line .bubble .mention {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: bottom;
+  max-width: 100%;
+  height: calc(var(--base) + 7px);
+  line-height: inherit;
+  gap: 3px;
+  font-size: inherit;
+  font-weight: 580;
+  color: light-dark(color-mix(in srgb, var(--member) 63%, #111), var(--member));
+}
+.mentionName,
+.mailPeer > span:last-child {
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.thread .mention:hover .mentionName {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.agentNotice {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  max-width: min(94%, var(--text-limit));
+  margin: 12px 0;
+  color: var(--quiet);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.mailHeading,
+.mailPeer {
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  line-height: inherit;
+}
+.mailHeading > :first-child,
+.mailPeer > .avatar,
+.mention > .avatar {
+  flex: none;
+}
+.mailHeading button {
+  line-height: inherit;
+  border-radius: 4px;
+}
+.mailHeading button:is(:hover, :focus-visible, [aria-expanded='true']) {
+  color: var(--text);
+}
+.mailDetails {
+  overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
+}
+.mailDetails > div {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  color: var(--text);
+  border-radius: 15px;
+  font-size: calc(var(--base) - 1px);
+  font-weight: 420;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .agentNotice {
+    animation: routineIn 0.2s var(--curve);
+  }
+}

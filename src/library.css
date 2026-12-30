@@ -1,0 +1,344 @@
+/* The conversation tabs stay within reach while the profile scrolls away. */
+.detail .detailTools,
+.detail .tabs {
+  position: sticky;
+  background: var(--canvas);
+  margin-inline: -16px;
+  padding-left: 12px;
+}
+.detail .detailTools {
+  top: 0;
+  padding-right: calc(var(--caption-width) + 12px);
+}
+.detail .tabs {
+  top: 54px;
+  z-index: 5;
+  justify-content: center;
+  padding: 0 12px 8px;
+  margin-top: 16px;
+  box-shadow: 0 6px 8px -5px var(--canvas);
+}
+.detail .libraryPane {
+  margin-top: 12px;
+}
+.fileSearch {
+  padding-inline: 12px;
+  gap: 8px;
+}
+.fileSearch input {
+  min-width: 0;
+  flex: 1;
+}
+.libraryPane button,
+.libraryChoice {
+  app-region: no-drag;
+}
+.libraryPane svg,
+.libraryChoice svg {
+  flex: none;
+  stroke-width: 1.8;
+}
+.fileSearch button,
+.libraryFilter,
+.libraryActions button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  color: var(--quiet);
+}
+.fileSearch button:hover,
+.libraryFilter:is(:hover, [data-popup-open]),
+.libraryActions button:is(:hover, [data-popup-open]) {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.libraryBar {
+  flex-wrap: wrap;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 0 8px;
+  margin: 24px 0;
+}
+.libraryTab,
+.libraryClear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  background: light-dark(#ededed, #242424);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+  height: 28px;
+  color: var(--text);
+}
+.libraryTab:hover,
+.libraryClear:hover {
+  background: var(--hover);
+}
+.libraryTab[aria-pressed='true'] {
+  background: var(--text);
+  color: var(--canvas);
+}
+.libraryFilter {
+  margin-left: auto;
+  position: relative;
+  width: 26px;
+  height: 26px;
+}
+.libraryFilter[data-filtered='true']:after {
+  position: absolute;
+  content: '';
+  background: var(--accent);
+  width: 6px;
+  height: 6px;
+  top: 2px;
+  right: 2px;
+  border-radius: 50%;
+}
+.libraryClear {
+  margin: -10px 8px 0;
+  height: 25px;
+  font-size: 12px;
+}
+.libraryPane section h4 {
+  font-weight: 500;
+  color: var(--quiet);
+  margin: 24px 12px 7px;
+}
+.fileGroup {
+  border-radius: 13px;
+  background: var(--card);
+  border: 1px solid light-dark(#00000014, #ffffff12);
+  padding: 4px;
+  min-width: 0;
+}
+.libraryRow,
+.libraryOpen,
+.libraryActions,
+.filePeek footer {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.libraryRow {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 36px;
+  border-radius: 8px;
+  height: 36px;
+  padding: 0 4px 0 8px;
+  transition: background 0.13s;
+}
+.libraryOpen {
+  gap: 7px;
+  flex: 1;
+  text-align: left;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.libraryOpen .docIcon {
+  width: 21px;
+  margin: 0 1.5px;
+  filter: none;
+}
+.libraryOpen .fileName,
+.filePeek .fileName {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 500;
+  min-width: 0;
+}
+.libraryPicture {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  background: light-dark(#ececec, #343434);
+  border-radius: 5px;
+}
+.libraryPicture :is(img, video) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.libraryPicture i:not(.docIcon) {
+  display: grid;
+  place-items: center;
+  position: relative;
+  color: white;
+  background: #0009;
+  width: 100%;
+  height: 100%;
+}
+.libraryPicture i:not(.docIcon) svg {
+  margin-left: 1px;
+}
+.libraryPicture.large {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.92;
+  border-radius: 0;
+}
+.libraryPicture.large .docIcon {
+  width: 50px;
+}
+.libraryPicture.large i:not(.docIcon) {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #000b;
+}
+.libraryActions {
+  flex: none;
+}
+.libraryActions small {
+  font-size: 12px;
+  color: var(--quiet);
+  margin-inline: 3px 6px;
+  white-space: nowrap;
+}
+.libraryRow:is(:hover, :focus-within, :has([data-popup-open])) {
+  background: var(--hover);
+}
+.libraryRow:not(:hover, :focus-within, :has([data-popup-open]))
+  .libraryActions
+  :is(small, button:not([aria-pressed='true'])) {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.libraryActions .libraryStar[aria-pressed='true'] {
+  color: light-dark(#bb7100, #ffb333);
+}
+.libraryOpen .webIcon {
+  color: var(--accent);
+  flex: none;
+}
+.libraryPosition {
+  z-index: 94;
+  outline: none;
+  isolation: isolate;
+  app-region: no-drag;
+}
+.libraryMenu,
+.filePeek {
+  background: light-dark(#fffffff7, #222222f7);
+  backdrop-filter: blur(24px);
+  border: 1px solid light-dark(#0002, #ffffff1c);
+  border-radius: 16px;
+  box-shadow:
+    0 12px 36px light-dark(#0002, #0005),
+    0 2px 6px #0001;
+  color: var(--text);
+  overflow: hidden;
+  outline: none;
+  transform-origin: var(--transform-origin);
+}
+.libraryMenu {
+  width: 202px;
+  max-height: var(--available-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+}
+.libraryMenu.sub {
+  width: 162px;
+}
+.libraryChoice {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0 8px;
+  gap: 6px;
+  font-size: 14px;
+  border-radius: 9px;
+  outline: none;
+  white-space: nowrap;
+}
+.libraryChoice span {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.libraryChoice > svg {
+  color: var(--quiet);
+}
+.libraryChoice span svg {
+  display: block;
+  color: var(--text);
+}
+.libraryChoice[data-highlighted],
+.libraryChoice[data-popup-open] {
+  background: light-dark(#0001, #ffffff13);
+}
+.libraryDivider {
+  height: 1px;
+  background: var(--hairline);
+  margin: 5px;
+}
+.filePeek {
+  width: min(300px, var(--available-width));
+  border-radius: 13px;
+  background: var(--card);
+}
+.filePeek > div {
+  padding: 9px 12px 10px;
+}
+.filePeek small,
+.filePeek footer {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--quiet);
+}
+.filePeek .fileName {
+  font-weight: 580;
+  margin-top: 3px;
+}
+.filePeek footer {
+  margin-top: 7px;
+  gap: 5px;
+}
+.filePeek footer span:not(.avatar, .groupface) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .libraryMenu,
+  .filePeek {
+    transition:
+      opacity 0.13s,
+      transform 0.18s var(--curve);
+  }
+  .libraryMenu:is([data-starting-style], [data-ending-style]),
+  .filePeek:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: scale(0.964) translateY(2px);
+  }
+  .libraryPane,
+  .libraryPane section {
+    animation: libraryArrive 0.18s var(--curve);
+  }
+  @keyframes libraryArrive {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}

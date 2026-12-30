@@ -1,0 +1,871 @@
+.detail .identity {
+  padding-block: 8px 6px;
+  gap: 17px;
+}
+.detail .identity > b {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.detail .tabs button,
+.profileTabs button {
+  position: relative;
+  isolation: isolate;
+  border-radius: 40px;
+  padding: 5px 11px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--quiet);
+  height: 29px;
+}
+.detail .tabs button.sel,
+:root[data-theme='light'] .detail .tabs button.sel,
+.profileTabs button[aria-pressed='true'] {
+  color: var(--text);
+  background: transparent;
+}
+.detail .tabs button i,
+.profileTabs button i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+  z-index: -1;
+}
+.detail .tabs button:hover,
+.profileTabs button:hover,
+.profileContent h2 button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.detail .detailBody h4,
+.botProfile h4,
+.runPrompt + h4,
+.routineModal h4 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--quiet);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 12px 8px;
+}
+.detailBody h4:first-child {
+  margin-top: 14px;
+}
+.detailBody h4 button {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.detailBody h4 button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.detail .detailBody .option,
+.profileContent .option {
+  min-height: 43px;
+  font-size: 14px;
+  border-radius: 13px;
+  color: var(--text);
+  border: 1px solid var(--field-border);
+  background: var(--panel);
+}
+.detail .detailBody .option:is(.aboutEdit, .screenOption),
+.botProfile .profileContent .screenOption {
+  transition:
+    background-color 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s,
+    transform 0.16s;
+}
+:root .detail .detailBody button.option:is(.aboutEdit, .screenOption):enabled:is(:hover, :focus-visible),
+:root .botProfile .profileContent button.option.screenOption:enabled:is(:hover, :focus-visible) {
+  background-color: color-mix(in srgb, var(--panel), var(--text) 6%);
+  border-color: color-mix(in srgb, var(--text) 18%, transparent);
+  color: var(--text);
+  box-shadow: 0 2px 7px #0000000b;
+}
+.detail .screenPreview,
+.botProfile .screenPreview {
+  transition: filter 0.18s ease;
+}
+.screenOption:enabled:hover .screenPreview {
+  filter: brightness(1.16);
+}
+:root .detail .aboutField textarea:is(:hover, :focus) {
+  border-color: color-mix(in srgb, var(--text) 25%, transparent);
+  background: color-mix(in srgb, var(--panel), var(--text) 5%);
+}
+.detail .aboutEdit[data-empty='true'] {
+  color: var(--quiet);
+}
+.detail .quietStatus {
+  margin: 14px auto 20px;
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  padding: 26px 12px;
+  line-height: 1.65;
+  text-align: center;
+  font-size: 13px;
+  color: var(--quiet);
+}
+:is(.detail, .agentPage) .taskList:not(:empty) {
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--field-border);
+}
+:is(.detail .detailBody, .agentPage) .taskList .option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 51px;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 8px 0 0;
+  transition: background 0.15s;
+}
+:is(.detail .detailBody, .agentPage) .taskList .option:hover,
+.settingBox button.settingRow:hover {
+  background: var(--hover);
+}
+.routineOpen {
+  color: var(--text);
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  text-align: left;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.routineOpen svg {
+  flex-shrink: 0;
+  color: var(--quiet);
+}
+.routineOpen span,
+.routineOpen small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.routineOpen small {
+  margin-top: 3px;
+}
+.detail .taskList .routineFocus {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+:is(.routineModal, .botProfile, .right) .switch {
+  display: block;
+  width: 34px;
+  height: 21px;
+  padding: 2.5px;
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+  border: 0;
+  border-radius: 18px;
+  transition: background 0.2s;
+}
+:is(.routineModal, .botProfile, .right) .switch:before {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  box-shadow: 0 1px 4px #0002;
+  transition: transform 0.21s cubic-bezier(0.2, 0.9, 0.35, 1.18);
+}
+:is(.routineModal, .botProfile, .right) .switch.on {
+  background: var(--tint, var(--key-blue));
+}
+:root[data-theme] :is(.routineModal, .botProfile) .switch.on {
+  background: var(--key-blue);
+}
+:is(.routineModal, .botProfile, .right) .switch.on:before {
+  transform: translateX(13px);
+}
+.readVoice,
+.voicePick,
+.settingRow,
+.screenBar,
+.screenBar button,
+.screenWaiting button,
+.syncName,
+.profileActions button,
+.profileSave,
+.profileSave button,
+.toolsToggle,
+.profileContent h2,
+.profileContent h2 button,
+.profileTabs,
+.profileSub,
+.capFilter,
+.runTimeRow,
+.routineActions,
+.routineActions button,
+.runPrompt button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.readVoice {
+  padding: 6px 10px 6px 13px;
+  justify-content: space-between;
+}
+.voicePick {
+  margin-left: auto;
+  max-width: 70%;
+  border-radius: 9px;
+  padding: 5px 7px;
+  color: var(--text);
+  font-size: 13px;
+  border: 1px solid var(--hairline);
+}
+.voicePick:hover,
+.voicePick[aria-expanded='true'] {
+  background: var(--hover);
+}
+.voicePick span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.voicePosition {
+  z-index: 110;
+}
+:root .dropPopup.voicePopup {
+  border: 0;
+  min-width: 0;
+  width: min(316px, var(--available-width));
+  background: var(--panel);
+  box-shadow: var(--float-shadow);
+  border-radius: 18px;
+  overflow: visible;
+}
+.voicePopup .voiceSettings {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-height: min(474px, calc(var(--available-height) - 3px));
+  animation: none;
+  box-shadow: none;
+}
+.voiceSettings label {
+  gap: 12px;
+}
+.voiceSettings label + div {
+  border-top: 1px solid var(--hairline);
+  padding-top: 10px;
+}
+.voiceSettings .voiceChoices [data-active='true'] {
+  border-color: var(--hairline);
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+}
+.voiceChoices .voiceSelect {
+  font-size: 13px;
+}
+.voiceSelect .avatar {
+  margin-bottom: 5px;
+}
+.voiceChoices > div {
+  flex-shrink: 0;
+}
+.voiceChoices .voiceSelect small {
+  line-height: 1.3;
+}
+.voiceSettings .voiceSelect strong {
+  color: var(--text);
+}
+.profileShade {
+  position: fixed;
+  inset: 0;
+  background: #0003;
+  z-index: 44;
+}
+.botProfile {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 45;
+  background: var(--canvas);
+  color: var(--text);
+  outline: 0;
+  transition:
+    opacity 0.18s,
+    transform 0.2s var(--curve);
+  overflow: hidden;
+  border-left: 1px solid var(--hairline);
+}
+.botProfile[data-ending-style] {
+  opacity: 0;
+  transform: translateX(14px);
+}
+.profileScroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.profileBanner {
+  height: 126px;
+  background:
+    linear-gradient(
+      47deg,
+      transparent 19%,
+      #ffffff10 20%,
+      #0003 21%,
+      transparent 22%,
+      transparent 24%,
+      #fff2 25%,
+      #0003 26%,
+      transparent 29%
+    ),
+    radial-gradient(ellipse at 0% 110%, color-mix(in srgb, var(--tone) 46%, #111), transparent 64%),
+    linear-gradient(110deg, #0f0f10 36%, color-mix(in srgb, var(--tone) 25%, #101010));
+}
+:root[data-theme='light'] .profileBanner {
+  background:
+    linear-gradient(
+      47deg,
+      transparent 19%,
+      #fff6 21%,
+      transparent 22%,
+      transparent 24%,
+      #fff9 25%,
+      transparent 28%
+    ),
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--tone) 42%, white),
+      #fff5 42%,
+      color-mix(in srgb, var(--tone) 24%, white)
+    );
+}
+.profileActions {
+  position: absolute;
+  top: 7px;
+  right: calc(var(--caption-width) + 12px);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+  app-region: no-drag;
+}
+.profileActions button {
+  height: 36px;
+  min-width: 36px;
+  justify-content: center;
+  border-radius: 30px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-size: 13px;
+  color: var(--text);
+}
+.profileActions button:first-child {
+  padding-inline: 16px;
+}
+.profileActions button:hover {
+  background: var(--hover);
+}
+.profileContent {
+  max-width: 940px;
+  margin: auto;
+  padding: 0 26px 105px;
+}
+.profileHero {
+  display: grid;
+  place-items: center;
+  background: var(--canvas);
+  border: 4px solid var(--canvas);
+  border-radius: 26px;
+  margin-top: -40px;
+  position: relative;
+}
+.profileContent h2 {
+  font-size: 25px;
+  line-height: 1.25;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+.profileContent h2 button {
+  padding: 6px;
+  color: var(--quiet);
+  border-radius: 9px;
+}
+.profileSub {
+  font-size: 13px;
+  color: var(--quiet);
+}
+.profileSub span {
+  font-size: 12px;
+  user-select: text;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profileTabs {
+  margin: 18px 0 8px;
+  gap: 3px;
+}
+.profileTabs button {
+  height: 31px;
+}
+.syncName,
+.toolsToggle {
+  border-radius: 12px;
+  width: 100%;
+  margin-top: 16px;
+  border: 1px solid var(--field-border);
+  padding: 12px 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+.toolsToggle svg:last-child,
+.syncName svg:last-child {
+  margin-left: auto;
+  transition: transform 0.16s;
+}
+.toolsToggle[aria-expanded='true'] svg:last-child {
+  transform: rotate(90deg);
+}
+.profileContent fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.settingBox,
+.profileContent textarea.profileSoul,
+.routineModal textarea,
+.routineModal input:not([type='checkbox']) {
+  background: var(--panel);
+  border: 1px solid var(--field-border);
+  border-radius: 15px;
+  color: var(--text);
+  font-size: 14px;
+}
+.settingBox {
+  overflow: hidden;
+}
+.settingRow {
+  padding: 13px 15px;
+  min-height: 52px;
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  background: transparent;
+  font-size: 14px;
+  color: var(--text);
+}
+.settingRow > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.settingRow > svg {
+  color: var(--quiet);
+}
+.settingRow small,
+.capBlock > small,
+.routineModal small,
+.capEmpty {
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.6;
+  margin-top: 3px;
+}
+.settingRow + .settingRow,
+.modelPair label + label {
+  border-top: 1px solid var(--hairline);
+}
+.capList {
+  max-height: min(440px, 48vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.capEmpty {
+  padding: 17px;
+  text-align: center;
+}
+.profileContent .modelPair label {
+  display: flex;
+  align-items: center;
+  padding: 5px 14px;
+  font-size: 14px;
+  gap: 8px;
+  margin: 0;
+  color: var(--text);
+}
+:root .botProfile .settingBox input {
+  margin: 0;
+  background: transparent;
+  color: var(--text);
+  box-shadow: none;
+  border: 0;
+  padding: 6px 2px;
+  min-width: 0;
+  flex: 1;
+}
+.modelPair input {
+  text-align: right;
+}
+.profileContent textarea.profileSoul {
+  resize: vertical;
+  min-height: 108px;
+  max-height: 58vh;
+  padding: 12px 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+.capFilter {
+  padding: 4px 14px;
+  color: var(--quiet);
+  border-bottom: 1px solid var(--hairline);
+}
+.profileSave {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 94%;
+  background: var(--panel);
+  border: 1px solid var(--field-border);
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: var(--float-shadow);
+  z-index: 8;
+}
+.profileSave span {
+  padding: 0 10px;
+  color: var(--quiet);
+  font-size: 13px;
+  margin: 0;
+}
+.profileSave span.error {
+  color: var(--danger);
+}
+.profileSave button,
+.routineActions button {
+  flex: none;
+  font-size: 13px;
+  padding: 8px 15px;
+  border-radius: 24px;
+}
+.profileSave .profilePrimary {
+  background: var(--text);
+  color: var(--canvas);
+}
+.detail .screenOption,
+.botProfile .screenOption {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  padding: 9px 13px;
+  min-height: 62px;
+  gap: 6px;
+}
+.screenPreview {
+  position: relative;
+  width: 66px;
+  height: 41px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #515151, #2c2c2c);
+}
+.screenPreview[data-active='true'] {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 58%, #201e22), #222);
+}
+.screenPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+.screenPreview em {
+  position: absolute;
+  right: 10px;
+  top: 2px;
+  color: #eee;
+  font-size: 11px;
+}
+.screenPreview:not([data-active='true']) .avatar {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+.modal.desktopView {
+  width: min(1440px, 96vw);
+  --desktop-caption: max(50px, env(titlebar-area-height, 50px));
+  top: calc(50% + var(--desktop-caption) / 2);
+  height: calc(100dvh - var(--desktop-caption) - 24px);
+  display: flex;
+  flex-direction: column;
+  background: #141414;
+  color: #f8f8f8;
+  overflow: hidden;
+  padding: 14px;
+}
+.desktopView h2 {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.desktopStage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  position: relative;
+  background: #1b1b1b;
+  flex: 1;
+  min-height: 0;
+  border-radius: 13px;
+  overflow: hidden;
+}
+.desktopStage .vnc {
+  grid-area: 1/1;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.desktopStage .vnc[data-view-only='true'],
+.desktopStage .vnc[data-view-only='true'] * {
+  cursor: default !important;
+}
+.desktopStage .vnc[data-view-only='true'] canvas {
+  pointer-events: none;
+}
+.screenWaiting {
+  grid-area: 1/1;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 15px;
+  background: #202020;
+  color: #eee;
+}
+.screenWaiting button,
+.screenBar button {
+  padding: 7px 12px;
+  background: #383838;
+  border-radius: 30px;
+  color: white;
+}
+.screenBar {
+  position: relative;
+  grid-area: 2/1;
+  justify-self: center;
+  margin: 9px auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 5px 6px 5px 14px;
+  border-radius: 36px;
+  background: #171717e8;
+  box-shadow: 0 6px 24px #0004;
+  color: #ddd;
+  white-space: nowrap;
+  border: 1px solid #fff2;
+  font-size: 13px;
+  backdrop-filter: blur(14px);
+}
+.screenBar .takeDesk {
+  color: #171717;
+  background: white;
+}
+.screenBar kbd {
+  background: #ffffff13;
+  color: #f6f6f6;
+  border: 1px solid #ffffff17;
+  font:
+    500 11px/16px 'Inter Variable',
+    sans-serif;
+}
+.modal.routineModal {
+  width: min(562px, 94vw);
+  border: 1px solid var(--hairline);
+  background: var(--panel);
+  padding: 20px 23px;
+  border-radius: 21px;
+  max-height: calc(100vh - 64px);
+}
+.modal.routineModal h2 {
+  text-align: left;
+  padding-right: 36px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+.routineModal:not(.createRoutine) > div:not(.dialogHeading) {
+  display: flex;
+  flex-direction: column;
+}
+.routineModal .runSummary .settingRow {
+  justify-content: space-between;
+  min-height: 52px;
+}
+.runSummary strong {
+  font-weight: 450;
+  color: var(--quiet);
+  max-width: 72%;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.runPrompt {
+  padding: 12px 13px;
+  font-size: 14px;
+}
+.runPrompt > div {
+  white-space: pre-wrap;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.runPrompt > div[data-fold='true'] {
+  max-height: 168px;
+  overflow: hidden;
+  mask-image: linear-gradient(black 70%, transparent);
+}
+.runPrompt button {
+  justify-content: center;
+  width: 100%;
+  background: var(--hover);
+  border-radius: 9px;
+  padding: 7px;
+  margin-top: 6px;
+}
+.runPrompt button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.routineModal small,
+.routineModal p {
+  margin: 9px 0 0;
+}
+.routineActions {
+  margin-top: auto;
+  padding-top: 28px;
+  justify-content: space-between;
+}
+.routineActions button {
+  background: var(--hover);
+}
+.routineActions .deleteRoutine {
+  background: transparent;
+  color: var(--danger);
+  padding-left: 8px;
+}
+.routineModal .routineForm input,
+.routineModal .routineForm textarea {
+  background: var(--canvas);
+  border-radius: 12px;
+  border: 1px solid var(--field-border);
+  padding: 10px 12px;
+}
+.routineModal textarea {
+  height: 120px;
+  resize: vertical;
+}
+.runTimeRow {
+  margin-top: 15px;
+  gap: 10px;
+}
+.runTimeRow input {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+.runTimeRow .dropTrigger {
+  height: 40px;
+}
+.routineForm .continuity {
+  padding-inline: 3px;
+}
+.routineForm .continuity small {
+  margin-top: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rateFill,
+  .profileActions button,
+  .botProfile,
+  .switch:before {
+    transition: none !important;
+  }
+}
+
+.settingRow > span.avatar {
+  flex: none;
+}
+.profileContent h4 button,
+.catalogClose {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+.profileContent h4 button:hover,
+.catalogClose:hover {
+  background: var(--hover);
+}
+.settingBox .modelSearch {
+  max-height: 40vh;
+}
+.settingRow > span:not(.avatar) {
+  text-align: left;
+}
+.knowledgeFiles .settingRow small {
+  overflow-wrap: anywhere;
+}
+.profileContent .settingRow:disabled {
+  opacity: 0.7;
+}
+.profileScroll {
+  scrollbar-gutter: stable;
+}
+.profileSave span {
+  overflow-wrap: anywhere;
+  max-width: 42vw;
+}
+.extraSchedule .dropTrigger {
+  max-width: 64%;
+}
+.runTimeRow .dropTrigger {
+  flex-shrink: 0;
+  min-width: 0;
+}
+.runTimeRow input[type='datetime-local'] {
+  color-scheme: inherit;
+}
+.voicePopup .voiceSettings > label {
+  padding-bottom: 14px;
+}
+.voicePopup .voiceChoices {
+  padding-block: 10px;
+  scrollbar-width: none;
+}
+.voicePopup .voiceChoices > div {
+  min-height: 86px;
+}
+.voicePick > span {
+  flex: 0 1 auto;
+}
+.voiceSelect .avatar {
+  flex: none;
+}
+@media (max-width: 860px) {
+  .profileContent {
+    padding-inline: 17px;
+  }
+  .profileActions {
+    right: calc(var(--caption-width) + 6px);
+  }
+}

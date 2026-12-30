@@ -1,0 +1,145 @@
+.agentSections[data-profile-dirty='true'] {
+  padding-bottom: 68px;
+}
+.agentInline:disabled,
+.resourceHost:disabled,
+.quickSettings:disabled {
+  opacity: 0.64;
+}
+.agentPage .agentInline:not(:empty) {
+  margin-bottom: 18px;
+}
+.agentPage .agentInline h4:first-child,
+.agentPage .agentCollection:first-child h4 {
+  margin-top: 0;
+}
+.agentPage .agentCollection h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 22px 0 9px;
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--text);
+}
+.agentCollection h4 span {
+  color: var(--quiet);
+  font-weight: 450;
+}
+.agentCollection h4 button {
+  margin-left: auto;
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  padding: 6px 11px;
+}
+.agentCollection .capList {
+  max-height: min(52vh, 510px);
+  scrollbar-width: thin;
+}
+.agentCollection .settingRow small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.agentCollection em {
+  font-size: 12px;
+  color: var(--quiet);
+  font-style: normal;
+  flex: none;
+}
+.agentCollection .settingRow,
+.agentPills button,
+.overviewTiles button {
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+.agentCollection .settingRow:hover > svg {
+  color: var(--text);
+}
+.agentCollection .capFilter {
+  background: var(--panel);
+}
+.agentCollection .resourceRetry,
+.resourceNote,
+.agentPills,
+.fallbackRows > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.agentCollection .resourceRetry {
+  background: var(--panel);
+  color: var(--quiet);
+  font-size: 12px;
+  line-height: 1.6;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  width: 100%;
+}
+.agentCollection .resourceRetry:hover {
+  background: var(--hover);
+}
+.resourceNote {
+  font-size: 13px;
+  justify-content: center;
+  color: var(--text);
+  margin: 14px auto;
+  line-height: 1.6;
+}
+.resourceNote svg {
+  color: #27ac74;
+}
+.agentPills {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  gap: 4px;
+}
+.agentPills button {
+  font-size: 12px;
+  padding: 7px 11px;
+  color: var(--quiet);
+  border-radius: 20px;
+}
+.agentPills button[aria-pressed='true'],
+.agentPills button:hover {
+  color: var(--text);
+  background: var(--panel);
+}
+.fallbackRows {
+  padding: 14px;
+  border-block: 1px solid var(--hairline);
+  font-size: 13px;
+}
+.fallbackRows > div {
+  margin: 8px 0;
+}
+.fallbackRows button {
+  padding: 7px 10px;
+  color: var(--quiet);
+  border-radius: 10px;
+  background: var(--canvas);
+}
+.fallbackRows button:hover {
+  color: var(--text);
+}
+.fallbackRows > button {
+  display: block;
+  margin-top: 10px;
+}
+:root .botProfile .fallbackRows input {
+  border: 1px solid var(--hairline);
+  padding: 8px;
+  border-radius: 10px;
+}
+.agentPage .profileSoul {
+  height: clamp(175px, 35vh, 440px);
+}

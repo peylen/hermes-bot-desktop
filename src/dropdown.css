@@ -1,0 +1,229 @@
+.dropTrigger {
+  --drop-fill: light-dark(#fff, #292929);
+  background: linear-gradient(to bottom, light-dark(#fff9, #ffffff06), transparent), var(--drop-fill);
+  border: 1px solid light-dark(#0002, #ffffff1c);
+  box-shadow:
+    0 1px 2px #00000009,
+    inset 0 1px #ffffff08;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 9px 0 11px;
+  height: 32px;
+  border-radius: 10px;
+  max-width: 66%;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 450;
+  flex: none;
+  transition:
+    background 0.16s,
+    border-color 0.16s,
+    box-shadow 0.16s;
+}
+.dropTrigger:hover {
+  --drop-fill: light-dark(#fafafa, #303030);
+  border-color: light-dark(#ccc, #ffffff38);
+}
+.dropTrigger:is([aria-expanded='true'], :focus-visible) {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 6%, transparent);
+  border-color: light-dark(#b8b8b8, #ffffff45);
+  outline: none;
+}
+.dropTrigger .dropLabel,
+.dropItem .dropText {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  text-align: left;
+  line-height: 20px;
+  flex: 1;
+}
+.dropTrigger svg,
+.dropItem svg {
+  width: 15px;
+  height: 15px;
+  color: var(--quiet);
+  stroke-width: 1.8;
+  flex: none;
+}
+.dropTrigger .avatar svg,
+.dropItem .avatar svg {
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  stroke-width: inherit;
+}
+.dropTrigger .dropArrow {
+  width: 14px;
+  height: 14px;
+  margin-left: 2px;
+  transition: transform 0.19s var(--curve);
+}
+.dropTrigger[aria-expanded='true'] .dropArrow {
+  transform: rotate(-180deg);
+}
+.dropPosition {
+  z-index: 160;
+  outline: none;
+  isolation: isolate;
+  app-region: no-drag;
+}
+.dropPopup,
+.context,
+.floatBox:is(.copyOptions, .botPicker, .messageMenu) {
+  border-radius: 15px;
+  color: var(--text);
+  background: light-dark(#fffffff7, #252525f7);
+  box-shadow:
+    0 12px 32px light-dark(#0000001c, #0005),
+    0 2px 6px light-dark(#0000000c, #0003),
+    inset 0 1px 0 #ffffff08;
+  border: 1px solid light-dark(#00000016, #ffffff18);
+  backdrop-filter: blur(24px);
+}
+.dropPopup {
+  max-width: min(340px, var(--available-width));
+  width: max-content;
+  min-width: max(158px, var(--anchor-width));
+  overflow: hidden;
+  transform-origin: var(--transform-origin);
+  outline: none;
+  transition:
+    opacity 0.14s,
+    transform 0.18s cubic-bezier(0.17, 0.78, 0.18, 1);
+}
+.dropPopup[data-starting-style],
+.dropPopup[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.96) translateY(-3px);
+}
+.dropPopup[data-ending-style] {
+  transition-duration: 0.09s;
+}
+.dropList {
+  padding: 5px;
+  max-height: min(340px, calc(var(--available-height) - 3px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 5px;
+  outline: none;
+}
+.dropItem {
+  user-select: none;
+  min-height: 35px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  outline: none;
+  padding: 6px 35px 6px 10px;
+  font-size: 13px;
+  border-radius: 10px;
+  transition: background-color 0.1s;
+}
+.dropItem[data-highlighted] {
+  background: light-dark(#0000000f, #ffffff13);
+}
+.dropItem[data-selected] {
+  font-weight: 560;
+}
+.dropCheck {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  right: 10px;
+}
+.dropCheck svg {
+  color: var(--text);
+  stroke-width: 2.3;
+}
+.dropSwatch {
+  width: 13px;
+  height: 13px;
+  display: block;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 1px #00000012,
+    inset 0 1px 2px #fff3;
+  flex: none;
+}
+.dropPopup.compactDrop {
+  min-width: 112px;
+  border-radius: 13px;
+}
+.compactDrop .dropItem {
+  min-height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.detail .readVoice .dropTrigger {
+  height: 29px;
+  max-width: 64%;
+  font-size: 12px;
+  padding-left: 9px;
+}
+.prefsCard .dropTrigger {
+  min-width: 112px;
+}
+.prefsGrid .prefsCard .option > .dropTrigger > svg {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.prefsGrid .prefsCard .option > .dropTrigger > .dropArrow {
+  width: 14px;
+  height: 14px;
+}
+.dropPopup .dropItem small {
+  font-size: 11px;
+}
+
+.context.addmenu,
+.floatBox.copyOptions {
+  padding: 5px;
+}
+.context.addmenu button,
+.floatBox.copyOptions button {
+  border-radius: 10px;
+  min-height: 35px;
+  font-size: 13px;
+}
+.context.addmenu button > svg,
+.floatBox.copyOptions button > svg {
+  color: var(--quiet);
+  width: 16px;
+  height: 16px;
+}
+:is(.context, .floatBox) button {
+  transition:
+    background-color 0.12s,
+    color 0.12s;
+}
+:is(.context, .floatBox) button:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--quiet);
+  outline: none;
+}
+.context.addmenu {
+  transform-origin: left bottom;
+  animation: openActions 0.16s var(--curve);
+}
+@keyframes openActions {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .context.addmenu {
+    animation: none;
+  }
+  .dropTrigger,
+  .dropPopup,
+  .dropTrigger .dropArrow {
+    transition: none;
+  }
+}

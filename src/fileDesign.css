@@ -1,0 +1,743 @@
+/* Shared file identity, from the draft tray to the preview header. */
+.docIcon {
+  --pageTop: color-mix(in srgb, var(--fileTone) 82%, white);
+  --pageBase: color-mix(in srgb, var(--fileTone) 89%, black);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  aspect-ratio: 5/6;
+  font:
+    normal 14px 'Inter Variable',
+    sans-serif;
+  filter: drop-shadow(0 2px 2px color-mix(in srgb, var(--fileTone) 18%, transparent));
+  transition: transform 0.22s var(--curve);
+}
+.docIcon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fileLabel {
+  display: grid;
+  gap: 3px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+.fileLabel small,
+.visualName,
+.fileName bdi:first-child {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+strong.fileName {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 560;
+  color: var(--text);
+}
+.fileName bdi + bdi {
+  flex: none;
+}
+.fileLabel small,
+.album small,
+.transport small {
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+  font-size: 12px;
+  line-height: 17px;
+}
+.fileCard,
+.draftFile {
+  --wash: color-mix(in srgb, var(--fileTone) 8%, transparent);
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  flex: none;
+  background:
+    radial-gradient(ellipse 132px 96px at 22px 10px, var(--wash), transparent),
+    linear-gradient(155deg, light-dark(#fff, #ffffff06), transparent), var(--card);
+  border: 1px solid light-dark(#00000015, #ffffff16);
+  box-shadow:
+    inset 0 1px #ffffff09,
+    0 2px 4px #00000006;
+  color: var(--text);
+  overflow: hidden;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.fileCard {
+  width: 354px;
+  border-radius: 18px;
+}
+.fileCard:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--fileTone) 30%, var(--hairline));
+  box-shadow: 0 4px 12px light-dark(#0000000c, #0002);
+}
+.fileCard .fileMain {
+  min-height: 75px;
+  width: 100%;
+  padding: 12px 14px;
+  gap: 13px;
+  text-align: left;
+}
+.fileCard[data-readable='true'] .fileMain {
+  padding-right: 55px;
+}
+.fileCard[data-readable='true'] .fileMain:hover .docIcon {
+  transform: translateY(-1px) rotate(-4deg);
+}
+.fileCard .download,
+.draftFile .draftRemove,
+.gridHelp button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--quiet);
+  transition:
+    color 0.18s,
+    background 0.18s,
+    opacity 0.18s;
+}
+.fileCard .download {
+  position: absolute;
+  right: 14px;
+  top: 21px;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.fileCard .download svg {
+  height: 16px;
+  width: 16px;
+  stroke-width: 1.8;
+}
+.fileCard .download:hover,
+.draftFile .draftRemove:hover,
+.gridHelp button:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.fileCard button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -3px;
+}
+.visualCard {
+  width: fit-content;
+  max-width: min(100%, 460px);
+}
+.visualCard[data-kind='video'] {
+  max-width: min(100%, 560px);
+}
+.visualCard .visual {
+  display: grid;
+  place-items: center;
+  position: relative;
+  max-width: 100%;
+  min-width: 130px;
+  min-height: 90px;
+}
+.visualCard .visual :is(img, video) {
+  display: block;
+  max-width: 100%;
+  max-height: 410px;
+  object-fit: contain;
+}
+.visual > i:not(.docIcon),
+.visual > small,
+.visualCard .download {
+  position: absolute;
+  background: #1119;
+  color: #fff;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff25;
+  border-radius: 99px;
+}
+.visual > i:not(.docIcon) {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  transition: transform 0.2s;
+}
+.visual:hover > i:not(.docIcon) {
+  transform: scale(1.07);
+}
+.visual > i:not(.docIcon) svg {
+  width: 22px;
+  margin-left: 3px;
+}
+.visual > small {
+  bottom: 11px;
+  right: 12px;
+  font-size: 12px;
+  line-height: 19px;
+  color: white;
+  padding: 1px 8px;
+  z-index: 1;
+}
+.visualCard .download {
+  right: 10px;
+  top: 10px;
+  opacity: 0;
+}
+.visualCard .download:hover {
+  color: white;
+  background: #111c;
+}
+.visualName {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  color: white;
+  background: linear-gradient(transparent, #000a);
+  padding: 32px 14px 10px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.visual:has(small) .visualName {
+  padding-right: 76px;
+}
+.visualCard:is(:hover, :focus-within) :is(.download, .visualName) {
+  opacity: 1;
+}
+.draftFile {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 9px;
+}
+.draftFile .draftRemove,
+.gridHelp button {
+  width: 23px;
+  height: 23px;
+}
+.fileSearch:focus-within {
+  border-color: var(--quiet);
+}
+.viewBar .docIcon {
+  width: 26px;
+}
+.quote .docIcon,
+.pinnedDoc .docIcon {
+  width: 21px;
+}
+.viewBar small {
+  color: var(--quiet);
+  font-size: 12px;
+}
+.viewBar small:not(:empty) {
+  margin-right: 9px;
+}
+.fileLoading,
+.album {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 100%;
+  color: var(--quiet);
+}
+.fileLoading {
+  animation: filePulse 1.1s ease-in-out infinite alternate;
+  font-size: 13px;
+}
+@keyframes filePulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.photo {
+  background: light-dark(#f3f3f4, #101010);
+}
+.pdfPaper {
+  padding-bottom: 54px;
+}
+.pdfPages {
+  padding: 3px 5px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 2px 12px #0002;
+}
+.pdfPages button:enabled:hover {
+  background: #fff2;
+}
+.textFile,
+.mdFile {
+  padding: clamp(16px, 4cqw, 40px);
+  line-height: 1.78;
+  scrollbar-gutter: stable;
+}
+.textFile {
+  background: light-dark(#fafafa, #171717);
+  tab-size: 4;
+}
+.mdFile {
+  background: var(--card);
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.mdFile :is(h1, h2, h3) {
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+.mdFile thead {
+  background: var(--hover);
+}
+.mdFile tbody tr {
+  border-bottom: 1px solid var(--hairline);
+}
+.gridHelp {
+  padding: 8px 16px;
+}
+.gridHelp kbd {
+  font:
+    500 11px 'Inter Variable',
+    sans-serif;
+  padding: 1px 4px;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  background: var(--card);
+  box-shadow: 0 1px var(--hairline);
+}
+.gridScroll {
+  padding: 0;
+  scroll-padding: 36px 0 0 40px;
+}
+.gridScroll table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  font-variant-numeric: tabular-nums;
+}
+.gridScroll :is(td, th) {
+  border-width: 0 1px 1px 0;
+  height: 34px;
+  padding: 6px 13px;
+}
+.gridScroll td {
+  min-width: 112px;
+}
+.gridScroll th {
+  position: sticky;
+  background: light-dark(#f2f3f4, #262627);
+  font-size: 12px;
+  text-align: center;
+  left: 0;
+  z-index: 1;
+  cursor: default;
+  user-select: none;
+}
+.gridScroll thead th {
+  top: 0;
+  left: auto;
+}
+.gridScroll thead th:first-child {
+  left: 0;
+  z-index: 2;
+}
+.gridScroll tr:hover td:not(.range) {
+  background: color-mix(in srgb, var(--fileTone) 4%, transparent);
+}
+.gridScroll .range,
+.sheetTabs button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--fileTone) 14%, transparent);
+}
+.gridScroll .cursor {
+  outline-color: var(--fileTone);
+  outline-offset: -2px;
+}
+.sheetTabs small {
+  font:
+    12px Consolas,
+    monospace;
+  margin-left: auto;
+  white-space: nowrap;
+  padding-inline: 8px;
+}
+.sheetTabs button:last-child {
+  margin-left: 0;
+}
+.sheetTabs button[aria-pressed='true'] svg {
+  color: light-dark(#007951, #5fdfae);
+}
+
+/* Audio and video transport */
+.player {
+  --signal: color-mix(in srgb, var(--fileTone) 80%, var(--text));
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.compactPlayer {
+  padding: 0 14px 13px;
+}
+.moviePlayer {
+  --signal: light-dark(#232323, #f4f4f4);
+  --movie-button: light-dark(#eaeaea, #242424);
+  --movie-hover: light-dark(#ddd, #343434);
+  width: 100%;
+  height: 100%;
+  padding: 14px 16px 0;
+  gap: 12px;
+  justify-content: center;
+}
+.moviePlayer video {
+  display: block;
+  object-fit: contain;
+  max-width: 100%;
+  max-height: calc(100% - 38px);
+  border-radius: 12px;
+  cursor: pointer;
+  min-height: 0;
+}
+.moviePlayer:fullscreen {
+  color-scheme: dark;
+  background: black;
+  padding: 0 0 14px;
+}
+.moviePlayer:fullscreen video {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+.player video[hidden] {
+  display: none;
+}
+.soundPlayer {
+  width: min(540px, 94%);
+  max-height: 100%;
+  overflow: auto;
+  gap: 24px;
+  padding: clamp(16px, 4cqw, 38px) 18px 17px;
+  background:
+    radial-gradient(ellipse at top, color-mix(in srgb, var(--fileTone) 13%, transparent), transparent 70%),
+    var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  box-shadow: 0 10px 40px #0000000c;
+}
+.album .docIcon {
+  width: clamp(55px, 10cqw, 96px);
+  margin-bottom: 10px;
+}
+.album .fileName {
+  font-size: 17px;
+  line-height: 24px;
+}
+.transport {
+  width: min(100%, 680px);
+  gap: 9px;
+  border-radius: 19px;
+  flex: none;
+  color: var(--text);
+}
+.transport > button:not(.dropTrigger) {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.transport > button.togglePlay {
+  color: white;
+  background: var(--signal);
+  width: 33px;
+  height: 33px;
+  transition: filter 0.2s;
+}
+.transport > button.togglePlay:hover {
+  filter: brightness(1.1);
+}
+.transport .togglePlay .lucide-play {
+  margin-left: 2px;
+}
+.transport small {
+  white-space: nowrap;
+  flex: none;
+}
+.transport .dropTrigger.speedDrop {
+  height: 27px;
+  gap: 1px;
+  min-width: 54px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  padding: 0 5px 0 7px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  box-shadow: none;
+  border-color: var(--hairline);
+}
+.transport .speedDrop .dropLabel {
+  text-align: center;
+}
+.transport .speedDrop .dropArrow {
+  width: 12px;
+}
+.transport .speedDrop:is(:hover, [aria-expanded='true']) {
+  background: var(--hover);
+}
+
+/* Keep the video controls aligned with the picture, including portrait videos. */
+.moviePlayer .transport {
+  width: min(100%, max(228px, var(--movie-width, 680px)));
+  padding-inline: 4px;
+  gap: 8px;
+  color: var(--signal);
+}
+.moviePlayer .transport > button:not(.dropTrigger) {
+  width: 26px;
+  height: 26px;
+  background: var(--movie-button);
+  color: var(--signal);
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+}
+.moviePlayer .transport > button:hover {
+  filter: none;
+}
+.moviePlayer .transport > .togglePlay svg {
+  width: 15px;
+  height: 15px;
+}
+.moviePlayer .transport > button:last-child svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.7;
+}
+.moviePlayer .transport > .movieTime:not(.dropTrigger),
+.moviePlayer .transport .speedDrop.dropTrigger {
+  height: 20px;
+  width: auto;
+  min-width: 34px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  border: 0;
+  box-shadow: none;
+  background: var(--movie-button);
+  color: var(--signal);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  line-height: 1;
+}
+.moviePlayer .transport .speedDrop.dropTrigger {
+  min-width: 40px;
+  gap: 3px;
+  padding-inline: 6px 5px;
+}
+.moviePlayer .speedDrop .dropArrow {
+  color: inherit;
+  width: 11px;
+  height: 11px;
+  margin: 0;
+}
+.moviePlayer
+  .transport
+  > button:is(:hover, :focus-visible, [aria-expanded='true'], :has(+ .movieVolume:popover-open)) {
+  background: var(--movie-hover);
+}
+.moviePlayer .transport > button:focus-visible {
+  outline: 2px solid var(--quiet);
+  outline-offset: 2px;
+}
+.moviePlayer .scrub {
+  height: 26px;
+}
+.moviePlayer .transport input::-webkit-slider-runnable-track {
+  height: 2.5px;
+}
+.moviePlayer .transport input::-webkit-slider-thumb {
+  width: 8px;
+  height: 8px;
+  margin-top: -2.75px;
+}
+.moviePlayer .transport input:is(:hover, :focus-visible)::-webkit-slider-thumb {
+  transform: scale(1.2);
+}
+.movieVolume:popover-open {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position-area: top;
+  position-try-fallbacks: flip-block;
+  inset: auto;
+  margin: 0 0 7px;
+  padding: 6px 12px;
+  border: 1px solid light-dark(#0001, #fff1);
+  border-radius: 18px;
+  background: light-dark(#fff, #242424);
+  color: var(--signal);
+  box-shadow: var(--float-shadow);
+}
+.movieVolume small {
+  color: inherit;
+  font-size: 11px;
+}
+.movieVolume button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.movieVolume button:hover {
+  background: var(--movie-hover);
+}
+.scrub {
+  flex: 1;
+  position: relative;
+  height: 34px;
+  min-width: 24px;
+}
+.waveBars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.waveBars i {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fileTone) 30%, var(--quiet));
+  opacity: 0.55;
+  width: 1.24%;
+}
+.waveBars i.past {
+  background: var(--signal);
+  opacity: 1;
+}
+:root .player .transport input[type='range'] {
+  appearance: none;
+  height: 26px;
+  width: 68px;
+  min-width: 0;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  --track: color-mix(in srgb, var(--text) 15%, transparent);
+}
+:root .player .scrub input[type='range'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.transport input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 8px;
+  background: linear-gradient(to right, var(--signal) var(--progress), var(--track) var(--progress));
+}
+.transport input::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--signal);
+  width: 11px;
+  height: 11px;
+  border-radius: 100%;
+  margin-top: -3.5px;
+}
+.transport .overWave::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.transport .overWave:not(:focus-visible, :hover)::-webkit-slider-thumb {
+  opacity: 0;
+}
+.transport input:focus-visible {
+  outline: 2px solid var(--blue);
+}
+@container (max-width:540px) {
+  .transport {
+    gap: 4px;
+  }
+  :root .player .transport > input[type='range'] {
+    width: 40px;
+  }
+  .moviePlayer {
+    padding-inline: 5px;
+  }
+  .fileCard .fileMain {
+    gap: 9px;
+    padding-left: 10px;
+  }
+  .fileCard .docIcon {
+    width: 32px;
+  }
+  .compactPlayer {
+    padding-inline: 9px;
+  }
+}
+@container (max-width:420px) {
+  .soundPlayer .transport {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .soundPlayer .scrub {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .moviePlayer .transport {
+    gap: 5px;
+    padding-inline: 0;
+  }
+  .viewBar .docIcon {
+    display: none;
+  }
+}
+
+.pinnedDoc button:first-child {
+  min-width: 0;
+}
+.pinnedDoc button:last-child,
+.pinnedDoc svg {
+  flex: none;
+}
+.pinnedDoc .fileName,
+.quote .fileName {
+  font-size: 13px;
+  line-height: 18px;
+}
+.viewBar button svg,
+.viewBar .fileName {
+  min-width: 0;
+}
+.fileCard .visual img {
+  border-radius: 0;
+}
+.fileCard .visual img,
+.fileCard .visual video {
+  max-width: 100%;
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fileLoading {
+    animation: none;
+  }
+  .fileCard .docIcon {
+    transition: none;
+  }
+}

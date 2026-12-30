@@ -1,0 +1,236 @@
+/* The drop target covers just the chat pane, including its header and composer. */
+.fileDrop {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+  background: light-dark(#15171a14, #fff2);
+  animation: dropTint 0.12s ease-out;
+}
+.fileDrop span {
+  display: block;
+  background: var(--text);
+  color: var(--canvas);
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 99px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 2px 12px #0001;
+  animation: dropPrompt 0.16s var(--curve);
+}
+@keyframes dropTint {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes dropPrompt {
+  from {
+    transform: translateY(3px) scale(0.95);
+  }
+}
+:root main:has(> .fileDrop[data-blocked='false']) .composeWrap {
+  border-color: color-mix(in srgb, var(--accent) 78%, var(--canvas));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent),
+    0 2px 12px #0001;
+}
+main .composeWrap.hasDrafts {
+  border-radius: 19px;
+  min-width: 0;
+}
+.attached {
+  width: 100%;
+  min-width: 0;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 7px 7px 4px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 7px;
+  border-radius: 17px 17px 0 0;
+  animation: revealDraftTray 0.24s var(--curve);
+}
+@keyframes revealDraftTray {
+  from {
+    height: 0;
+    padding-block: 0;
+    opacity: 0.3;
+  }
+}
+.draftFile {
+  width: min(47%, 356px);
+  min-width: min(218px, 100%);
+  height: 57px;
+  border-radius: 12px;
+  box-shadow: 0 2px 5px light-dark(#00000007, #0002);
+  background:
+    linear-gradient(115deg, color-mix(in srgb, var(--fileTone) 5%, transparent), transparent 45%),
+    light-dark(#fcfcfd, #282828);
+  animation: draftArrive 0.23s var(--curve);
+  transition:
+    border-color 0.16s,
+    background-color 0.16s;
+}
+@keyframes draftArrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.965);
+  }
+}
+.draftFile:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--fileTone) 32%, var(--hairline));
+}
+.draftOpen {
+  height: 100%;
+  width: 100%;
+  padding: 7px 38px 7px 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+.draftFile .fileLabel {
+  gap: 1px;
+}
+.draftFile .fileLabel small {
+  font-size: 12px;
+}
+.draftFile .fileName {
+  font-size: 14px;
+  line-height: 20px;
+}
+.draftFile .docIcon {
+  width: 33px;
+}
+.draftFile .draftRemove {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  pointer-events: none;
+}
+.draftFile:is(:hover, :focus-within) .draftRemove {
+  opacity: 1;
+  pointer-events: auto;
+}
+.draftMedia {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  box-shadow: none;
+  background: light-dark(#ececec, #131313);
+  border-radius: 11px;
+}
+.draftMedia .draftOpen {
+  justify-content: center;
+  padding: 0;
+  cursor: zoom-in;
+}
+.draftMedia :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex: none;
+  transition: transform 0.22s var(--curve);
+}
+.draftMedia:hover :is(img, video) {
+  transform: scale(1.055);
+}
+.draftMedia .draftPlay {
+  position: absolute;
+  left: calc(50% - 7px);
+  top: calc(50% - 8px);
+  color: #fff;
+  filter: drop-shadow(0 1px 4px #000a);
+}
+.draftMedia .draftRemove {
+  width: 20px;
+  height: 20px;
+  top: 3px;
+  right: 3px;
+  transform: none;
+  color: #1d1d1d;
+  background: #fffffff2;
+  box-shadow: 0 1px 6px #0003;
+}
+.draftMedia .draftRemove:hover {
+  background: white;
+  color: black;
+}
+.draftOpen:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+.hasDrafts .composer {
+  padding-top: 0;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+.hasDrafts .write {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hasDrafts:not(.replying) .write {
+    interpolate-size: allow-keywords;
+    animation: draftWriteIn 0.24s var(--curve);
+  }
+}
+@keyframes draftWriteIn {
+  from {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+  }
+  to {
+    height: auto;
+    opacity: 1;
+    overflow: clip;
+  }
+}
+.hasDrafts .placeholder {
+  color: var(--muted);
+}
+.viewing:has(.hasDrafts) .viewContent {
+  padding-bottom: 202px;
+}
+.viewing:has(.hasDrafts.replying) .viewContent {
+  padding-bottom: 240px;
+}
+main:has(.hasDrafts) .down {
+  bottom: 160px;
+}
+.viewing:has(.hasDrafts) .down {
+  bottom: 180px;
+}
+@media (hover: none) {
+  .draftFile .draftRemove {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fileDrop,
+  .fileDrop span,
+  .draftFile,
+  .attached {
+    animation: none;
+  }
+  .draftMedia :is(img, video) {
+    transition: none;
+  }
+}

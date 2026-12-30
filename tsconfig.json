@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023", "DOM", "DOM.Iterable", "DOM.AsyncIterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "electron": ["./node_modules/electron/electron.d.ts"],
+      "@/api/client": ["./src/liveApi.ts"],
+      "@/hermes": ["./src/liveApi.ts"],
+      "@/store/voice-prefs": ["./src/liveApi.ts"],
+      "@/lib/*": ["../hermes-agent-main/apps/desktop/src/lib/*"],
+      "@hermes/shared": ["../hermes-agent-main/apps/shared/src/index.ts"]
+    }
+  },
+  "include": ["src", "electron", "vite.config.ts"]
+}

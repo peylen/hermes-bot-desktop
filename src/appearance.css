@@ -1,0 +1,677 @@
+@font-face {
+  font-family: 'Inter Variable';
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --raised: var(--card);
+  --field-border: var(--hairline);
+  --control: var(--hover);
+  --key-blue: #1782fa;
+  --surface-shadow: 0 2px 8px #0003;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --canvas: #fcfcfc;
+  --rail: #f5f5f5;
+  --card: #fff;
+  --raised: #fff;
+  --panel: #fff;
+  --text: #1c1c1c;
+  --quiet: #686868;
+  --muted: #808080;
+  --hover: #ededed;
+  --control: #eaeaea;
+  --field-border: #e3e3e3;
+  --scroll-thumb: #0003;
+  --hairline: #00000012;
+  --blue: #1675dc;
+  --danger: #cc2643;
+  --surface-shadow: 0 4px 12px #0000000d, 0 1px 2px #0001;
+  --float-shadow: 0 16px 35px #0002, 0 4px 12px #0001;
+}
+:root[data-theme='light'] :is(input:not([type='checkbox']), textarea) {
+  background: white;
+  color: var(--text);
+  border-color: var(--field-border);
+}
+:root[data-theme='light'] :is(input:not([type='checkbox']), textarea):focus {
+  border-color: #d4d4d4;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+:root[data-theme='light'] :is(.palette .search, .libraryPane .fileSearch) input:not([type='checkbox']) {
+  background: transparent;
+  border: none;
+}
+:root[data-theme='light']
+  :is(.circle, .nameplate, .share, .foot .user span, .pill, .option, .approval, .down, .picker, .more) {
+  background: var(--card);
+  border-color: var(--hairline);
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(
+    .circle,
+    .nameplate,
+    .share,
+    .pill,
+    button.option,
+    .more,
+    .mini:not(.send, .groupMic),
+    .actions button:not(.primary),
+    .dismiss,
+    .subtle,
+    .results button,
+    .context button
+  ):hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--text);
+}
+:root[data-theme='light'] :is(.danger, .error) {
+  color: var(--danger);
+}
+:root[data-theme='light'] .error {
+  background: #fff1ef;
+}
+:root[data-theme='light'] :is(.toast, .controls button:last-child:hover) {
+  color: white;
+}
+:root[data-theme='light'] :is(.subtle:hover, .ProseMirror p, .empty, .ghost, .nameplate, .share) {
+  color: var(--text);
+}
+:root[data-theme='light']
+  :is(
+    .placeholder,
+    .foldTitle,
+    .rowText > span,
+    .detail h4,
+    .tabs button,
+    .bubbleTools button,
+    .subtle,
+    label,
+    .dismiss
+  ) {
+  color: var(--quiet);
+}
+:root[data-theme='light'] .shell {
+  --tint: color-mix(in srgb, var(--accent) 90%, #3a1a00);
+}
+:root[data-theme='light'] .left {
+  box-shadow: inset -1px 0 #00000011;
+}
+:root[data-theme='light'] .rosterRow .highlight,
+:root[data-theme='light'] .foot .user span {
+  background: #e4e4e4;
+}
+:root[data-theme='light'] .rosterRow:has(.highlight) .iconbox i {
+  border-color: #e4e4e4;
+}
+:root[data-theme='light'] .iconbox i {
+  border-color: var(--rail);
+}
+:root[data-theme='light'] .selfMark {
+  background: #ebebeb;
+  color: #555;
+  border-color: #dedede;
+}
+:root[data-theme='light'] .avatar {
+  --rim: var(--card);
+}
+:root[data-theme='light'] .left .avatar {
+  --rim: var(--rail);
+}
+:root[data-theme='light'] .avatar:not(.r13, .preview, :hover, .work) svg {
+  transform: rotate(calc(-18deg + var(--lean, 0deg)));
+}
+:root[data-theme='light'] :is(.shapes button, .rosterRow):hover .avatar svg {
+  transform: rotate(-2deg) scale(1.035);
+}
+:root[data-theme='light'] .groupface .avatar {
+  filter: drop-shadow(0 1px 0 var(--rim)) drop-shadow(-1px 0 0 var(--rim));
+}
+:root[data-theme='light'] .r12 .prop {
+  --act: gentlePulse;
+}
+.rosterRow .rowText strong,
+.nameplate b,
+.foot .user,
+.palette .match strong,
+.identity > b,
+.modal h2,
+.prefsGrid h3,
+.catalog b,
+.bubble strong {
+  letter-spacing: normal;
+}
+.foot .user,
+.nameplate b,
+.rowText strong,
+.palette .match strong,
+.identity > b,
+.modal h2,
+.catalog b,
+.bubble strong,
+.prefsGrid article h3 {
+  font-weight: 550;
+}
+.pinned .rosterRow .rowText strong {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.foldTitle,
+.rosterRow .rowText > span {
+  font-size: 13px;
+  font-weight: 400;
+}
+.rosterRow .rowText strong {
+  line-height: 20px;
+}
+.share,
+.composer .placeholder,
+.composer .ProseMirror {
+  font-size: 14px;
+}
+.thread .line .bubble {
+  letter-spacing: normal;
+}
+.thread .line.user {
+  font-weight: 500;
+}
+.thread .bubble code,
+.approval pre {
+  font:
+    13px/1.45 'X Mono VF',
+    'XVF Mono',
+    'Cascadia Mono',
+    Consolas,
+    monospace;
+  letter-spacing: 0.08px;
+}
+.thread .bubble :not(pre) > code {
+  padding: 0 4px;
+}
+.thread .bubble > p + p {
+  margin-top: 12px;
+}
+.thread .bubble .link {
+  font: inherit;
+  display: inline;
+  vertical-align: baseline;
+}
+:root[data-theme='light'] .thread .line.bot .bubble:not(.withFiles) {
+  color: var(--text);
+  background: linear-gradient(#f2f2f2, #eee);
+  box-shadow: inset 0 0 0 1px #00000006;
+}
+:root[data-theme='light'] .thread .line.user .bubble:not(.withFiles) {
+  color: white;
+  background: linear-gradient(color-mix(in srgb, var(--tint) 87%, #000), color-mix(in srgb, var(--tint) 82%, #000));
+}
+:root[data-theme='light'] .groupChat .thread .line.user .bubble:not(.withFiles) {
+  background: #e8e8e8;
+  color: var(--text);
+}
+:root[data-theme='light'] .groupChat :is(.sender, .mention) {
+  color: color-mix(in srgb, var(--member) 69%, #111);
+}
+:root[data-theme='light'] .thread .date {
+  color: var(--quiet);
+}
+:root[data-theme='light'] :is(.bubble code, .approval pre, .bubble pre, .quote, .reactions button) {
+  background: #00000008;
+}
+:root[data-theme='light'] :is(.bubble th, .bubble td, .bubble blockquote) {
+  border-color: #0002;
+}
+:root[data-theme='light'] .bubble pre code {
+  background: transparent;
+}
+:root[data-theme='light'] .nameplate {
+  box-shadow: var(--surface-shadow);
+}
+:root[data-theme='light'] main .composeWrap {
+  background: #fff;
+  border: 1px solid var(--field-border);
+  box-shadow:
+    0 2px 9px #0000000b,
+    0 1px 3px #00000008;
+}
+:root[data-theme='light'] main .composeWrap:focus-within {
+  border-color: #ccc;
+}
+:root[data-theme='light'] .composeWrap .placeholder {
+  color: #aaa;
+}
+:root[data-theme='light'] .mini:not(.send, .groupMic) {
+  background: var(--hover);
+  color: #767676;
+  border: 1px solid #00000008;
+}
+:root[data-theme='light'] .mini.groupMic {
+  background: #1c1c1c;
+  color: white;
+}
+:root[data-theme='light'] .mini.send {
+  color: white;
+}
+:root[data-theme='light'] .composeWrap .quote {
+  background: none;
+  color: var(--quiet);
+}
+:root[data-theme='light'] .approval {
+  border-radius: 22px;
+  box-shadow: var(--surface-shadow);
+}
+:root[data-theme='light'] .right {
+  border-color: var(--hairline);
+}
+.detail .identity > b {
+  font-size: 16px;
+  line-height: 24px;
+}
+.detail .option {
+  font-size: 13px;
+}
+.detail .identity {
+  padding-top: 4px;
+  gap: 16px;
+}
+.detail .identity > b {
+  margin-top: 3px;
+}
+.detail .tabs button {
+  height: 26px;
+  padding: 3px 8px;
+}
+.detail h4 {
+  margin: 23px 12px 7px;
+}
+.detail .option small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--quiet);
+}
+.detail .taskList .option {
+  min-height: 52px;
+}
+.taskList .option:has(+ .option) {
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.taskList .option + .option {
+  border-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin: 0;
+}
+.screenPreview {
+  height: 40px;
+  width: 64px;
+  display: grid;
+  place-items: center;
+  color: #888;
+  background: linear-gradient(145deg, #ccc, #eee, #bcbcbc);
+  border-radius: 8px;
+}
+:root[data-theme='light'] .detail .tabs button.sel {
+  color: var(--text);
+  background: var(--control);
+}
+:root[data-theme='light'] .detail .aboutEdit[data-empty='true'] {
+  color: var(--muted);
+}
+:root[data-theme='light'] .switch {
+  background: #ededed;
+}
+:root[data-theme='light'] .switch.on {
+  background: var(--tint);
+}
+.switch:before {
+  box-shadow: 0 1px 3px #0002;
+}
+@container (min-width:380px) and (max-width:550px) {
+  .split .thread {
+    padding-inline: 8px;
+  }
+  .split .thread .line .bubble {
+    max-width: calc(100% - 79px);
+  }
+  .split .groupChat .thread .line.attributed .bubble {
+    max-width: calc(100% - 94px);
+  }
+  .split .thread .line .bubbleTools {
+    position: static;
+    align-self: flex-end;
+  }
+}
+
+:root[data-theme='light'] .veil {
+  background: rgb(0 0 0 / 0.5);
+}
+:root[data-theme='light'] .modal {
+  border-color: transparent;
+  background: var(--canvas);
+  box-shadow: var(--float-shadow);
+}
+:root[data-theme='light'] :is(.modal.palette, .modal.confirmRemove) {
+  background: white;
+}
+:root[data-theme='light']
+  :is(.actions button:not(.primary, .destructive), .chips button:not(.sel), .catalog .pill) {
+  color: var(--text);
+  background: var(--control);
+  border: 0;
+}
+:root[data-theme='light'] :is(.primary, .actions button.primary, .chips button.sel, .pill.sel, .check.yes) {
+  color: white;
+  background: #1c1c1c;
+}
+:root[data-theme='light'] :is(.primary, .actions button.primary):disabled {
+  background: #d4d4d4;
+  color: white;
+  opacity: 1;
+}
+:root[data-theme='light'] .picker {
+  border-color: #e7e7e7;
+}
+:root[data-theme='light'] .picker .colors {
+  border-color: var(--hairline);
+}
+:root[data-theme='light'] .shapes button[aria-pressed='true'],
+:root[data-theme='light'] .shapes button:hover {
+  border-color: #d4d4d4;
+}
+:root[data-theme='light'] .colors button[aria-pressed='true'] {
+  outline-color: #ccc;
+}
+.modal.create {
+  border-radius: 20px;
+}
+.modal.create .big {
+  padding-top: 14px;
+}
+.modal.create label {
+  font-size: 12px;
+}
+.modal.create .dismiss {
+  right: 15px;
+  top: 15px;
+}
+.modal.create .picker {
+  padding-inline: 12px;
+}
+.modal.create .colors {
+  padding-inline: 6px;
+}
+.modal.create .actions {
+  margin-top: 20px;
+}
+.modal.palette {
+  width: min(560px, 94vw);
+  height: min(640px, calc(100vh - 72px));
+}
+.palette .match strong {
+  font-size: 13px;
+}
+.palette h4 {
+  font-weight: 400;
+  margin-top: 10px;
+  color: var(--muted);
+}
+.palette .results button[aria-selected='true'] {
+  background: var(--hover);
+}
+.modal.prefs,
+.modal.apps {
+  width: min(900px, 94vw);
+  height: min(662px, calc(100vh - 72px));
+  border-radius: 20px;
+}
+.modal.prefs {
+  overflow: hidden;
+  padding: 0;
+}
+.modal.prefs > h2 {
+  position: absolute;
+  clip-path: inset(50%);
+  height: 1px;
+  width: 1px;
+}
+.modal.prefs .dismiss,
+.modal.apps .dismiss {
+  top: 9px;
+  right: 9px;
+  z-index: 1;
+}
+.modal.prefs .prefsGrid {
+  grid-template-columns: 24% 1fr;
+  gap: 0;
+  height: 100%;
+}
+.prefsGrid nav {
+  padding: 11px;
+}
+.prefsGrid nav button {
+  height: 36px;
+  border-radius: 8px;
+  font-weight: 400;
+  margin-bottom: 2px;
+  padding: 0 11px;
+}
+.prefsGrid nav button.selected {
+  background: var(--control);
+  font-weight: 400;
+}
+.prefsGrid article {
+  max-height: none;
+  height: 100%;
+  padding: 32px 24px 32px 32px;
+  scrollbar-gutter: stable;
+  overflow-y: auto;
+}
+.prefsGrid article h3 {
+  font-size: 22px;
+  line-height: 30px;
+  margin: 0 14px 24px;
+}
+.prefsGrid article h4 {
+  font-size: 13px;
+  margin: 22px 14px 7px;
+}
+.prefsGrid article .option {
+  font-size: 14px;
+}
+.prefsGrid .prefsCard {
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--field-border);
+  padding: 0 13px;
+}
+.prefsGrid .prefsCard .option {
+  border-radius: 0;
+  min-height: 55px;
+  background: transparent;
+  margin: 0;
+  padding: 8px 0;
+  text-indent: 0;
+  border: none;
+  width: 100%;
+  gap: 6px;
+  color: var(--text);
+}
+.prefsGrid .prefsCard .option + .option {
+  border-top: 1px solid var(--hairline);
+}
+.prefsCard .option .switch {
+  width: 40px;
+  height: 24px;
+  margin-left: 6px;
+}
+.prefsCard .option .switch:before {
+  width: 20px;
+  height: 20px;
+}
+.prefsCard .option .switch.on {
+  background: var(--key-blue);
+}
+.prefsCard .option .switch.on:before {
+  transform: translateX(16px);
+}
+.prefsCard .option:has(kbd + .switch) span {
+  display: none;
+}
+.prefsCard .option:has(kbd + .switch) .switch {
+  margin-left: auto;
+}
+.prefsCard kbd {
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--quiet);
+  padding: 1px 4px;
+  background: var(--hover);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+.modal.apps {
+  padding: 55px 31px 22px;
+}
+.modal.apps h2 {
+  font-size: 16px;
+  margin: 0 0 19px;
+}
+.catalogSearch {
+  position: relative;
+}
+.catalogSearch > svg {
+  position: absolute;
+  top: 9px;
+  left: 13px;
+  color: var(--quiet);
+}
+.catalogSearch input:not([type='checkbox']) {
+  border-radius: 99px;
+  height: 32px;
+  padding-left: 35px;
+}
+.apps .chips {
+  gap: 8px;
+  scrollbar-width: thin;
+  margin-bottom: 24px;
+}
+.apps .chips button {
+  height: 28px;
+  padding: 0 10px;
+}
+.apps .chips button.sel {
+  font-weight: 600;
+}
+.apps .catalog {
+  gap: 26px 32px;
+}
+.apps .catalog > div {
+  gap: 10px;
+}
+.catalog > div > svg {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--hairline);
+  color: var(--quiet);
+  background: var(--card);
+  padding: 9px;
+}
+.apps .catalog b {
+  font-size: 13px;
+}
+.apps .catalog small {
+  font-size: 12.5px;
+}
+.apps .catalog .pill {
+  font-size: 12px;
+  height: 24px;
+  padding-inline: 8px;
+}
+
+@keyframes gentlePulse {
+  50% {
+    transform: scale(1.025) rotate(3deg);
+  }
+}
+header,
+.leftTools,
+.detailTools {
+  height: 54px;
+}
+.leftTools {
+  padding-right: 15px;
+}
+.left .roster {
+  padding-inline: 9px 12px;
+  padding-top: 13px;
+}
+.rosterRow {
+  gap: 8px;
+  padding-inline: 6px;
+}
+.pins {
+  margin-bottom: 21px;
+}
+.folder .foldTitle {
+  padding-inline: 8px;
+}
+:root[data-theme='light'] .share {
+  box-shadow: none;
+}
+:root[data-theme='light'] .detail .readVoice {
+  padding-block: 6px;
+}
+:root[data-theme='light'] .detail .taskList:empty {
+  display: none;
+}
+:root[data-theme='light'] .prefsGrid .prefsCard .option {
+  background: transparent;
+}
+.roster {
+  margin-right: -6px;
+}
+.palette .results {
+  padding-right: 2px;
+}
+:root[data-theme='light'] .rosterRow .rowText > span {
+  color: #686868;
+}
+:root[data-theme='light'] .line.user:not(.attributed) .bubble {
+  font-weight: 450;
+}
+:root[data-theme='light'] .detail .identity {
+  padding-top: 7px;
+}
+:root[data-theme='light'] .detail .quietStatus {
+  margin-block: 38px 42px;
+}
+:root[data-theme='light'] .detail .option small {
+  color: var(--quiet);
+}
+
+:root[data-theme='light'] .apps .catalog .pill:hover:not(:disabled),
+:root[data-theme='light'] .chips button:not(.sel):hover {
+  background: #dedede;
+}
+:root[data-theme='light'] .palette .results button:not([aria-selected='true']):hover {
+  background: transparent;
+}
+:root[data-theme='light'] .detail .option svg {
+  color: var(--muted);
+}
+:root[data-theme='light'] .approval .pill.sel {
+  color: white;
+}

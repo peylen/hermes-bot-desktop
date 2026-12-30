@@ -1,0 +1,177 @@
+.vaultPrompt {
+  flex: 0 1 auto;
+  width: min(432px, calc(100% - 28px));
+  min-height: 0;
+  max-height: calc(100dvh - 115px);
+  overflow: auto;
+  margin: 0 auto 16px;
+  padding: 16px 18px;
+  color: var(--text);
+  background: light-dark(#fff, #202020);
+  border: 1px solid light-dark(#00000016, #ffffff18);
+  border-radius: 22px;
+  box-shadow: 0 6px 26px light-dark(#0000000a, #00000020);
+  font-size: 14px;
+}
+.viewing .vaultPrompt {
+  max-height: calc(100dvh - 175px);
+  margin: 0 auto 4px;
+}
+.vaultHeading,
+.vaultFields label,
+.vaultActions {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.vaultHeading {
+  min-height: 26px;
+}
+.vaultHeading strong {
+  font-size: 16px;
+  font-weight: 590;
+  line-height: 1.35;
+}
+.vaultHeading > svg {
+  flex: none;
+}
+.vaultStop,
+.vaultFields button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  margin-left: auto;
+  border-radius: 50%;
+  color: var(--quiet);
+}
+.vaultStop {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.vaultStop:hover,
+.vaultFields button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.vaultSite {
+  display: block;
+  margin: 3px 0 0 27px;
+  line-height: 19px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.vaultFields {
+  display: grid;
+  gap: 7px;
+  margin: 15px 0 10px;
+}
+.vaultFields label {
+  margin: 0;
+  padding: 0 6px 0 12px;
+  border-radius: 12px;
+  min-width: 0;
+  color: var(--quiet);
+  background: light-dark(#f5f5f5, #171717);
+  border: 1px solid var(--hairline);
+  transition: border-color 0.14s;
+}
+.vaultFields label:focus-within {
+  border-color: color-mix(in srgb, var(--text) 40%, transparent);
+}
+.vaultFields label > svg {
+  flex: none;
+}
+:root[data-theme] .vaultPrompt .vaultFields input {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  height: 39px;
+  color: var(--text);
+  font-size: 14px;
+  background: transparent;
+  outline: 0;
+  box-shadow: none;
+  border: none;
+}
+.vaultFields input[type='password'] {
+  letter-spacing: 2px;
+}
+.vaultFields input::placeholder {
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+.vaultPrompt p,
+.vaultGateway,
+.vaultFallback {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 19px;
+  color: var(--quiet);
+  overflow-wrap: anywhere;
+}
+.vaultPrompt .vaultHint {
+  margin: 4px 0 0 27px;
+}
+.vaultGateway {
+  margin-top: 3px;
+}
+.vaultGateway bdi {
+  color: var(--text);
+}
+.vaultPrompt [role='alert'] {
+  color: var(--danger);
+  margin-top: 5px;
+}
+.vaultActions {
+  justify-content: flex-end;
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.vaultActions button {
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: 520;
+  font-size: 13px;
+}
+.vaultActions button:hover {
+  background: var(--hover);
+}
+.vaultActions button[type='submit'] {
+  background: var(--text);
+  color: light-dark(white, #171717);
+}
+.vaultActions button[type='submit']:hover {
+  opacity: 0.86;
+}
+.vaultFallback {
+  align-self: center;
+  text-align: center;
+  margin-block: 12px;
+}
+.vaultFallback button {
+  margin-left: 6px;
+  font-weight: 550;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chatStack:has(.vaultPrompt) .composeWrap:not(:has(.callStrip)) {
+  display: none;
+}
+.chatStack:has(.vaultPrompt) .composeWrap :is(.composer, .quote, .draftTray, .atMenu) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .vaultPrompt {
+    animation: vaultEnter 0.22s var(--curve);
+  }
+  @keyframes vaultEnter {
+    from {
+      opacity: 0;
+      transform: translateY(9px) scale(0.99);
+    }
+  }
+}

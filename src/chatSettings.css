@@ -1,0 +1,196 @@
+.thread .chatPrefs {
+  width: min(100%, 430px);
+  align-self: flex-start;
+  flex: none;
+  padding: 15px 16px 12px;
+  background: light-dark(#fff, #202020);
+  border: 1px solid var(--hairline);
+  border-radius: 21px;
+  box-shadow: 0 4px 14px #00000007;
+  margin: 9px 0;
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.4;
+  container-type: inline-size;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .chatPrefs {
+    animation: routineIn 0.21s var(--curve);
+  }
+}
+.chatPrefs :is(.prefHead, .prefSelect, .prefResult, .prefGo, .prefResult button) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.chatPrefs .prefHead {
+  min-height: 26px;
+}
+.chatPrefs .prefHead strong {
+  font-weight: 590;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.chatPrefs .prefHead > span:not(.avatar) {
+  color: var(--quiet);
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chatPrefs .prefHead button {
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--quiet);
+  flex: none;
+}
+.chatPrefs .prefHead button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.chatPrefs .prefSelect {
+  justify-content: space-between;
+  margin: 12px 0 3px;
+  font-size: 13px;
+}
+.chatPrefs .prefSelect .dropTrigger {
+  max-width: 65%;
+}
+.chatPrefs .prefResult {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  padding: 8px 10px;
+  border-radius: 11px;
+  font-size: 13px;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.chatPrefs .prefResult svg {
+  flex: none;
+}
+.chatPrefs .prefResult button {
+  margin-left: auto;
+  color: var(--blue);
+  flex: none;
+  gap: 4px;
+}
+.chatPrefs .prefResult[data-error='true'] {
+  color: var(--danger);
+}
+.chatPrefs .prefBody {
+  max-height: min(43vh, 370px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0 -6px;
+  padding: 0 6px;
+}
+.chatPrefs .prefBody h4 {
+  font-size: 12px;
+  font-weight: 480;
+  color: var(--quiet);
+  margin: 14px 0 2px;
+}
+.chatPrefs .inlineAgentFields {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.chatPrefs .prefBody :is(.settingRow, .option) {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 0;
+  color: var(--text);
+  background: none;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  font-size: 14px;
+}
+.chatPrefs .prefBody :is(.settingRow, .option) + :is(.settingRow, .option) {
+  border-top: 1px solid var(--hairline);
+}
+.chatPrefs .prefBody :is(.settingRow, .option) > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chatPrefs .prefBody :is(.rowValue, .dropTrigger) {
+  max-width: 56%;
+  min-width: 0;
+}
+.chatPrefs .rowValue .dropTrigger {
+  max-width: 100%;
+}
+.chatPrefs .prefBody small,
+.chatPrefs .prefInfo {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--quiet);
+  margin: 3px 0 0;
+}
+.chatPrefs .prefInfo {
+  padding: 8px 0;
+}
+.chatPrefs .prefInfo button {
+  color: var(--text);
+  text-decoration: underline;
+}
+.chatPrefs .prefBody button:is(.option, .settingRow):hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+  border-radius: 9px;
+}
+.chatPrefs .prefBody :is(.option, .settingRow) .switch {
+  display: block;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 21px;
+  border-radius: 20px;
+  background: light-dark(#c7c7ca, #515153);
+  transition: background 0.16s;
+}
+.chatPrefs .prefBody :is(.option, .settingRow) .switch:before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.17s var(--curve);
+  box-shadow: 0 1px 3px #0002;
+}
+.chatPrefs .prefBody :is(.option, .settingRow) .switch.on {
+  background: var(--key-blue);
+}
+.chatPrefs .prefBody :is(.option, .settingRow) .switch.on:before {
+  transform: translateX(13px);
+}
+.chatPrefs .prefGo {
+  margin-top: 6px;
+  color: var(--quiet);
+  padding: 6px 0 2px;
+  font-size: 12.5px;
+  gap: 4px;
+}
+.chatPrefs .prefGo:hover {
+  color: var(--text);
+}
+.chatPrefs kbd {
+  font-family: inherit;
+  font-size: 11px;
+  margin-left: 4px;
+  color: var(--quiet);
+}
+.thread .settingQuestion {
+  margin-top: 9px;
+}

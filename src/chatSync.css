@@ -1,0 +1,276 @@
+/* The scene belongs to the empty thread, never to the message list itself. */
+.syncScene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  padding-bottom: clamp(0px, 5vh, 52px);
+  animation: syncAppear 0.27s var(--curve) 0.12s backwards;
+}
+.syncArt {
+  width: min(320px, 100%);
+  aspect-ratio: 320/152;
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--accent) 86%, var(--text));
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--accent) 11%, transparent),
+    transparent
+  );
+}
+.syncArt:after {
+  content: '';
+  position: absolute;
+  bottom: 11%;
+  width: 20%;
+  height: 6%;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 19%, transparent);
+  filter: blur(4px);
+  animation: syncShadow 1.6s ease-in-out infinite;
+}
+.syncHero {
+  display: flex;
+  animation: syncCatch 3.2s ease-in-out infinite;
+}
+.syncArt .avatar {
+  pointer-events: none;
+}
+.syncTrails {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.syncTrails > g:first-child {
+  animation: syncDashes 1.2s linear infinite;
+}
+.syncLetter {
+  transform-origin: 0 0;
+  transform: rotate(-11deg);
+  animation: syncLetter 3.2s cubic-bezier(0.27, 0.68, 0.36, 1) -1.18s infinite;
+}
+.syncLetter.incoming {
+  animation-name: syncIncoming;
+  animation-delay: -2.78s;
+  transform: rotate(10deg);
+}
+.syncPaper {
+  fill: color-mix(in srgb, var(--accent) 10%, var(--card));
+  stroke: color-mix(in srgb, var(--accent) 45%, var(--card));
+  stroke-width: 1.3;
+  filter: drop-shadow(0 3px 5px light-dark(#3520130c, #0003));
+}
+.syncSpark {
+  animation: syncSpark 1.6s ease-in-out infinite;
+}
+.syncSpark.late {
+  animation-delay: -0.8s;
+}
+.syncLabel {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--quiet);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.syncLabel > span:first-child {
+  background: linear-gradient(110deg, var(--quiet) 34%, var(--text) 50%, var(--quiet) 66%) 160% center / 240% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: syncGlimmer 2.5s linear infinite;
+}
+.syncDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent);
+}
+.syncDots i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: syncBeat 1.2s ease-in-out infinite;
+}
+.syncDots i:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.syncDots i:nth-child(3) {
+  animation-delay: 0.28s;
+}
+.nameplate {
+  position: relative;
+}
+.syncBadge {
+  position: absolute;
+  left: 20px;
+  bottom: 3px;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 12px;
+  border-radius: 7px 7px 7px 2px;
+  background: var(--card);
+  box-shadow:
+    0 1px 4px #0002,
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+  animation: syncAppear 0.2s var(--curve) 0.12s backwards;
+}
+.syncBadge .syncDots {
+  gap: 1.5px;
+  color: color-mix(in srgb, var(--accent) 76%, var(--text));
+}
+.syncBadge i {
+  width: 3px;
+  height: 3px;
+}
+.nameplate:has(.syncBadge):after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 28%, var(--accent) 50%, transparent 72%) 100% center / 220% 100%;
+  animation: syncSweep 1.55s ease-in-out 0.12s infinite backwards;
+}
+@keyframes syncAppear {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+@keyframes syncCatch {
+  0%,
+  100% {
+    transform: translateY(-5px) rotate(4deg);
+  }
+  25% {
+    transform: translate(-3px, 2px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+  75% {
+    transform: translate(3px, 2px) rotate(6deg);
+  }
+}
+@keyframes syncShadow {
+  0%,
+  100% {
+    transform: scale(0.78);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+@keyframes syncDashes {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@keyframes syncSpark {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateY(-2px);
+  }
+}
+@keyframes syncLetter {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50px, 24px) scale(0.35) rotate(-32deg);
+  }
+  19% {
+    opacity: 1;
+    transform: translate(-9px, 2px) scale(0.95) rotate(-13deg);
+  }
+  46% {
+    transform: translate(5px, -3px) scale(1.03) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(17px, 0) rotate(4deg);
+  }
+  82%,
+  99% {
+    opacity: 0;
+    transform: translate(70px, 15px) scale(0.28) rotate(24deg);
+  }
+}
+@keyframes syncIncoming {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(50px, -25px) scale(0.35) rotate(32deg);
+  }
+  19% {
+    opacity: 1;
+    transform: translate(9px, -1px) scale(0.95) rotate(16deg);
+  }
+  46% {
+    transform: translate(-5px, 4px) scale(1.03) rotate(9deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-17px, 3px) rotate(1deg);
+  }
+  82%,
+  99% {
+    opacity: 0;
+    transform: translate(-70px, -10px) scale(0.28) rotate(-19deg);
+  }
+}
+@keyframes syncGlimmer {
+  to {
+    background-position: -60% center;
+  }
+}
+@keyframes syncSweep {
+  to {
+    background-position: 0% center;
+  }
+}
+@keyframes syncBeat {
+  0%,
+  50%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-1.5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .syncScene,
+  .syncScene *,
+  .syncBadge,
+  .syncBadge *,
+  .nameplate:has(.syncBadge):after {
+    animation: none !important;
+  }
+  .syncLabel > span:first-child {
+    background: none;
+    color: var(--quiet);
+  }
+}

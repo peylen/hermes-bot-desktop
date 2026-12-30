@@ -1,0 +1,456 @@
+.messageRef,
+.mentionChip[data-kind='技能'] {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 5px;
+  max-width: 100%;
+  line-height: 18px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  white-space: nowrap;
+  font-weight: 570;
+  font-size: 0.91em;
+  letter-spacing: 0;
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 13%, transparent);
+  transition:
+    background 0.16s,
+    box-shadow 0.16s;
+}
+.messageRef {
+  margin: -2px 2px 0;
+}
+.messageRef:first-child {
+  margin-left: 0;
+}
+.messageRef span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.messageRef svg,
+.mentionChip svg {
+  flex: none;
+}
+.messageRef[data-kind='技能'],
+.mentionChip[data-kind='技能'] {
+  background: color-mix(in srgb, currentColor 11%, transparent);
+  color: #bba5ff !important;
+}
+:root[data-theme='light'] :is(.messageRef, .mentionChip)[data-kind='技能'] {
+  color: #6944ba !important;
+}
+:root .thread .user .messageRef {
+  background: linear-gradient(120deg, #ffffff2d, #ffffff19);
+  box-shadow:
+    inset 0 0 0 1px #ffffff42,
+    0 1px 2px #0001;
+  color: inherit !important;
+}
+:root .thread .user .messageRef:hover {
+  background: #ffffff38;
+  box-shadow: inset 0 0 0 1px #ffffff68;
+}
+.messageRef[data-kind='技能'] svg,
+.mentionChip[data-kind='技能'] svg {
+  fill: currentColor;
+  fill-opacity: 0.23;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .messageRef:hover svg,
+  .mentionChip[data-kind='技能'] svg {
+    animation: sparkRef 0.46s var(--curve);
+  }
+  @keyframes sparkRef {
+    0%,
+    100% {
+      transform: none;
+    }
+    44% {
+      transform: scale(1.15) rotate(-15deg);
+    }
+  }
+}
+.pickerSlot {
+  gap: 4px;
+  flex: none;
+  min-width: 0;
+  margin-bottom: 1px;
+  display: flex;
+  align-items: center;
+}
+:is(.replying, .hasDrafts) .pickerSlot {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+}
+.composer:has(.dictating) .pickerSlot,
+.composeWrap:has(.callStrip) .pickerSlot {
+  display: none;
+}
+.sessionPick,
+.effortTag,
+.sessionMenu button,
+.pickerTop,
+.pickerSearch,
+.pickGuard > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sessionPick {
+  height: 28px;
+  max-width: clamp(94px, 27cqw, 186px);
+  border-radius: 20px;
+  padding: 0 8px 0 10px;
+  color: var(--quiet);
+  font-size: 12px;
+  font-weight: 530;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition:
+    color 0.16s,
+    background 0.16s;
+  white-space: nowrap;
+}
+.sessionPick > span:first-of-type,
+.pickerList button > span,
+.pickContext {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  text-align: left;
+}
+.sessionPick:hover,
+.sessionPick[data-popup-open] {
+  background: var(--hover);
+  color: var(--text);
+}
+.sessionPick .modelGlyph {
+  display: none;
+}
+.sessionPick svg,
+.sessionMenu svg {
+  flex: none;
+}
+.pickArrow {
+  transition: transform 0.2s var(--curve);
+}
+.sessionPick[data-popup-open] .pickArrow {
+  transform: rotate(180deg);
+}
+.effortTag {
+  flex: none;
+  gap: 4px;
+  font-size: 11px;
+  border-left: 1px solid var(--hairline);
+  padding-left: 7px;
+}
+.effortMeter {
+  display: inline-flex;
+  gap: 2px;
+  height: 13px;
+  align-items: flex-end;
+  flex: none;
+  padding-bottom: 1px;
+}
+.effortMeter i {
+  height: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.24;
+}
+.effortMeter i:nth-child(2) {
+  height: 6px;
+}
+.effortMeter i:nth-child(3) {
+  height: 9px;
+}
+.effortMeter i:nth-child(4) {
+  height: 12px;
+}
+.effortMeter i[data-lit='true'] {
+  opacity: 1;
+}
+.sessionPick .effortMeter i[data-lit='true'] {
+  background: color-mix(in srgb, var(--tint) 65%, var(--text));
+}
+@container (max-width:565px) {
+  .sessionPick .effortTag span {
+    display: none;
+  }
+  .sessionPick {
+    max-width: 120px;
+  }
+}
+@container (max-width:455px) {
+  .sessionPick {
+    width: 31px;
+    justify-content: center;
+    padding: 0;
+    background: var(--control);
+    box-shadow: none;
+  }
+  .sessionPick .modelGlyph {
+    display: block;
+  }
+  .sessionPick > span,
+  .sessionPick .pickArrow {
+    display: none;
+  }
+}
+.sessionPosition {
+  z-index: 132;
+  app-region: no-drag;
+}
+.sessionMenu {
+  background: var(--card);
+  color: var(--text);
+  width: min(322px, var(--available-width));
+  max-height: min(448px, var(--available-height));
+  overflow: hidden;
+  border-radius: 19px;
+  box-shadow: var(--float-shadow);
+  border: 1px solid var(--hairline);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  transform-origin: var(--transform-origin);
+  outline: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sessionMenu {
+    transition:
+      opacity 0.14s,
+      transform 0.18s var(--curve);
+  }
+  .sessionMenu:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+.pickerTop {
+  padding: 5px 6px 7px 10px;
+  gap: 8px;
+  min-height: 40px;
+}
+.pickerTop strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.pickerTop small,
+.reasonRow small {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--quiet);
+  margin-left: auto;
+}
+.sessionMenu button {
+  border-radius: 12px;
+  transition: background 0.13s;
+  color: var(--text);
+  font-size: 13px;
+}
+.sessionMenu button:hover:not(:disabled),
+.sessionMenu button:focus-visible {
+  background: var(--hover);
+}
+.sessionMenu button:focus-visible,
+.sessionPick:focus-visible {
+  outline: 1px solid var(--pickTone, var(--blue));
+  outline-offset: -1px;
+}
+.pickerTop button,
+.pickerSearch button {
+  padding: 6px;
+  color: var(--quiet);
+}
+.reasonRow {
+  width: 100%;
+  padding: 10px 12px;
+  gap: 10px !important;
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+}
+.reasonRow > .effortMeter,
+.pickerList button[aria-pressed='true'] > :is(svg, .effortMeter) {
+  color: var(--pickTone);
+}
+.reasonRow svg {
+  color: var(--quiet);
+}
+.pickerSearch {
+  margin: 7px 1px 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  gap: 8px;
+  padding: 0 9px 0 11px;
+  color: var(--quiet);
+}
+:root .sessionMenu .pickerSearch input {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  height: 34px;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  outline: none;
+}
+.pickerSearch:focus-within {
+  border-color: color-mix(in srgb, var(--text) 24%, transparent);
+}
+.pickerList {
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  min-height: 0;
+}
+.pickerList button {
+  width: 100%;
+  gap: 11px;
+  padding: 9px 12px;
+  line-height: 17px;
+  font-weight: 520;
+}
+.pickerList button > span {
+  flex: 1;
+}
+.pickerList small {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 430;
+  color: var(--quiet);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pickerList button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--pickTone) 10%, transparent);
+}
+.pickerList .effortMeter {
+  color: var(--quiet);
+}
+.sessionMenu p {
+  font-size: 12.5px;
+  color: var(--quiet);
+  line-height: 1.55;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.sessionMenu .pickContext {
+  padding-top: 0;
+}
+.sessionMenu .pickError {
+  color: var(--danger);
+  max-height: 96px;
+  overflow: auto;
+}
+.pickGuard {
+  overflow: auto;
+}
+.pickGuard p {
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.pickGuard > div {
+  padding: 8px;
+}
+.pickGuard button {
+  flex: 1;
+  justify-content: center;
+  background: var(--hover);
+  height: 32px;
+  border-radius: 20px;
+}
+.sessionMenu .pickGuard button:last-child {
+  background: var(--text);
+  color: var(--canvas);
+}
+
+.sessionMenu .reasonRow:disabled {
+  opacity: 1;
+  color: var(--quiet);
+}
+.sessionMenu .reasonRow:disabled .effortMeter {
+  color: var(--muted);
+}
+.sessionMenu .reasonRow:disabled svg {
+  visibility: hidden;
+}
+.sessionMenu .pickerSearch input::placeholder {
+  color: var(--muted);
+}
+
+.approvalPick {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: var(--quiet);
+  border-radius: 50%;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.approvalPick:is(:hover, [data-popup-open], :focus-visible) {
+  background: var(--hover);
+  color: var(--text);
+}
+.sessionMenu.approvalMenu {
+  --pickTone: var(--text);
+  width: min(318px, var(--available-width));
+  overflow: auto;
+}
+.approvalMenu .pickerTop strong {
+  flex: none;
+}
+.approvalMenu .pickerTop small {
+  min-width: 0;
+}
+.approvalMenu .pickerList {
+  flex: none;
+}
+.approvalMenu .pickerList button {
+  text-align: left;
+  padding: 11px 10px;
+}
+.approvalMenu .pickerList button > svg:first-child {
+  color: var(--quiet);
+}
+.approvalMenu .pickerList button small {
+  white-space: normal;
+  line-height: 1.5;
+  font-size: 12px;
+}
+.approvalMenu .pickerList button[aria-pressed='true'] {
+  background: var(--hover);
+}
+.approvalMenu .approvalScope {
+  border-top: 1px solid var(--hairline);
+  margin: 6px 6px 0;
+  padding: 9px 5px 4px;
+  font-size: 11.5px;
+}
+.approvalMenu .pickGuard p {
+  padding: 5px 10px 9px;
+}
+.approvalMenu .pickGuard .approvalWarning {
+  color: var(--danger);
+}
+.sessionMenu.approvalMenu .pickGuard button[data-danger='true'] {
+  background: var(--danger);
+  color: white;
+}
+@container (max-width:455px) {
+  .pickerSlot {
+    gap: 2px;
+  }
+}
