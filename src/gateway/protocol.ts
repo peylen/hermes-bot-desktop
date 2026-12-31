@@ -6,6 +6,7 @@ import { responseIndex, startUser, steerText } from './followups.ts'
 import { sessionInfo } from './picker.ts'
 import { receipt, toolJob, withReceipt } from './routines.ts'
 import { delivered, finished } from './content.ts'
+import { operationOnly, requestedSteps } from './narration.ts'
 import { interimPurpose, progress, statusName } from './activity.ts'
 import type { Bot, Chat, Dict, Line, Method } from '../types'
 export type RPC = (method: Method, params?: Dict) => Promise<Dict>
@@ -79,6 +80,7 @@ export function transcript(rows: Dict[], notices: NonNullable<Chat['routines']> 
   const purposes = new Map<string, string>()
   const lines: Line[] = []
   let steps: Chat['steps'] = []
+  let reportSteps = false
   for (const [i, r] of rows.entries()) {
     if (r.role === 'assistant' && Array.isArray(r.tool_calls)) {
       for (const call of r.tool_calls) if (call?.id) calls.set(call.id, call.function ?? call)
@@ -125,6 +127,7 @@ export function transcript(rows: Dict[], notices: NonNullable<Chat['routines']> 
       continue
     }
     if (r.role === 'user') {
+      reportSteps = requestedSteps(visible)
       steps = []
       calls.clear()
       purposes.clear()
@@ -136,6 +139,14 @@ export function transcript(rows: Dict[], notices: NonNullable<Chat['routines']> 
     }
     const content = delivered(visible, r.attachments ?? r.display_metadata?.attachments, r.attachment_refs)
     if (!content.text && !content.files) continue
+    // Only tool-linked history is commentary. A standalone answer can have
+    // identical wording and must still survive reconnect and pagination.
+    if (
+      r.role === 'assistant' && !reportSteps && !content.files?.length &&
+      !r.display_metadata?.reply_to && !r.reactions?.length &&
+      (r.tool_calls?.length || r.display_kind === 'interim' || rows[i + 1]?.role === 'tool') &&
+      operationOnly(content.text)
+    ) continue
     lines.push({
       id: String(r.row_id ?? 'history-' + i),
       row: r.row_id,
@@ -294,6 +305,7 @@ export function chatFromSnapshot(data: Dict): Chat {
     ...sessionInfo(data.info ?? {}),
     lines,
     routines,
+    reportSteps: requestedSteps(lines.findLast(l => l.side === 'user')?.text ?? ''),
     busy: !!(prompts.length || data.running || data.info?.running),
     generation: data.execution_generation ?? data.info?.execution_generation,
     replayEpoch: data.replay_epoch,
@@ -342,6 +354,8 @@ export function endTurn(chat: Chat): Chat {
   return {
     ...closeStream(chat),
     interimId: undefined,
+    progressDraft: undefined,
+    reportSteps: undefined,
     pendingPurpose: undefined,
     busy: false,
     prompt: undefined,
@@ -464,6 +478,7 @@ export function eventChat(chat: Chat, event: Dict, visual = false): Chat {
       return {
         ...base,
         visualTurn: submittedVisual ?? author?.visual ?? wantsVisual(text ?? '', visual),
+        reportSteps: requestedSteps(text || author?.text || ''),
         busy: true,
         steps: undefined,
         turnId: p.request_id || p.turn_id || p.user_submission_id,
@@ -485,27 +500,40 @@ export function eventChat(chat: Chat, event: Dict, visual = false): Chat {
     case 'message.complete': {
       const done = type === 'message.complete',
         live = type === 'message.delta'
+      // Preserve segment/offset identity outside the visible transcript while
+      // a short prefix could still be either an action or a substantive reply.
+      const draft = chat.progressDraft
+      if (draft) {
+        last = draft
+        at = lines.length
+        base.progressDraft = undefined
+      }
       // Some gateways send a null delta before tools instead of an interim.
       // Pause immediately, but let a trailing seal/final correct this same block.
       if (live && p.text === null) {
         if (!last?.live || last.streamBoundary || (p.turn_id && last.streamTurn && p.turn_id !== last.streamTurn))
           return chat
-        lines[at] = { ...last, streamPaused: true, streamBoundary: true }
+        const paused = { ...last, streamPaused: true, streamBoundary: true }
+        if (draft) return { ...chat, progressDraft: paused }
+        lines[at] = paused
         return base
       }
       const chunk = textOf(p.text)
+      if (done && draft?.streamBoundary && !chunk && !p.attachments?.length && !p.attachment_refs?.length)
+        return { ...endTurn(chat), error: p.error || p.failure_reason }
       if (live && !chunk) return chat
       const segment = Number.isSafeInteger(p.segment) ? p.segment : undefined
       if (segment != null && p.turn_id && last && last.streamTurn === p.turn_id && last.segment != null) {
         if (segment < last.segment || (segment === last.segment && !last.live && !done)) return chat
         if (segment > last.segment && last.live) {
-          lines[at] = { ...last, live: false, wireText: undefined }
+          if (!draft) lines[at] = { ...last, live: false, wireText: undefined }
           last = undefined
         }
       }
       if (
         !live &&
         p.already_streamed &&
+        !(draft && done) &&
         last?.side === 'bot' &&
         !last.live &&
         last.text === chunk &&
@@ -538,7 +566,7 @@ export function eventChat(chat: Chat, event: Dict, visual = false): Chat {
           last.streamBoundary &&
           (live || (done && chunk && !p.response_transformed && !p.response_reused && !chunk.startsWith(current)))
         ) {
-          lines[at] = projectReply({ ...last, text: current, live: false }, {}, false, last)
+          if (!draft) lines[at] = projectReply({ ...last, text: current, live: false }, {}, false, last)
           streamBase = end
           last = undefined
         }
@@ -590,7 +618,14 @@ export function eventChat(chat: Chat, event: Dict, visual = false): Chat {
           ),
           steps: done ? (finished(chat.steps) ?? current.steps) : undefined,
         }
-        if (done && !p.error && !p.failure_reason) foldAgentReply(lines, at)
+        const shown = lines[at]
+        if (
+          !done && !chat.reportSteps && !shown.files?.length && !shown.reply && !shown.reactions?.length &&
+          !p.error && !p.failure_reason && !chat.checkMail && operationOnly(shown.text, live)
+        ) {
+          base.progressDraft = shown
+          lines.splice(at, 1)
+        } else if (done && !p.error && !p.failure_reason) foldAgentReply(lines, at)
       }
       return {
         ...base,
@@ -655,6 +690,9 @@ export function eventChat(chat: Chat, event: Dict, visual = false): Chat {
         ...chat,
         steps,
         busy: true,
+        progressDraft: chat.progressDraft?.live && type === 'tool.start'
+          ? { ...chat.progressDraft, streamPaused: true, streamBoundary: true }
+          : chat.progressDraft,
         pendingPurpose: type === 'tool.start' ? undefined : chat.pendingPurpose,
         tool: running?.id === 'thinking' ? undefined : running?.title,
       }

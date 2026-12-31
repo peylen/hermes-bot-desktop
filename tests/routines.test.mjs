@@ -65,7 +65,7 @@ test('恢复历史时关联函数调用和工具回执，保留原消息顺序',
     ],
   })
   assert.equal(snapshot.routines.length, 1)
-  assert.equal(snapshot.routines[0].after, 1)
+  assert.equal(snapshot.routines[0].after, 0)
   assert.equal(snapshot.routines[0].name, '早报')
-  assert.equal(snapshot.lines.length, 2)
+  assert.deepEqual(snapshot.lines.map(line => line.text), ['已经安排好了。'])
 })

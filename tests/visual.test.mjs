@@ -73,6 +73,12 @@ test('every partial HTML prefix stays off screen until the close tag, and raw of
   const text = '结论。\n' + data
   for (let offset = 0; offset < text.length; offset++) {
     chat = eventChat(chat, { type: 'message.delta', payload: { text: text[offset], offset } })
+    // A possible plan heading stays buffered until the punctuation disambiguates it.
+    if (offset < '结论'.length) {
+      assert.equal(chat.lines.length, 0)
+      assert.equal(chat.progressDraft.text, text.slice(0, offset + 1))
+      continue
+    }
     assert.equal(chat.lines[0].text, text.slice(0, offset + 1))
     const shown = replyPieces(chat.lines[0], true, true)
     assert.ok(!shown.some((p) => p.text.includes('<')), String(offset))

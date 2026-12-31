@@ -55,7 +55,7 @@ Hermes Bot uses a familiar three-pane messaging layout: your bot and group roste
 
 - **Uninterrupted flow**: In direct chats, you can keep sending follow-up messages even while a bot is still replying or running tools. Clicking **Stop** cancels generation while keeping your unsent draft (tasks or reminders already accepted by the gateway are not automatically reverted).
 - **Replies & rich formatting**: Hover or right-click any message to reply, copy, or read aloud. Messages render Markdown tables (copyable as TSV, HTML, or Markdown), syntax-highlighted code blocks, LaTeX math, and Mermaid diagrams. Long messages you send (~30+ lines) fold neatly with an **Expand** toggle; agent responses always show in full.
-- **Natural message breaks**: Enabled by default under **Settings → General → Chat**. Short progress notes and follow-up questions appear as separate bubbles, wide comparison tables render in wider cards, and adjacent images or videos sit side by side. Turn it off to restore single-bubble responses.
+- **Natural message breaks**: Enabled by default under **Settings → General → Chat**. Agents report verified milestones, material changes and decisions that need you. Expand work status for individual operations or ask the agent to report every step. Turn it off to restore single-bubble responses.
 - **Share**: Click **Share** at the top right of a chat to copy the loaded transcript to your clipboard without creating any public link.
 
 ### Mentions (`@`)
@@ -143,6 +143,8 @@ Up to 8 cards per message are rendered (up to 24 chart points, 14 forecast days,
 ### Remote Screen
 
 When Bot Desktop is enabled on the remote host, open the chat header to connect via built-in noVNC. Sessions start in view-only mode; when permitted by the gateway, you can take control on demand and release it automatically upon closing the view.
+
+While in control, select the remote input and press `Ctrl+V` or click the paste button in the bottom bar. For terminals, use `Ctrl+Shift+V`. Only plain text is sent from this computer on an explicit paste. No plugin is required. The remote clipboard is never copied back. Unicode text requires extended clipboard support on the remote server.
 
 ---
 

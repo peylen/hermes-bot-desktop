@@ -675,6 +675,27 @@
   font-size: 13px;
   backdrop-filter: blur(14px);
 }
+.desktopPasteHint {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  max-width: 90%;
+  width: max-content;
+  border-radius: 14px;
+  background: #171717eb;
+  color: #fff;
+  font-size: 13px;
+  pointer-events: none;
+}
+.screenBar [data-desktop-paste] {
+  padding: 8px;
+}
+.screenBar [data-desktop-paste]:hover {
+  background: #535353;
+}
 .screenBar .takeDesk {
   color: #171717;
   background: white;

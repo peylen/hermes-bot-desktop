@@ -75,7 +75,7 @@ test('同一轮公开中间说明只关联一次，按工具 ID 保持精确进�
   c = send(c, 'message.complete', { turn_id: 't', segment: 1, text: '已有结果。' })
   assert.deepEqual(
     c.lines.map((l) => l.text),
-    [text, '已有结果。'],
+    ['已有结果。'],
   )
   assert.equal(c.lines.at(-1).steps[0].specific, '读取「明细.csv」')
   assert.equal(c.busy, false)
@@ -201,7 +201,8 @@ test('活动状态只把正在输出的正文当作输入，已完成的分析�
     c = send(c, 'reasoning.delta', {})
     check('分析任务')
     c = send(c, 'message.delta', { text: '我来调回保活。' })
-    check('正在输入…')
+    check('正在思考')
+    assert.equal(c.lines.length, 1)
     assert.equal(c.steps[0].done, true)
     c = send(c, 'message.interim', { text: '我来调回保活。', already_streamed: true })
     check('正在思考')

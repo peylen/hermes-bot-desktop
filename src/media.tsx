@@ -1,3 +1,4 @@
+import { pasteDesktopText } from './desktopPaste'
 import { ui } from './i18n/index.ts'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -8,6 +9,7 @@ import {
   Minimize2,
   RefreshCw,
   MousePointer2,
+  ClipboardPaste,
   LoaderCircle,
 } from 'lucide-react'
 import type { Workspace } from './gateway/model'
@@ -105,6 +107,7 @@ function RemoteViewer({ w, b, initial, close }: { w: Workspace; b: Bot; initial:
     [busy, wait] = useState(false),
     [full, expand] = useState(false),
     [supported, enable] = useState(false)
+  const [pasteHint, hint] = useState('')
   const action = useRef<() => void>(() => {})
   useEffect(() => {
     let alive = true,
@@ -115,18 +118,43 @@ function RemoteViewer({ w, b, initial, close }: { w: Workspace; b: Bot; initial:
       epoch = -1,
       ready = false,
       timeout: number | undefined
+    let offPaste: (() => void) | undefined
+    let hintTimer: number | undefined
+    const clearPaste = () => {
+      offPaste?.()
+      offPaste = undefined
+      if (client.current) client.current._clipboardText = null
+      clearTimeout(hintTimer)
+      if (alive) hint('')
+    }
+    const bindPaste = () => {
+      if (offPaste || !ready || !owner || !client.current) return
+      const rfb = client.current
+      const leaseEpoch = epoch
+      offPaste = window.hermes.onDesktopPaste((text, shift) => {
+        if (!alive || !ready || !owner || epoch !== leaseEpoch || rfb.viewOnly || client.current !== rfb) return
+        const result = pasteDesktopText(rfb, text, shift)
+        clearTimeout(hintTimer)
+        hint(result)
+        hintTimer = window.setTimeout(() => hint(''), 2700)
+      })
+    }
     const release = () => w.rpc('display.lease.release', { profile, viewer_id: key })
     const apply = (lease?: Dict) => {
       if (!alive || !lease || !hash || lease.epoch < epoch) return
+      const nextOwner = lease.holder === 'human' && lease.viewer_hash === hash
+      if (epoch !== lease.epoch || nextOwner !== owner) clearPaste()
       epoch = lease.epoch
-      owner = lease.holder === 'human' && lease.viewer_hash === hash
+      owner = nextOwner
       if (client.current) client.current.viewOnly = !owner
       hold(owner)
+      bindPaste()
     }
     const fail = (message: string) => {
       if (!alive) return
       clearTimeout(timeout)
       ready = false
+      clearPaste()
       if (client.current) client.current.viewOnly = true
       if (owner) {
         owner = false
@@ -218,6 +246,7 @@ function RemoteViewer({ w, b, initial, close }: { w: Workspace; b: Bot; initial:
         if (alive) {
           clearTimeout(timeout)
           ready = true
+          bindPaste()
           connected(true)
           state('')
         }
@@ -237,6 +266,7 @@ function RemoteViewer({ w, b, initial, close }: { w: Workspace; b: Bot; initial:
     return () => {
       alive = false
       ready = false
+      clearPaste()
       off()
       clearTimeout(timeout)
       clearInterval(timer)
@@ -290,9 +320,16 @@ function RemoteViewer({ w, b, initial, close }: { w: Workspace; b: Bot; initial:
             )}
           </div>
         )}
+        {pasteHint && <div className="desktopPasteHint" role="status">{pasteHint}</div>}
         <div className="screenBar">
           {control ? <MousePointer2 size={15} /> : <Eye size={15} />}
           {control ? ui('正在控制') : ui('仅观看')}
+          {live && control && (
+            <button type="button" data-desktop-paste disabled={busy}
+              aria-label={ui('粘贴本机文本')} data-tip={ui('粘贴本机文本') + ' · Ctrl+V'}>
+              <ClipboardPaste size={15} />
+            </button>
+          )}
           <button onClick={close}>
             <kbd>Esc</kbd>
             {ui('退出')}

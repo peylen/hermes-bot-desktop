@@ -209,7 +209,7 @@ test('晚到的工具完成事件不能重新锁住输入框', () => {
 })
 
 test('分析、工具事件和换行立即暂停流光，仅新文字恢复且保留流偏移', () => {
-  const c = eventChat({ sid: 's', lines: [] }, { type: 'message.delta', payload: { text: '正在核对' } })
+  const c = eventChat({ sid: 's', lines: [] }, { type: 'message.delta', payload: { text: '本次核对' } })
   for (const type of [
     'reasoning.delta',
     'thinking.delta',
@@ -222,10 +222,10 @@ test('分析、工具事件和换行立即暂停流光，仅新文字恢复且�
     const next = eventChat(c, { type, payload: { name: 'read_file' } })
     assert.equal(next.lines.at(-1).streamPaused, true)
     assert.ok(next.lines.at(-1).live && next.busy)
-    const replay = eventChat(next, { type: 'message.delta', payload: { offset: 0, text: '正在核对' } })
+    const replay = eventChat(next, { type: 'message.delta', payload: { offset: 0, text: '本次核对' } })
     assert.equal(replay.lines.at(-1).streamPaused, true)
     const more = eventChat(replay, { type: 'message.delta', payload: { offset: 4, text: '结果' } })
-    assert.equal(more.lines.at(-1).text, '正在核对结果')
+    assert.equal(more.lines.at(-1).text, '本次核对结果')
     assert.equal(more.lines.at(-1).streamPaused, false)
   }
   assert.equal(eventChat(c, { type: 'message.delta', payload: { text: '\n' } }).lines.at(-1).streamPaused, true)

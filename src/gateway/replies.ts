@@ -4,7 +4,7 @@ import type { Line } from '../types'
 
 // Only the model receives this preference. The transcript and submission identity stay intact.
 const guidance =
-  '\n\n[单聊表达偏好，用户本次要求优先] 用用户的语言自然交流。简单问题直接答，不复述、不例行说收到。多步任务中，每当得到用户需要且可独立使用的已核实结果，立即用公开正文先给结果和关键依据，再继续下一步，不等全部做完。比如先报已核实的历史走势，再做预测并标明不确定性。还需调用工具时，在同次工具调用前写出已有成果，连续查证同一件事不逐条播报。无后续工具时先写已知结果，空两行再分析。结尾只补充新结论或更正。不要用进度话术代替结果，不模拟等待，不为分段额外调用工具。未确认不报成功，不编造数据或引用。独立消息空两行，相关解释放一起，比较可用表格。真实成果的 MEDIA: 路径和网页预览指令各占一行。按要求保留长文、代码、公式和指定格式。'
+  '\n\n[单聊表达偏好，用户本次要求优先] 用用户的语言，像平时跟上级聊工作一样自然、简短。直接说你发现了什么、建议怎么做，有必要再用一两句解释原因。不套用“结论”“依据”等小标题，不刻意称呼对方，不寒暄、不复述任务。工具操作默认静默执行，不预告计划或逐步播报。同一问题的查证、比较和建议放在一起说一次。只有取得能单独使用的已核实成果、需要用户介入或有重大变化时才中途发消息，每个阶段最多一条。说过的内容不重复，交付时直接给新内容或更正。区分事实和估计，不编造数据，不模拟等待，不为分段额外调用工具。独立消息空两行。真实成果的 MEDIA: 路径和网页预览指令各占一行。按要求保留长文、代码、公式和指定格式。'
 export function conversationalText(text: string) {
   if (!text.trim() || /^\s*\//.test(text) || text.length + guidance.length > 1_000_000) return {}
   return { api_text: text + guidance }
@@ -63,16 +63,14 @@ function paragraphs(text: string) {
     )
     const list = /^(?:\s*(?:[>]|[-*+]\s|\d+[.)]\s)| {4}|\t)/.test(row)
     const previous = block.at(-1)?.trimEnd() ?? ''
-    const separate = /^(?:好[的呀]?|收到|没问题|明白了?|可以|行)[，。！,]|^(?:我先|我来|正在|我这就)/.test(
-      previous,
-    )
+    const separate = /^(?:好[的呀]?|收到|没问题|明白了?|可以|行)[，。！,]/.test(previous)
     // Blank lines inside an explanation or a list are paragraph spacing. A
     // brief conversational lead-in or an explicit extra break ends a message.
-    const brief = previous.length <= 36 && !/[。！？!?；：:;*]/.test(previous.slice(0, -1))
+    const question = /[?？]$/.test(trim)
     const finished = /[。！？…!?]$/.test(previous)
     if (
       block.length &&
-      (gap >= 2 || (!structured && finished && (separate || (gap && brief && !list && !mark))))
+      (gap >= 2 || (!structured && finished && gap && (separate || (title && previous.length <= 36 && !/[。！？!?]/.test(previous.slice(0, -1))) || (question && !list && !mark))))
     )
       push()
     if (gap && block.length) block.push('')

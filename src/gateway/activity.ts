@@ -3,10 +3,9 @@ import { responseIndex } from './followups.ts'
 import type { Chat, Dict, Step } from '../types'
 import { describeStep, resultFacts } from './stepDetails.ts'
 
-// Use the existing public pre-tool acknowledgement. Never inspect reasoning or ask
-// the model to add non-schema arguments to actual tools.
+// Smart labels come from tool events. An unsolicited public intent can still refine the label.
 export const activityGuidance =
-  '\n\n[单聊工作状态] 以下仅约束进度短句，不限制已核实成果的正文。需要调用工具时，在同次调用前的简短说明里用“我来＋动作和对象。”概括当前目的。动作和对象共 2 至 6 个汉字，越短越好，例如“我来查上海天气。”“我来核对账单。”可接在自然回复末尾。连续同一操作不重复说明。进度短句只描述即将执行的事情，不含隐私、推理、命令或完成声明。无需工具时忽略此偏好。不要输出标签，不改变工具参数，不额外调用工具或专门发送消息。'
+  '\n\n[单聊工作状态] 客户端会根据工具事件自动显示操作。直接调用工具，不要专门写动作说明或重复进度。只在有独立成果、重大变化或需要用户决定时简短告知。不要暴露隐私或内部推理。'
 
 const actions = new Map(
   Object.entries({

@@ -2,6 +2,7 @@ import { start } from './helpers.mjs'
 import { once } from 'node:events'
 import { createServer } from 'node:http'
 import { createHash } from 'node:crypto'
+import { constants, inflateSync } from 'node:zlib'
 import { WebSocketServer } from 'ws'
 import assert from 'node:assert/strict'
 
@@ -171,6 +172,8 @@ export async function checkDetails(p, shot, app) {
     res.end('{}')
   })
   const ws = new WebSocketServer({ server: http })
+  const pasted = [], shortcuts = []
+  const fixture = '你好，Hermes 👋\n第二行'
   let lease = { holder: 'agent', epoch: 0 },
     viewer = 'viewer-fixture',
     acquired = 0,
@@ -179,8 +182,29 @@ export async function checkDetails(p, shot, app) {
   ws.on('connection', (client, req) => {
     if (req.url.startsWith('/api/display/ws')) {
       assert.ok(req.url.includes('display_ticket=ticket'))
-      let step = 0
-      client.on('message', () => {
+      let step = 0, capsEpoch = -1
+      client.on('message', (packet) => {
+        if (step >= 3 && packet[0] === 6 && packet.length >= 12) {
+          // Hermes drops ClientCutText from watchers, including the initial Caps.
+          if (lease.holder !== 'human') return
+          const flags = packet.readUInt32BE(8)
+          if (flags === 0x1f000001) capsEpoch = lease.epoch
+          if (flags === 0x08000001) {
+            assert.equal(capsEpoch, lease.epoch)
+            const request = Buffer.alloc(12)
+            request[0] = 3
+            request.writeInt32BE(-4, 4)
+            request.writeUInt32BE(0x02000001, 8)
+            client.send(request)
+          }
+          if (flags === 0x10000001) {
+            const data = inflateSync(packet.subarray(12), { finishFlush: constants.Z_SYNC_FLUSH })
+            assert.equal(data.readUInt32BE(), data.length - 4)
+            pasted.push(data.subarray(4,-1).toString('utf8').replaceAll('\r\n','\n'))
+          }
+        }
+        if (step >= 3 && packet[0] === 4 && packet[1] && [86,118].includes(packet.readUInt32BE(4)))
+          shortcuts.push(packet.readUInt32BE(4))
         if (step === 0) client.send(Buffer.from([1, 1]))
         if (step === 1) client.send(Buffer.alloc(4))
         if (step === 2) {
@@ -203,6 +227,11 @@ export async function checkDetails(p, shot, app) {
             }
           }
           client.send(frame)
+          const caps = Buffer.alloc(16)
+          caps[0] = 3
+          caps.writeInt32BE(-8,4)
+          caps.writeUInt32BE(0x1f000001,8)
+          client.send(caps)
         }
         step++
       })
@@ -404,6 +433,12 @@ export async function checkDetails(p, shot, app) {
       assert.equal(check.canvas, 'default')
     }
     await checkViewer()
+    assert.equal(await p.locator('[data-desktop-paste]').count(), 0)
+    if (app) await app.evaluate(({clipboard}, sample) => {
+      globalThis.pasteReads = 0
+      clipboard.readText = () => { globalThis.pasteReads++; return sample }
+      clipboard.writeText = () => { throw Error('No clipboard writeback allowed') }
+    },fixture)
     async function checkCaptionGap() {
       await p.waitForFunction(
         () => {
@@ -459,8 +494,29 @@ export async function checkDetails(p, shot, app) {
         .evaluate((el) => getComputedStyle(el).pointerEvents),
       'auto',
     )
+    if (app) {
+      await app.evaluate(({BrowserWindow}) => BrowserWindow.getAllWindows()[0].focus())
+      const paste = btn('粘贴本机文本')
+      await paste.evaluate(el => el.click())
+      assert.equal(await app.evaluate(() => globalThis.pasteReads),0)
+      await paste.click()
+      const awaitPaste = async count => {
+        for (let i=0; i<60 && pasted.length<count; i++) await p.waitForTimeout(40)
+        assert.equal(pasted.length,count, await p.locator('.desktopPasteHint').allTextContents().then(t=>t.join()))
+        assert.equal(pasted.at(-1),fixture)
+      }
+      await awaitPaste(1)
+      await p.keyboard.press('Control+v')
+      await awaitPaste(2)
+      await p.keyboard.press('Control+Shift+v')
+      await awaitPaste(3)
+      assert.deepEqual(shortcuts,[118,118,86])
+      assert.equal(await app.evaluate(() => globalThis.pasteReads),3)
+      await shot('desktop-paste')
+    }
     await btn('交还控制权').click()
     await btn('取得控制权').waitFor()
+    assert.equal(await p.locator('[data-desktop-paste]').count(), 0)
     await checkViewer()
     await btn('取得控制权').click()
     await btn('交还控制权').waitFor()

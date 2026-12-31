@@ -36,14 +36,14 @@ test('连续分段和重复的中间事件不覆盖先发出的内容', () => {
   let chat = { sid: 'x', lines: [] }
   const emit = (type, segment, text) =>
     (chat = eventChat(chat, { type, payload: { turn_id: 't', segment, text, offset: 0 } }))
-  emit('message.delta', 0, '正在整理')
-  emit('message.interim', 0, '正在整理')
+  emit('message.delta', 0, '首批数据已核实')
+  emit('message.interim', 0, '首批数据已核实')
   emit('message.delta', 1, '文件就绪')
-  emit('message.interim', 0, '正在整理')
+  emit('message.interim', 0, '首批数据已核实')
   emit('message.complete', 1, '完成')
   assert.deepEqual(
     chat.lines.map((l) => l.text),
-    ['正在整理', '完成'],
+    ['首批数据已核实', '完成'],
   )
   assert.equal(chat.busy, false)
 })
@@ -66,6 +66,10 @@ test('逐字接收就显示分段和附件，原始偏移去重，结束时不�
     assert.equal(again, c)
     offset += ch.length
     const l = c.lines.at(-1)
+    if (!l) {
+      assert.ok(c.progressDraft)
+      continue
+    }
     assert.doesNotMatch(l.text, /MEDIA|::preview|\/opt\//)
     if (offset > text.indexOf('图片') + 1) assert.ok(l.files?.length)
   }
@@ -84,16 +88,16 @@ test('逐字接收就显示分段和附件，原始偏移去重，结束时不�
   assert.deepEqual(view(done.lines.at(-1)), view(live))
   assert.equal(live.files[0], done.lines.at(-1).files[0])
 })
-test('增加第六段、代码和表格不会撤回前面的气泡', () => {
+test('同一阶段的短段落放在一起，代码和表格仍独立', () => {
   const intro = Array.from({ length: 8 }, (_, i) => '第' + i + '段。')
   const make = (text) => replyPieces({ id: 'x', text, side: 'bot', live: true }, true).map((x) => x.text)
   const blocks = make(
     intro.join('\n\n') +
       '\n\n## 表格\n|A|B|\n|-|-|\n|1|2|\n\n## 示例\n~~~\nMEDIA:/tmp/demo.png\n\n## 保留\n~~~',
   )
-  assert.deepEqual(blocks.slice(0, 8), intro)
-  assert.equal(blocks.length, 11)
-  assert.equal(blocks[9], '|A|B|\n|-|-|\n|1|2|')
+  assert.equal(blocks[0], intro.join('\n\n'))
+  assert.equal(blocks.length, 4)
+  assert.equal(blocks[2], '|A|B|\n|-|-|\n|1|2|')
   assert.ok(blocks.at(-1).includes('## 保留'))
 })
 
@@ -140,8 +144,11 @@ test('多步单聊只提示先交付核实结果，不要求额外工具或假�
   const text = '先查上月走势，然后预测下月情况'
   const { api_text } = conversationalText(text)
   assert.ok(api_text.startsWith(text))
-  assert.match(api_text, /在同次工具调用前写出已有成果/)
-  assert.match(api_text, /无后续工具时先写已知结果/)
+  assert.match(api_text, /每个阶段最多一条/)
+  assert.match(api_text, /不套用“结论”“依据”等小标题/)
+  assert.match(api_text, /说过的内容不重复/)
+  assert.match(api_text, /用户本次要求优先/)
+  assert.match(api_text, /默认静默执行/)
   assert.match(api_text, /不为分段额外调用工具/)
   assert.deepEqual(conversationalText('x'.repeat(1_000_000)), {})
 })

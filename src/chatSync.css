@@ -135,15 +135,25 @@
   width: 3px;
   height: 3px;
 }
-.nameplate:has(.syncBadge):after {
-  content: '';
+.syncOrbit {
   position: absolute;
-  bottom: -1px;
-  left: 18px;
-  right: 18px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 28%, var(--accent) 50%, transparent 72%) 100% center / 220% 100%;
-  animation: syncSweep 1.55s ease-in-out 0.12s infinite backwards;
+  inset: -0.5px;
+  width: calc(100% + 1px);
+  height: calc(100% + 1px);
+  overflow: visible;
+  pointer-events: none;
+  color: var(--accent);
+  stroke-width: 1.6px;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 58%, transparent));
+  animation: syncOrbit 1.65s linear infinite, syncFade 0.16s ease-out 0.12s backwards;
+}
+.syncOrbit rect:last-child {
+  stroke: color-mix(in srgb, currentColor 48%, white);
+  stroke-opacity: 0.95;
+  stroke-width: 2px;
+}
+:root[data-theme='light'] .syncOrbit {
+  color: color-mix(in srgb, var(--accent) 85%, #954000);
 }
 @keyframes syncAppear {
   from {
@@ -244,9 +254,14 @@
     background-position: -60% center;
   }
 }
-@keyframes syncSweep {
+@keyframes syncOrbit {
   to {
-    background-position: 0% center;
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes syncFade {
+  from {
+    opacity: 0;
   }
 }
 @keyframes syncBeat {
@@ -261,12 +276,21 @@
     transform: translateY(-1.5px);
   }
 }
+:root[data-motion='reduce'] .syncBadge,
+:root[data-motion='reduce'] .syncBadge * {
+  animation: none;
+}
+:root[data-motion='reduce'] .syncOrbit {
+  display: none;
+}
 @media (prefers-reduced-motion: reduce) {
+  .syncOrbit {
+    display: none;
+  }
   .syncScene,
   .syncScene *,
   .syncBadge,
-  .syncBadge *,
-  .nameplate:has(.syncBadge):after {
+  .syncBadge * {
     animation: none !important;
   }
   .syncLabel > span:first-child {

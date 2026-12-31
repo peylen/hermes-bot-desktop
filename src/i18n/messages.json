@@ -55,10 +55,10 @@
   "工作状态": ["Activity detail","工作狀態"],
   "精细": ["Detailed","精細"],
   "智能": ["Smart","智慧"],
-  "单聊由模型简述动作，最多 8 字。未提供时自动简写。": ["Show a brief AI summary in direct chats. Fall back to a short label when unavailable.","單聊由模型簡述動作，最多 8 字。未提供時自動簡寫。"],
+  "优先显示简短的工作目的，没有说明时根据工具自动简写。": ["Show a short work summary or use the current tool’s label.","優先顯示簡短的工作目的，沒有說明時根據工具自動簡寫。"],
   "根据工具进度显示具体操作和对象，不额外请求模型。": ["Show the action and its target using tool activity. No extra model calls.","根據工具進度顯示具體操作和物件，不額外請求模型。"],
   "自然分段回复": ["Split replies naturally","自然分段回覆"],
-  "单聊优先分享已核实的结果，随后继续分析。实际分段取决于模型和网关。": ["Share verified findings first in direct chats, then continue the analysis. Timing depends on the model and gateway.","單聊優先分享已核實的結果，隨後繼續分析。實際分段取決於模型和閘道。"],
+  "同一阶段合并汇报，操作细节可在工作状态中展开查看。": ["Group updates by milestone. Expand work status to see individual steps.","同一階段合併回報，操作細節可在工作狀態中展開查看。"],
   "可视化消息模式": ["Visual messages","視覺化訊息模式"],
   "新回复可生成图表、天气或清单。关闭后保留已有卡片，仍可单次指定。": ["Allow charts, forecasts and lists in new replies. Existing cards stay interactive. You can still request a card once.","新回覆可生成圖表、天氣或清單。關閉後保留已有卡片，仍可單次指定。"],
   "预览 GitHub 链接": ["Preview GitHub links","預覽 GitHub 連結"],
@@ -2256,5 +2256,12 @@
   "重新检查来源": ["Retry verification","重新檢查來源"],
   "配套插件已启用": ["Companion plugin enabled","配套外掛程式已啟用"],
   "完成": ["Done","完成"],
-  "让「{0}」直接在聊天中\n打开设置、查询功能和检查更新。": ["Let {0} open settings, look up desktop features and check for updates in chat.","讓「{0}」直接在聊天中\n開啟設定、查詢功能和檢查更新。"]
+  "让「{0}」直接在聊天中\n打开设置、查询功能和检查更新。": ["Let {0} open settings, look up desktop features and check for updates in chat.","讓「{0}」直接在聊天中\n開啟設定、查詢功能和檢查更新。"],
+  "粘贴本机文本": ["Paste text from this computer","貼上本機文字"],
+  "无法读取剪贴板或文本过长": ["Clipboard unavailable or text too long","無法讀取剪貼簿或文字過長"],
+  "请先在本机复制纯文本": ["Copy plain text on this computer first","請先在本機複製純文字"],
+  "文本过长，请分段粘贴": ["Text is too long. Paste in smaller parts.","文字過長，請分段貼上"],
+  "远程桌面未启用 Unicode 剪贴板，未发送文本": ["Remote clipboard does not support Unicode. Text was not sent.","遠端桌面未啟用 Unicode 剪貼簿，未傳送文字"],
+  "已发送粘贴请求": ["Paste request sent","已傳送貼上請求"],
+  "粘贴失败，请重新连接远程桌面": ["Paste failed. Reconnect to the remote desktop.","貼上失敗，請重新連線到遠端桌面"]
 }

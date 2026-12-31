@@ -316,13 +316,13 @@ export function General({
               values={{ detailed: ui('精细'), smart: ui('智能') }}
               hint={
                 w.smartActivity
-                  ? ui('单聊由模型简述动作，最多 8 字。未提供时自动简写。')
+                  ? ui('优先显示简短的工作目的，没有说明时根据工具自动简写。')
                   : ui('根据工具进度显示具体操作和对象，不额外请求模型。')
               }
             />
             <Toggle
               name={ui('自然分段回复')}
-              hint={ui('单聊优先分享已核实的结果，随后继续分析。实际分段取决于模型和网关。')}
+              hint={ui('同一阶段合并汇报，操作细节可在工作状态中展开查看。')}
               id="natural"
             />
             <Toggle

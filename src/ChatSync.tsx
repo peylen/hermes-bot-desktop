@@ -17,9 +17,25 @@ function Dots() {
 // Cached messages stay in the scroll area. Only the header changes during a refresh.
 export function SyncBadge() {
   return (
-    <span className="syncBadge" aria-hidden>
-      <Dots />
-    </span>
+    <>
+      <span className="syncBadge" aria-hidden>
+        <Dots />
+      </span>
+      <svg className="syncOrbit" aria-hidden fill="none" stroke="currentColor" strokeLinecap="round">
+        {/* A shared leading edge keeps the fading trail together around both bends. */}
+        {[24, 21, 18, 15, 12, 9, 6, 4, 2].map((length, i) => (
+          <rect
+            key={length}
+            width="100%"
+            height="100%"
+            ry="50%"
+            pathLength="100"
+            strokeDasharray={`0 ${100 - length} ${length} 0`}
+            strokeOpacity={0.06 + i * 0.04}
+          />
+        ))}
+      </svg>
+    </>
   )
 }
 

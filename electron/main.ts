@@ -201,7 +201,7 @@ else {
       return history.handle(gateway.state, op, data)
     })
     win = createWindow()
-    // Only the local top-level UI can write. No clipboard read access or arbitrary file paths.
+    // Only the local top-level UI can write. The isolated preload owns paste gestures.
     const canCopy = ({ sender, senderFrame }: Electron.IpcMainInvokeEvent) =>
       !!BrowserWindow.fromWebContents(sender) && !!senderFrame &&
       senderFrame === sender.mainFrame && senderFrame.url === interfaceUrl
@@ -222,6 +222,12 @@ else {
       } catch {
         throw Error(ui('无法写入剪贴板，请稍后重试'))
       }
+    })
+    ipcMain.handle('desktop-paste', (event) => {
+      if (!canCopy(event) || !event.sender.isFocused()) return null
+      const text = clipboard.readText()
+      // Bound the IPC payload before crossing into the renderer.
+      return text.length > 256 * 1024 ? null : text
     })
     ipcMain.handle('copy-text', (event, text: unknown) => {
       if (!canCopy(event) || typeof text !== 'string') throw Error(ui('无效的复制请求'))

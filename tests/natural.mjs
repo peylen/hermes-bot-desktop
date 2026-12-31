@@ -93,6 +93,22 @@ export async function checkNatural(p, shot, app) {
         })
         const turn_id = 'turn' + submissions.length
         event('message.start', { turn_id, user_submission_id: q.submission_id, user_text: q.text })
+        if (q.text === '登记资料') {
+          const actions = ['我来填写已确认的注册邮箱。','邮箱已填入，我来点击 Continue。','我来确认是否进入验证页。','按钮没有响应，我来用键盘焦点提交。']
+          for (const [segment, text] of actions.entries()) {
+            event('message.delta', { turn_id, segment, offset: 0, text })
+            event('message.interim', { turn_id, segment, text, already_streamed: true })
+            event('tool.start', { tool_id: String(segment), name: 'browser_click' })
+            event('tool.complete', { tool_id: String(segment), name: 'browser_click' })
+          }
+          event('message.interim', { turn_id, segment: 4, text: '资料已提交，等待审核。' })
+          event('tool.start', { tool_id: 'review', name: 'browser_snapshot' })
+          feed = () => {
+            event('tool.complete', { tool_id: 'review', name: 'browser_snapshot' })
+            event('message.complete', { turn_id, segment: 5, text: '审核通过，登记完成。' })
+          }
+          return
+        }
         if (q.text === query) {
           const previous = { turn_id, tool_id: 'prices', name: 'web_search', args: { query: '历史行情' } }
           const next = { turn_id, tool_id: 'news', name: 'web_search', args: { query: '市场消息' } }
@@ -196,7 +212,7 @@ export async function checkNatural(p, shot, app) {
             event('message.delta', { turn_id, text, offset: raw.length, segment: 0 })
             raw += text
           }
-          return feed('好的，我整理一下文件。')
+          return feed('资料已整理完成。')
         }
         if (q.text === '每天早上九点整理项目进度') {
           event('message.interim', { turn_id, text: '收到，我先核对一下已有的计划，避免重复提醒。' })
@@ -266,7 +282,7 @@ export async function checkNatural(p, shot, app) {
     console.log('wrapped height', await height())
     await submit('打包发我')
     await p.locator('.thread').getByText('还需要一份 PDF 吗？').waitFor()
-    assert.equal(await p.locator('.thread').getByText('好，我把清单打个包。').count(), 1)
+    assert.equal(await p.locator('.thread').getByText('好，我把清单打个包。').count(), 0)
     const rows = await p.locator('.line.bot .bubble').allTextContents()
     assert.ok(rows.at(-3).includes('资料.zip'), JSON.stringify(rows.slice(-4)))
     assert.ok(rows.at(-2).includes('发过去了'))
@@ -291,7 +307,7 @@ export async function checkNatural(p, shot, app) {
       }).observe(document.querySelector('.thread'), { childList: true, subtree: true, characterData: true })
     })
     await submit('展示不同消息')
-    const first = p.locator('.line.bot .bubble').filter({ hasText: '好的，我整理一下文件。' })
+    const first = p.locator('.line.bot .bubble').filter({ hasText: '资料已整理完成。' })
     await first.waitFor()
     await first.evaluate((el) => (window.introBubble = el))
     feed('\n\n## 资料预览\n先看这个页面。\n::pre')
@@ -322,7 +338,7 @@ export async function checkNatural(p, shot, app) {
     assert.equal(await notice.count(), 1)
     assert.ok((await notice.innerText()).includes('项目进度早报'))
     const text = await p.locator('.thread').innerText()
-    assert.ok(text.indexOf('先核对一下已有的计划') < text.indexOf('已创建 例行任务'))
+    assert.ok(!text.includes('先核对一下已有的计划'))
     assert.ok(text.indexOf('已创建 例行任务') < text.indexOf('已经安排好了'))
     assert.equal(
       await p.locator('.line.bot .bubble').filter({ hasText: '已经安排好了' }).locator('li').count(),
@@ -351,7 +367,9 @@ export async function checkNatural(p, shot, app) {
     await submit(query)
     await synced('正在查询市场消息')
     assert.equal(submissions.at(-1).text, query)
-    assert.match(submissions.at(-1).api_text, /在同次工具调用前写出已有成果/)
+    assert.match(submissions.at(-1).api_text, /每个阶段最多一条/)
+    assert.match(submissions.at(-1).api_text, /说过的内容不重复/)
+    assert.doesNotMatch(submissions.at(-1).api_text, /先给结论/)
     const result = p.locator('.line.bot .bubble').filter({ hasText: finding })
     const graph = p.locator('.thread .messageViz').filter({ hasText: '上月走势' })
     await result.waitFor()
@@ -370,7 +388,7 @@ export async function checkNatural(p, shot, app) {
     await submit('状态同步')
     await synced('分析任务')
     feed()
-    await synced('正在输入…')
+    await synced('正在思考')
     feed()
     await synced('正在思考')
     await status.click()
@@ -399,7 +417,7 @@ export async function checkNatural(p, shot, app) {
     assert.equal(await mode.innerText(), '精细')
     await mode.click()
     await p.getByRole('option', { name: '智能' }).click()
-    await p.getByText(/单聊由模型简述/).waitFor()
+    await p.getByText(/优先显示简短的工作目的/).waitFor()
     await shot('activity-prefs')
     await p.keyboard.press('Escape')
     await status.filter({ hasText: '正在核对支出' }).waitFor()
@@ -473,6 +491,15 @@ export async function checkNatural(p, shot, app) {
     await p.getByRole('option', { name: '精细' }).click()
     await p.keyboard.press('Escape')
     console.log('Detailed, smart, fallback, switching, current tool and prompt isolation passed')
+    const beforeRegistration = await p.locator('.line.bot .bubble').count()
+    await submit('登记资料')
+    await p.locator('.bubble').getByText('资料已提交，等待审核。').first().waitFor()
+    assert.equal(await p.locator('.line.bot .bubble').count(), beforeRegistration + 1)
+    await shot('milestone-in-progress')
+    feed()
+    await button('停止').waitFor({ state: 'hidden' })
+    assert.equal(await p.locator('.line.bot .bubble').count(), beforeRegistration + 2)
+    assert.doesNotMatch(await p.locator('.thread').innerText(), /填写已确认的注册邮箱|我来点击 Continue|我来确认是否进入验证页|键盘焦点提交/)
     await submit('旧版网关')
     await p.locator('.thread').getByText('收到旧版网关').waitFor()
     assert.equal(submissions.at(-1).submission_id, submissions.at(-2).submission_id)

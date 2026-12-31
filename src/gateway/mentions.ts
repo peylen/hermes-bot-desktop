@@ -19,9 +19,9 @@ export function promptExtras(
   const withStatus =
     (normal.api_text || text) +
     (locale === 'en'
-      ? '\n\n[Activity] If giving a tool progress update, keep it brief, in the user’s language. Never expose private data or reasoning.'
+      ? '\n\n[Activity] Run tools silently. Only share meaningful results, material changes or requests for user input. Never expose private data or reasoning.'
       : locale === 'zh-TW'
-        ? '\n\n[工作狀態] 僅限進度短句，已確認的成果可先回覆。工具執行前可用使用者的語言簡短說明正在做什麼，不顯示隱私、內部推理或未完成的結果。'
+        ? '\n\n[工作狀態] 直接使用工具，省略操作預告和重試過程。僅在取得階段成果、出現重大變化或需要使用者決定時簡短告知。勿顯示隱私或內部推理。'
         : activityGuidance)
   let base =
     smart && !b.members && text.trim() && !/^\s*\//.test(text) && withStatus.length <= 1_000_000

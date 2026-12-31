@@ -127,6 +127,7 @@ export interface Bridge {
     profile: string,
     changes?: Array<import('./gateway/settings').SettingField & { next: unknown }>,
   ) => Promise<import('./gateway/settings').SettingField[]>
+  onDesktopPaste: (cb: (text: string | null, shift: boolean) => void) => () => void
   copyText: (text: string) => Promise<void>
   copyImage: (png: Uint8Array) => Promise<void>
   openWeb: (url: string) => Promise<void>
@@ -275,6 +276,9 @@ export type Chat = {
   steps?: Step[]
   tool?: string
   pendingPurpose?: string
+  // Wire cursor for an unshown pre-tool action. Never written to the message cache.
+  progressDraft?: Line
+  reportSteps?: boolean
   prompt?: Prompt
   error?: string
   cursor?: number

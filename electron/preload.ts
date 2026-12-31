@@ -27,6 +27,41 @@ const bridge: Bridge = {
   mcpWait: (id) => ipcRenderer.invoke('hermes:mcp-oauth:wait', id),
   mcpCancel: (id) => ipcRenderer.invoke('hermes:mcp-oauth:cancel', id),
   market: (...args) => ipcRenderer.invoke('market', ...args),
+  // No general clipboard reader is exposed. Only a native keypress on the
+  // controlled canvas or a trusted click on its paste button can initiate a read.
+  onDesktopPaste: (cb) => {
+    let alive = true
+    let pending = false
+    const paste = async (target: Element, shift: boolean) => {
+      const screen = target.closest('.desktopStage')?.querySelector('.vnc[data-view-only="false"]')
+      if (!alive || pending || !screen || !document.hasFocus()) return
+      pending = true
+      const text = await ipcRenderer.invoke('desktop-paste').catch(() => null)
+      pending = false
+      if (alive && screen.isConnected && screen.matches('[data-view-only="false"]') && document.hasFocus())
+        cb(text, shift)
+    }
+    const key = (e: KeyboardEvent) => {
+      if (!e.isTrusted || e.isComposing || e.altKey || e.metaKey || !e.ctrlKey ||
+          e.code !== 'KeyV' || !(e.target instanceof HTMLCanvasElement) ||
+          !e.target.closest('.desktopStage .vnc')) return
+      // Do not let noVNC paste the *previous* remote clipboard first.
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      if (!e.repeat) void paste(e.target, e.shiftKey)
+    }
+    const click = (e: MouseEvent) => {
+      if (e.isTrusted && e.target instanceof Element && e.target.closest('.screenBar [data-desktop-paste]'))
+        void paste(e.target, false)
+    }
+    window.addEventListener('keydown', key, true)
+    window.addEventListener('click', click, true)
+    return () => {
+      alive = false
+      window.removeEventListener('keydown', key, true)
+      window.removeEventListener('click', click, true)
+    }
+  },
   copyText: (text) => ipcRenderer.invoke('copy-text', text),
   copyImage: (png) => ipcRenderer.invoke('copy-image', png),
   openWeb: (url) => ipcRenderer.invoke('open-web', url),
