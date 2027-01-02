@@ -31,18 +31,11 @@ export function Question({ w, b, body }: { w: Workspace; b: Bot; body: Dict }) {
   const qs = questions(body),
     [extra, type] = useState<Dict>({}),
     [values, set] = useState<Dict>({}),
-    [pending, wait] = useState(false)
+    pending = w.isResponding(b.id) || !!w.chats[b.id]?.loading
   const submit = async (result: Dict) => {
-    if (pending) return
-    wait(true)
+    if (pending || w.chats[b.id]?.prompt?.body !== body) return
     const answers = clarifyAnswers(qs, result, extra)
-    try {
-      await w.respond(b, answers[qs[0].qid], answers)
-    } catch (e) {
-      w.handle(e)
-    } finally {
-      wait(false)
-    }
+    await w.respond(b, answers[qs[0].qid], answers).catch(w.handle)
   }
   return (
     <div className="askCard promptGlow">
@@ -93,7 +86,7 @@ export function Question({ w, b, body }: { w: Workspace; b: Bot; body: Dict }) {
                 }
               />
             ) : (
-              <button className="customAnswer" onClick={() => set({ ...values, [q.qid]: '' })}>
+              <button className="customAnswer" disabled={pending} onClick={() => set({ ...values, [q.qid]: '' })}>
                 {ui('其他回答')}
               </button>
             )}

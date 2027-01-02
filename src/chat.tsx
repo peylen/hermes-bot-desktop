@@ -14,7 +14,7 @@ import { ChatSync, SyncBadge } from './ChatSync'
 import { AttachmentCard, ViewerContext } from './AttachmentCard'
 import { ChatDrop } from './ChatDrop'
 import { DraftTray, draftKey } from './DraftTray'
-import { kind } from './gateway/content'
+import { kind, questions } from './gateway/content'
 import { isWriting } from './gateway/activity'
 import { DocIcon, FileName } from './FileIdentity'
 import { previewOrigin, type OpenFile, type PreviewFile } from './attachments'
@@ -76,7 +76,7 @@ function Approval({ w, b, p }: { w: Workspace; b: Bot; p: Prompt }) {
       .catch(w.handle)
       .finally(() => setBusy(false))
   }
-  if (p.kind === 'clarify') return <Question w={w} b={b} body={a} />
+  if (p.kind === 'clarify') return <Question w={w} b={b} body={p.body} />
   return (
     <div className="approval promptGlow">
       <b>{ui('需要你的确认')}</b>
@@ -680,6 +680,11 @@ function Composer({
     stopReader,
   )
   const continuous = !voice.inCall && (!b.members || w.demo || w.can('groups.send'))
+  const clarify = continuous && !b.members && !w.vaultFor(b.id) && c.prompt?.kind === 'clarify'
+    ? questions(c.prompt.body)
+    : undefined
+  const cardOnly = clarify && (clarify.length !== 1 || clarify[0].multi_select)
+  const answering = !!clarify && w.isResponding(b.id)
   const canSend = ready && (!c.busy || continuous)
   const stopping = !!b.members && !w.demo && !w.can('groups.stop')
   const send = async () => {
@@ -687,7 +692,17 @@ function Composer({
     setSending(true)
     editor?.setEditable(false, false)
     try {
-      await voice.send(() => w.send(b, text, files, quote, undefined, continuous))
+      // A clarification blocks this turn. A queued follow-up cannot release its waiter.
+      if (clarify) {
+        if (w.chats[b.id]?.prompt !== c.prompt || w.vaultFor(b.id))
+          throw Error(ui('会话状态已变化，请核对后发送'))
+        if (cardOnly) throw Error(ui('请在上方卡片完成选择，草稿已保留'))
+        if (files.length || quote) throw Error(ui('回答只支持纯文本，请先移除附件或引用'))
+        const answer = text.trim()
+        if (!answer || !(await w.respond(b, answer, { [clarify[0].qid]: answer }))) return
+      } else {
+        await voice.send(() => w.send(b, text, files, quote, undefined, continuous))
+      }
       onSent()
       if (w.drafts[b.id] !== undefined && w.drafts[b.id] !== text) return
       w.drafts[b.id] = ''
@@ -840,7 +855,9 @@ function Composer({
         <div className="write" ref={field} onClick={() => editor?.commands.focus()}>
           {!text && (
             <span className="placeholder">
-              {files.length
+              {clarify
+                ? cardOnly ? ui('请在上方卡片完成选择') : ui('回答上方问题…')
+                : files.length
                 ? ui('输入消息，或直接发送')
                 : fileContext
                   ? ui('关于“') + (fileContext.title || fileContext.name) + ui('”的消息')
@@ -872,9 +889,9 @@ function Composer({
           <button
             className="mini send"
             aria-label={ui('发送')}
-            data-tip={c.busy ? ui('继续发送') : ui('发送')}
+            data-tip={clarify ? ui('提交回答') : c.busy ? ui('继续发送') : ui('发送')}
             data-keys={enabled('ctrl', false) ? 'Ctrl Enter' : 'Enter'}
-            disabled={sending || voice.blocked || w.switching.has(b.id) || c.loading}
+            disabled={sending || answering || voice.blocked || w.switching.has(b.id) || c.loading}
             onClick={() => void send()}
           >
             <ArrowUp size={19} />

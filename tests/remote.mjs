@@ -114,6 +114,13 @@ server.on('connection', (ws, req) => {
     })
   ws.on('message', (raw) => {
     const { id, method, params: p } = JSON.parse(String(raw))
+    if (id === 'request-text' && !method) {
+      assert.deepEqual(JSON.parse(String(raw)).result, {
+        answers: { scope: '请先看附件里的第二页' }, outcome: 'submitted',
+      })
+      calls.push('clarified-text')
+      return
+    }
     if (id === 'request-qa' && !method) {
       assert.equal(JSON.parse(String(raw)).result.answers.task, '检查文档')
       calls.push('clarified')
@@ -389,6 +396,18 @@ try {
   await p.getByText('检查目录', { exact: true }).waitFor()
   assert.equal(await p.getByText('不应在界面出现的文本').count(), 0)
   await shot('steps')
+  client.send(JSON.stringify({
+    jsonrpc: '2.0', id: 'request-text', method: 'clarify',
+    params: {
+      session_id: 'sid-default', profile: 'default',
+      questions: [{ qid: 'scope', question: '先看哪一页？', choices: ['首页', '末页'] }],
+    },
+  }))
+  await p.locator('.askCard.promptGlow').waitFor()
+  await p.locator('.ProseMirror').fill('请先看附件里的第二页')
+  await p.getByRole('button', { name: '发送', exact: true }).click()
+  await p.locator('.answered').getByText('请先看附件里的第二页').waitFor()
+  assert.equal(calls.filter(c => c === 'clarified-text').length, 1)
   push('tool.complete', { tool_id: 't2', name: 'read_file', duration_s: 1.8 })
   push('message.complete', { text: '已检查，文件如下。\nMEDIA:/workspace/清单.json' })
   await p.locator('.fileMain').filter({ hasText: '清单.json' }).click()

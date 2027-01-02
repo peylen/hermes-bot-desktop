@@ -1527,12 +1527,19 @@ export class Workspace {
       this.emit()
     }
   }
+  private responseKey(id: string) {
+    const c = this.chats[id]
+    return JSON.stringify([id, c?.sid, c?.generation, c?.prompt?.kind, promptId(c?.prompt)])
+  }
+  isResponding(id: string) {
+    return this.controls.has(this.responseKey(id))
+  }
   async respond(b: Bot, choice: string, answers?: Dict, include?: number[]) {
     const id = b.id,
       c = this.chats[id],
       p = c?.prompt
-    const key = JSON.stringify([id, c?.sid, c?.generation, p?.kind, promptId(p)])
-    if (!p || !c.sid || c.loading || this.controls.has(key)) return
+    const key = this.responseKey(id)
+    if (!p || !c.sid || c.loading || this.controls.has(key)) return false
     const a = p.body
     const base = {
       session_id: c.sid,
@@ -1545,6 +1552,7 @@ export class Workspace {
     }
     if (p.kind === 'group' && !this.can('groups.approve')) throw Error(ui('此网关不支持群聊审批'))
     this.controls.add(key)
+    if (p.kind === 'clarify') this.emit()
     try {
       if (p.kind === 'group') {
         const result = await this.rpc('groups.approve', {
@@ -1557,7 +1565,7 @@ export class Workspace {
         })
         if (result.approved === false) throw Error(ui('任务已变更'))
         await this.loadRoom(b)
-        return
+        return true
       }
       const names = p.kind === 'approval' && choice === 'once' ? approvedNames(a, include) : []
       const before = names.length ? this.routineSnapshot(id) : undefined
@@ -1576,7 +1584,7 @@ export class Workspace {
         this.tasksChanged(id, true)
         if (before) void this.verifyRoutine(id, c, names, before)
       }
-      if (!this.sameTurn(id, c) || this.chats[id].stopped) return
+      if (!this.sameTurn(id, c) || this.chats[id].stopped) return true
       const chat = this.chats[id]
       if (p.kind === 'clarify') {
         const lines = chat.lines.slice()
@@ -1590,8 +1598,10 @@ export class Workspace {
         this.chats[id] = { ...chat, lines }
       }
       this.chats[id] = settle(this.chats[id], p.kind, promptId(p))
+      return true
     } catch (e) {
       await this.recover(b, c, e)
+      return false
     } finally {
       this.controls.delete(key)
       this.emit()

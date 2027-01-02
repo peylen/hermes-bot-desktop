@@ -21,6 +21,7 @@ export async function checkControls(p) {
   })
   const server = new WebSocketServer({ server: http })
 
+  const submissions = []
   const requests = [],
     sid = 'bot-chores',
     profile = 'chores',
@@ -173,6 +174,7 @@ export async function checkControls(p) {
           prompts: !other && pending ? [pending] : [],
         })
       }
+      if (method === 'prompt.submit' || method === 'session.steer') submissions.push(method)
       if (method === 'prompt.submit') {
         if (mode === 'started') {
           mode = ''
@@ -464,6 +466,36 @@ export async function checkControls(p) {
     await button('允许一次').click()
     await seen('已处理26')
     assert.equal(requests.at(-1)[1].execution_generation, 26)
+    // Text under a clarification must unblock this exact turn, never enqueue a follow-up.
+    const before = submissions.length
+    const editor = p.locator('.ProseMirror')
+    const question = (id) => {
+      begin()
+      pending = { kind: 'clarify', prompt_id: id, question: '选择导出范围', choices: ['本页', '全部'] }
+      push('clarify.request', pending)
+    }
+    question('export')
+    await p.getByText('回答上方问题…', { exact: true }).waitFor()
+    await editor.fill('可以只导出前两页吗？')
+    await editor.press('Enter')
+    await seen('已处理27')
+    await p.locator('.answered').getByText('可以只导出前两页吗？').waitFor()
+    assert.equal(await p.locator('.line.user').filter({ hasText: '可以只导出前两页吗？' }).count(), 0)
+    assert.deepEqual(requests.at(-1), [
+      'clarify.respond',
+      { profile, session_id: sid, prompt_id: 'export', answer: '可以只导出前两页吗？', execution_generation: 27 },
+    ])
+    await p.waitForFunction(() => !document.querySelector('.ProseMirror').textContent)
+    question('outdated')
+    await p.locator('.askCard.promptGlow').waitFor()
+    mode = 'already'
+    await editor.fill('保留这条草稿')
+    await button('发送').click()
+    await p.locator('.askCard.promptGlow').waitFor({ state: 'detached' })
+    assert.equal(await editor.textContent(), '保留这条草稿')
+    assert.equal(requests.at(-1)[1].prompt_id, 'outdated')
+    assert.equal(submissions.length, before)
+    await editor.fill('')
     groupWorking = true
     groupAction = {
       kind: 'approval',
